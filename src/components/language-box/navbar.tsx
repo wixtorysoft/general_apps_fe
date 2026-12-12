@@ -10,7 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Menu, X, ArrowLeft } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -74,15 +74,6 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-2 sm:gap-3">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border bg-card/80 hover:bg-foreground/10 text-foreground/80 hover:text-foreground text-xs font-semibold transition-all duration-200 shadow-xs hover:scale-105"
-              title="Wixtory Apps Ana Sayfasına Dön"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Wixtory Apps</span>
-            </Link>
-
             <Link href="/language-box" className="flex items-center gap-2 group" title="Language Box">
               <img
                 src={LOGO_URL}
@@ -94,6 +85,11 @@ export function Navbar() {
 
           {/* Desktop Nav */}
           <div className="hidden lg:flex items-center gap-1">
+            <Link href="/">
+              <Button variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10 text-sm gap-1.5">
+                <span>Wixtory</span>
+              </Button>
+            </Link>
             {navLinks.map((link) => (
               <Link key={link.i18nKey} href={link.href}>
                 <Button
@@ -193,10 +189,9 @@ export function Navbar() {
             <Link href="/" onClick={() => setMobileMenuOpen(false)}>
               <Button
                 variant="ghost"
-                className="w-full justify-start text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10 gap-2 font-bold mb-2 border border-emerald-500/20"
+                className="w-full justify-start text-white/80 hover:text-white hover:bg-white/10 gap-2 font-semibold mb-2"
               >
-                <ArrowLeft className="w-4 h-4 shrink-0" />
-                <span>Wixtory Apps Ana Sayfası</span>
+                <span>Wixtory</span>
               </Button>
             </Link>
             {navLinks.map((link) => (

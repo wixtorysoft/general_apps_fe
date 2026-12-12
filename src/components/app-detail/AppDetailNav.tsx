@@ -15,7 +15,6 @@ import {
   Menu,
   X,
   ExternalLink,
-  ArrowLeft,
 } from "lucide-react";
 
 interface AppDetailNavProps {
@@ -53,30 +52,8 @@ export function AppDetailNav({ app }: AppDetailNavProps) {
           height: "76px",
         }}
       >
-        {/* Left: Back to Portal & App Branding */}
+        {/* Left: App Branding */}
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <Link
-            href="/"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
-              padding: "6px 12px",
-              borderRadius: "8px",
-              background: "var(--bg-glass, rgba(255, 255, 255, 0.08))",
-              border: "1px solid var(--border-subtle, rgba(255, 255, 255, 0.14))",
-              color: "var(--text-main, rgba(255, 255, 255, 0.85))",
-              fontSize: "12px",
-              fontWeight: 600,
-              textDecoration: "none",
-              transition: "all 0.2s ease",
-            }}
-            title="Wixtory Apps Ana Sayfasına Dön"
-          >
-            <ArrowLeft size={14} />
-            <span className="hidden-mobile">Wixtory Apps</span>
-          </Link>
-
           <Link
             href={`/${localizedApp.slug}`}
             style={{
@@ -129,6 +106,14 @@ export function AppDetailNav({ app }: AppDetailNavProps) {
           }}
           className="desktop-app-nav"
         >
+          <Link
+            href="/"
+            style={{ fontSize: "14px", fontWeight: 500, color: "var(--text-secondary)", textDecoration: "none" }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "var(--text-main)")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-secondary)")}
+          >
+            Wixtory
+          </Link>
           <a
             href="#about"
             style={{ fontSize: "14px", fontWeight: 500, color: "var(--text-secondary)" }}
@@ -289,6 +274,9 @@ export function AppDetailNav({ app }: AppDetailNavProps) {
 
           <div style={{ height: "1px", background: "var(--border-subtle)" }} />
 
+          <Link href="/apps" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: "15px", fontWeight: 600, color: "var(--text-main)", textDecoration: "none" }}>
+            Apps
+          </Link>
           <a href="#about" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: "15px" }}>
             {nStr("nav_about")}
           </a>

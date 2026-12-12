@@ -4,7 +4,7 @@ import React, { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown, Check, ArrowLeft, Layers } from "lucide-react";
+import { Menu, X, ChevronDown, Check, Layers } from "lucide-react";
 import { useDomainTrackLanguageStore } from "@/store/domain-track-language-store";
 import { useDomainTrackThemeStore } from "@/store/domain-track-theme-store";
 import { languages } from "@/data/domain-track-translations";
@@ -85,30 +85,8 @@ export function Navbar() {
           height: "74px",
         }}
       >
-        {/* Brand Logo & Wixtory Apps Back Button */}
+        {/* Brand Logo */}
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <Link
-            href="/"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
-              padding: "6px 12px",
-              borderRadius: "8px",
-              background: "var(--dt-pill-bg, rgba(255, 255, 255, 0.08))",
-              border: "1px solid var(--dt-pill-border, rgba(255, 255, 255, 0.14))",
-              color: "var(--dt-text-primary, rgba(255, 255, 255, 0.85))",
-              fontSize: "12px",
-              fontWeight: 600,
-              textDecoration: "none",
-              transition: "all 0.2s ease",
-            }}
-            title="Wixtory Apps Ana Sayfasına Dön"
-          >
-            <ArrowLeft size={14} />
-            <span className="hidden-mobile">Wixtory Apps</span>
-          </Link>
-
           <Link
             href="/domain-track"
             style={{
@@ -139,6 +117,12 @@ export function Navbar() {
           }}
           className="dt-desktop-nav"
         >
+          <Link
+            href="/"
+            className="dt-nav-link"
+          >
+            Wixtory
+          </Link>
           {navItems.map((item) => {
             const isActive =
               pathname === item.href ||
@@ -341,6 +325,22 @@ export function Navbar() {
           }}
           className="dt-mobile-drawer"
         >
+          <Link
+            href="/"
+            onClick={() => setMobileOpen(false)}
+            style={{
+              padding: "12px 16px",
+              borderRadius: "10px",
+              fontSize: "15px",
+              fontWeight: 600,
+              textDecoration: "none",
+              color: "var(--dt-text-primary, rgba(255, 255, 255, 0.85))",
+              backgroundColor: "var(--dt-pill-bg, rgba(255, 255, 255, 0.04))",
+              border: "1px solid transparent",
+            }}
+          >
+            Wixtory
+          </Link>
           {navItems.map((item) => {
             const isActive =
               pathname === item.href ||

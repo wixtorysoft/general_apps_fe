@@ -20,7 +20,6 @@ import {
   ChevronDown,
   ChevronRight,
   ArrowRight,
-  ArrowLeft,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LanguageToggle } from "@/components/LanguageToggle";
@@ -224,32 +223,31 @@ export function MainNavbar() {
           gap: "16px",
         }}
       >
-        {/* Brand Logo & Back Button */}
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          {!isHome && (
-            <Link
-              href="/"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
-                padding: "6px 12px",
-                borderRadius: "8px",
-                background: "var(--bg-glass, rgba(255, 255, 255, 0.08))",
-                border: "1px solid var(--border-subtle, rgba(255, 255, 255, 0.14))",
-                color: "var(--text-main, rgba(255, 255, 255, 0.85))",
-                fontSize: "12px",
-                fontWeight: 600,
-                textDecoration: "none",
-                transition: "all 0.2s ease",
-              }}
-              title="Wixtory Apps Ana Sayfasına Dön"
-            >
-              <ArrowLeft size={14} />
-              <span className="hidden-mobile">Wixtory Apps</span>
-            </Link>
-          )}
-
+        {/* Brand Logo */}
+        {pathname.startsWith("/wixtory-player") ? (
+          <Link
+            href="/wixtory-player"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "10px",
+              textDecoration: "none",
+              flexShrink: 0,
+            }}
+            title="Wixtory Player"
+          >
+            <Image
+              src="/apps/wixtory-player-icon.png"
+              alt="Wixtory Player"
+              width={38}
+              height={38}
+              style={{ borderRadius: "10px", objectFit: "cover" }}
+            />
+            <span style={{ fontSize: "16px", fontWeight: 800, color: "var(--text-main)", letterSpacing: "-0.01em" }}>
+              Wixtory Player
+            </span>
+          </Link>
+        ) : (
           <Link
             href="/"
             style={{
@@ -262,7 +260,7 @@ export function MainNavbar() {
           >
             <ThemeLogo height={34} />
           </Link>
-        </div>
+        )}
 
         {/* Desktop Nav: Clean Essential Links with Projeler Dropdown & Privacy */}
         <nav
@@ -274,7 +272,7 @@ export function MainNavbar() {
             gap: "8px",
           }}
         >
-          {/* Ana Sayfa */}
+          {/* Wixtory */}
           <Link
             href="/"
             className="hub-nav-pill"
@@ -283,7 +281,19 @@ export function MainNavbar() {
               fontWeight: isHome ? 700 : 600,
             }}
           >
-            <span>{navStr("home")}</span>
+            <span>Wixtory</span>
+          </Link>
+
+          {/* Apps */}
+          <Link
+            href="/apps"
+            className="hub-nav-pill"
+            style={{
+              color: pathname.startsWith("/apps") ? "var(--primary)" : "var(--text-secondary)",
+              fontWeight: pathname.startsWith("/apps") ? 700 : 600,
+            }}
+          >
+            <span>Apps</span>
           </Link>
 
           {/* Projeler Dropdown */}
@@ -758,7 +768,7 @@ export function MainNavbar() {
                   minHeight: "48px",
                 }}
               >
-                <span>{navStr("home")}</span>
+                <span>Wixtory</span>
                 <ChevronRight size={16} color="var(--text-muted)" />
               </Link>
 
