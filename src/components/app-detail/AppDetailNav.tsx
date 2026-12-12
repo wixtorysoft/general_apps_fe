@@ -15,7 +15,7 @@ import {
   Menu,
   X,
   ExternalLink,
-  ChevronLeft,
+  ArrowLeft,
 } from "lucide-react";
 
 interface AppDetailNavProps {
@@ -54,35 +54,27 @@ export function AppDetailNav({ app }: AppDetailNavProps) {
         }}
       >
         {/* Left: Back to Portal & App Branding */}
-        <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
           <Link
             href="/"
             style={{
-              display: "flex",
+              display: "inline-flex",
               alignItems: "center",
               gap: "6px",
               padding: "6px 12px",
-              borderRadius: "10px",
-              background: "var(--bg-glass)",
-              border: "1px solid var(--border-subtle)",
-              color: "var(--text-secondary)",
-              fontSize: "13px",
+              borderRadius: "8px",
+              background: "var(--bg-glass, rgba(255, 255, 255, 0.08))",
+              border: "1px solid var(--border-subtle, rgba(255, 255, 255, 0.14))",
+              color: "var(--text-main, rgba(255, 255, 255, 0.85))",
+              fontSize: "12px",
               fontWeight: 600,
               textDecoration: "none",
               transition: "all 0.2s ease",
             }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = "var(--text-main)";
-              e.currentTarget.style.borderColor = "var(--border-active)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = "var(--text-secondary)";
-              e.currentTarget.style.borderColor = "var(--border-subtle)";
-            }}
+            title="Wixtory Apps Ana Sayfasına Dön"
           >
-            <ChevronLeft size={16} />
-            <ThemeLogo size={20} />
-            <span>Portal</span>
+            <ArrowLeft size={14} />
+            <span className="hidden-mobile">Wixtory Apps</span>
           </Link>
 
           <Link

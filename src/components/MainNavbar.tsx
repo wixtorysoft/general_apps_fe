@@ -20,6 +20,7 @@ import {
   ChevronDown,
   ChevronRight,
   ArrowRight,
+  ArrowLeft,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LanguageToggle } from "@/components/LanguageToggle";
@@ -223,19 +224,45 @@ export function MainNavbar() {
           gap: "16px",
         }}
       >
-        {/* Brand Logo */}
-        <Link
-          href="/"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            textDecoration: "none",
-            color: "inherit",
-            flexShrink: 0,
-          }}
-        >
-          <ThemeLogo height={34} />
-        </Link>
+        {/* Brand Logo & Back Button */}
+        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+          {!isHome && (
+            <Link
+              href="/"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "6px",
+                padding: "6px 12px",
+                borderRadius: "8px",
+                background: "var(--bg-glass, rgba(255, 255, 255, 0.08))",
+                border: "1px solid var(--border-subtle, rgba(255, 255, 255, 0.14))",
+                color: "var(--text-main, rgba(255, 255, 255, 0.85))",
+                fontSize: "12px",
+                fontWeight: 600,
+                textDecoration: "none",
+                transition: "all 0.2s ease",
+              }}
+              title="Wixtory Apps Ana Sayfasına Dön"
+            >
+              <ArrowLeft size={14} />
+              <span className="hidden-mobile">Wixtory Apps</span>
+            </Link>
+          )}
+
+          <Link
+            href="/"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              textDecoration: "none",
+              color: "inherit",
+              flexShrink: 0,
+            }}
+          >
+            <ThemeLogo height={34} />
+          </Link>
+        </div>
 
         {/* Desktop Nav: Clean Essential Links with Projeler Dropdown & Privacy */}
         <nav
