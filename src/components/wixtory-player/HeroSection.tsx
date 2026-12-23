@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Shield } from "lucide-react";
+import { Github, Shield } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { resolveI18n } from "@/i18n";
@@ -89,6 +89,31 @@ export function WixtoryPlayerHeroSection() {
               <div style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "2px", fontWeight: 600 }}>{t("metric_device_privacy")}</div>
             </div>
           </div>
+
+          <a
+            href="https://github.com/wixtorysoft/wixtory_player"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "10px",
+              width: "fit-content",
+              marginTop: "4px",
+              padding: "12px 18px",
+              borderRadius: "14px",
+              background: isDark ? "rgba(255,255,255,0.05)" : "rgba(15,23,42,0.04)",
+              border: `1px solid ${isDark ? "rgba(148,163,184,0.28)" : "rgba(148,163,184,0.45)"}`,
+              color: "var(--text-main)",
+              fontSize: "14px",
+              fontWeight: 700,
+              textDecoration: "none",
+            }}
+          >
+            <Github size={18} />
+            <span>{t("contact_source_label")}</span>
+            <span style={{ color: "var(--text-muted)", fontWeight: 600, fontSize: "12px" }}>github.com/wixtorysoft/wixtory_player</span>
+          </a>
         </div>
 
         <div style={{ display: "flex", justifyContent: "center", alignItems: "center", position: "relative", minHeight: "min(560px, 120vw)", width: "100%" }}>

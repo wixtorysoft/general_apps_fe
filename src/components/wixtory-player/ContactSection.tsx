@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Mail, MapPin, Globe, ExternalLink, Layers, Send } from "lucide-react";
+import { Mail, MapPin, Globe, ExternalLink, Layers, Send, Github } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { resolveI18n } from "@/i18n";
@@ -126,6 +126,15 @@ export function WixtoryPlayerContactSection() {
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={labelStyle}>{t("contact_youtube_label")}</div>
                     <div style={valueStyle}>@Wixtoryy</div>
+                  </div>
+                  <ExternalLink size={16} style={{ color: "var(--text-muted)", flexShrink: 0 }} />
+                </a>
+
+                <a href="https://github.com/wixtorysoft/wixtory_player" target="_blank" rel="noopener noreferrer" style={rowStyle}>
+                  <div style={iconBox("rgba(148,163,184,0.15)", "rgba(148,163,184,0.35)", isDark ? "#e2e8f0" : "#334155")}><Github size={20} /></div>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={labelStyle}>{t("contact_source_label")}</div>
+                    <div style={valueStyle}>github.com/wixtorysoft/wixtory_player</div>
                   </div>
                   <ExternalLink size={16} style={{ color: "var(--text-muted)", flexShrink: 0 }} />
                 </a>

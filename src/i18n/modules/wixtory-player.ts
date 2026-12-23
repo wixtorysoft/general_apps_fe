@@ -519,6 +519,7 @@ export const wixtoryPlayerI18n: I18nRecord = {
   contact_hub_label: { tr: "Uygulama ve Oyun Merkezi", en: "Apps & Games Hub", it: "Hub App e Giochi", pt: "Hub de Apps e Jogos", es: "Hub de Apps y Juegos", fr: "Hub Apps et Jeux", de: "Apps- & Spiele-Hub", ru: "Центр Приложений и Игр", ja: "アプリ＆ゲームハブ", zh: "应用与游戏中心", ar: "مركز التطبيقات والألعاب" },
   contact_email_label: { tr: "Doğrudan E-posta", en: "Direct Email", it: "Email Diretta", pt: "E-mail Direto", es: "Correo Directo", fr: "E-mail Direct", de: "Direkte E-Mail", ru: "Прямая Почта", ja: "直接メール", zh: "直接邮箱", ar: "البريد المباشر" },
   contact_youtube_label: { tr: "YouTube Kanalı", en: "YouTube Channel", it: "Canale YouTube", pt: "Canal do YouTube", es: "Canal de YouTube", fr: "Chaîne YouTube", de: "YouTube-Kanal", ru: "Канал YouTube", ja: "YouTubeチャンネル", zh: "YouTube 频道", ar: "قناة يوتيوب" },
+  contact_source_label: { tr: "Kaynak Kod", en: "Source Code", it: "Codice Sorgente", pt: "Código-fonte", es: "Código Fuente", fr: "Code Source", de: "Quellcode", ru: "Исходный код", ja: "ソースコード", zh: "源代码", ar: "الشيفرة المصدرية" },
   contact_location_label: { tr: "Konum", en: "Location", it: "Posizione", pt: "Localização", es: "Ubicación", fr: "Localisation", de: "Standort", ru: "Локация", ja: "所在地", zh: "位置", ar: "الموقع" },
   contact_location_value: { tr: "Türkiye", en: "Turkey", it: "Turchia", pt: "Turquia", es: "Turquía", fr: "Turquie", de: "Türkei", ru: "Турция", ja: "トルコ", zh: "土耳其", ar: "تركيا" }
 };
