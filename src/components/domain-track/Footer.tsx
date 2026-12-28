@@ -144,8 +144,6 @@ export function Footer() {
               {[
                 { label: t.footer_support_why_us, href: "/domain-track/why-us" },
                 { label: t.footer_support_faq, href: "/domain-track/faq" },
-                { label: t.nav_contact || "Contact", href: "/domain-track#contact" },
-                { label: t.footer_support_privacy, href: "/domain-track/privacy-policy" },
               ].map((item) => (
                 <li key={item.label}>
                   <Link

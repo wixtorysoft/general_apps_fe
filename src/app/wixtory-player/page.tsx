@@ -1,12 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import dynamic from "next/dynamic";
 import { MainNavbar } from "@/components/MainNavbar";
 import { MainFooter } from "@/components/MainFooter";
 import { useTheme } from "@/context/ThemeContext";
 import { WixtoryPlayerHeroSection } from "@/components/wixtory-player/HeroSection";
-import { WixtoryPlayerPrivacyModal } from "@/components/wixtory-player/PrivacyModal";
 
 const WixtoryPlayerScreenshotsSection = dynamic(
   () =>
@@ -40,14 +39,6 @@ const WixtoryPlayerComparisonSection = dynamic(
   { ssr: false }
 );
 
-const WixtoryPlayerPrivacySpotlightSection = dynamic(
-  () =>
-    import("@/components/wixtory-player/PrivacySpotlightSection").then(
-      (m) => m.WixtoryPlayerPrivacySpotlightSection
-    ),
-  { ssr: false }
-);
-
 const WixtoryPlayerFaqSection = dynamic(
   () =>
     import("@/components/wixtory-player/FaqSection").then(
@@ -56,18 +47,9 @@ const WixtoryPlayerFaqSection = dynamic(
   { ssr: false }
 );
 
-const WixtoryPlayerContactSection = dynamic(
-  () =>
-    import("@/components/wixtory-player/ContactSection").then(
-      (m) => m.WixtoryPlayerContactSection
-    ),
-  { ssr: false }
-);
-
 export default function WixtoryPlayerPage() {
   const { currentThemeMeta } = useTheme();
   const isDark = currentThemeMeta.isDark;
-  const [showPrivacyModal, setShowPrivacyModal] = useState(false);
 
   return (
     <div
@@ -106,12 +88,8 @@ export default function WixtoryPlayerPage() {
         <WixtoryPlayerKeyFeaturesSection />
         <WixtoryPlayerPillarsSection />
         <WixtoryPlayerComparisonSection />
-        <WixtoryPlayerPrivacySpotlightSection onOpenPrivacy={() => setShowPrivacyModal(true)} />
         <WixtoryPlayerFaqSection />
-        <WixtoryPlayerContactSection />
       </main>
-
-      <WixtoryPlayerPrivacyModal open={showPrivacyModal} onClose={() => setShowPrivacyModal(false)} />
 
       {/* Global CSS for Vinyl Animation */}
       <style jsx global>{`

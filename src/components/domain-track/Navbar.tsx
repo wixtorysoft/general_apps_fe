@@ -24,8 +24,6 @@ const navItems = [
   { key: "nav_features", href: "/domain-track/features" },
   { key: "nav_why_us", href: "/domain-track/why-us" },
   { key: "nav_faq", href: "/domain-track/faq" },
-  { key: "nav_contact", href: "/domain-track#contact" },
-  { key: "nav_privacy", href: "/domain-track/privacy-policy" },
 ] as const;
 
 export function Navbar() {

@@ -72,16 +72,10 @@ export function Navbar() {
   }, [mobileMenuOpen]);
 
   const isLinkActive = (link: (typeof navLinks)[number]) => {
-    if (link.sectionId === "contact") {
-      return (
-        normalizedPath === "/language-box/contact" ||
-        (isHomePage && hash === "#contact")
-      );
-    }
     if (link.href === "/language-box") {
-      return isHomePage && hash !== "#contact";
+      return isHomePage && (hash === "" || hash === "#hero");
     }
-    return normalizedPath === link.href.replace(/\/+$/, "");
+    return normalizedPath === link.href.replace(/\/+$/, "") || (isHomePage && !!link.sectionId && hash === `#${link.sectionId}`);
   };
 
   const handleNavClick = (link: (typeof navLinks)[number]) => {

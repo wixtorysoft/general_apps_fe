@@ -14,8 +14,6 @@ export const navLinks: NavLinkData[] = [
   { i18nKey: "nav_features", sectionId: "features", href: "/language-box/features" },
   { i18nKey: "nav_advantages", sectionId: "advantages", href: "/language-box/advantages" },
   { i18nKey: "nav_faq", sectionId: "faq", href: "/language-box/faq" },
-  { i18nKey: "nav_contact", sectionId: "contact", href: "/language-box#contact" },
-  { i18nKey: "nav_privacy", sectionId: "", href: "/language-box/privacy-policy" },
 ];
 
 export const LOGO_URL = "/language-box-logo.png";

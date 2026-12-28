@@ -17,8 +17,6 @@ const productLinks = [
 const supportLinks = [
   { i18nKey: "nav_advantages", href: "/language-box/advantages", sectionId: "advantages" },
   { i18nKey: "nav_faq", href: "/language-box/faq", sectionId: "faq" },
-  { i18nKey: "nav_contact", href: "/language-box#contact", sectionId: "contact" },
-  { i18nKey: "nav_privacy", href: "/language-box/privacy-policy", sectionId: "" },
   { i18nKey: "nav_cookie", href: "/cookie-policy", sectionId: "" },
 ] as const;
 
@@ -237,14 +235,6 @@ export function Footer() {
         <div className="border-t border-white/5 py-5 flex flex-col sm:flex-row justify-between items-center gap-3">
           <p className="text-white/30 text-xs">{t("footer_rights")}</p>
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            <Link
-              href="/language-box/privacy-policy"
-              className="inline-flex items-center gap-1.5 text-white/25 hover:text-emerald-400 text-xs transition-colors duration-300"
-            >
-              <Shield className="h-3 w-3" />
-              {t("privacy_policy")}
-            </Link>
-            <span className="text-white/10">|</span>
             <Link
               href="/cookie-policy"
               className="inline-flex items-center gap-1.5 text-white/25 hover:text-emerald-400 text-xs transition-colors duration-300"
