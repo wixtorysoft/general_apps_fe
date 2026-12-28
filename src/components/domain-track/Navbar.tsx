@@ -140,7 +140,7 @@ export function Navbar() {
                     : {}
                 }
               >
-                {t[item.key] || (item.key === "nav_contact" ? (language === "tr" ? "İletişim" : "Contact") : item.key)}
+                {t[item.key] || item.key}
               </Link>
             );
           })}
@@ -363,7 +363,7 @@ export function Navbar() {
                     : "1px solid transparent",
                 }}
               >
-                {t[item.key] || (item.key === "nav_contact" ? (language === "tr" ? "İletişim" : "Contact") : item.key)}
+                {t[item.key] || item.key}
               </Link>
             );
           })}
