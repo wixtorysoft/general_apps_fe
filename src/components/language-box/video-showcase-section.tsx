@@ -86,7 +86,7 @@ export function VideoShowcaseSection({
       <div className="video-ambient-glow absolute top-1/2 left-1/4 -translate-y-1/2 -translate-x-1/2 w-[550px] h-[550px] bg-red-600/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="video-ambient-glow absolute top-1/2 right-1/4 -translate-y-1/2 translate-x-1/2 w-[550px] h-[550px] bg-emerald-600/10 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         {showTitle && (
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <motion.div

@@ -33,7 +33,7 @@ export function ContactSection() {
       {/* Anchor for backward compatibility with #developer */}
       <span id="developer" className="absolute -top-24" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

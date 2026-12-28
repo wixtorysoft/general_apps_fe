@@ -269,11 +269,11 @@ h6 {
 
 .container {
   width: 100% !important;
-  max-width: 1440px !important;
+  max-width: 1720px !important;
   margin-left: auto !important;
   margin-right: auto !important;
-  padding-left: clamp(16px, 2.5vw, 32px) !important;
-  padding-right: clamp(16px, 2.5vw, 32px) !important;
+  padding-left: clamp(14px, 1.8vw, 24px) !important;
+  padding-right: clamp(14px, 1.8vw, 24px) !important;
   box-sizing: border-box !important;
 }
 
