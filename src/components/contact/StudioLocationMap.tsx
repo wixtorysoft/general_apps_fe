@@ -1,17 +1,17 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useCallback } from "react";
+import React, { useState, useRef } from "react";
 import {
   Clock,
   MapPin,
   Plus,
   Minus,
-  Layers,
   ExternalLink,
   Navigation,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { resolveI18n } from "@/i18n";
+import { appAccentStyle } from "@/components/hub/HubPrimitives";
 
 // Coordinates for Podium AVM, Yenimahalle, Ankara, Turkey
 const PODIUM_LAT = 39.9678;
@@ -29,25 +29,22 @@ function latLngToTile(lat: number, lng: number, zoom: number) {
   return { x, y };
 }
 
-// Convert tile coordinate to lat/lng (north-west corner)
-function tileToLatLng(x: number, y: number, zoom: number) {
-  const n = Math.pow(2, zoom);
-  const lng = (x / n) * 360 - 180;
-  const latRad = Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / n)));
-  const lat = (latRad * 180) / Math.PI;
-  return { lat, lng };
-}
-
 export function StudioLocationMap() {
   const { language } = useLanguage();
   const [zoom, setZoom] = useState(DEFAULT_ZOOM);
   const [isSatellite, setIsSatellite] = useState(false);
   const [panOffset, setPanOffset] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
-  const dragStartRef = useRef<{ startX: number; startY: number; initPanX: number; initPanY: number } | null>(null);
+  const dragStartRef = useRef<{
+    startX: number;
+    startY: number;
+    initPanX: number;
+    initPanY: number;
+  } | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const tContact = (key: any) => resolveI18n("contact", key, language);
+  const tContact = (key: string) => resolveI18n("contact", key, language);
+  const hubStr = (key: string) => resolveI18n("hub", key, language);
 
   const handleZoomIn = () => setZoom((prev) => Math.min(prev + 1, 18));
   const handleZoomOut = () => setZoom((prev) => Math.max(prev - 1, 13));
@@ -117,9 +114,10 @@ export function StudioLocationMap() {
 
   return (
     <div
+      className="hub-location-map"
       style={{
         width: "100%",
-        maxWidth: "1060px",
+        maxWidth: 1060,
         margin: "0 auto",
       }}
     >
@@ -128,31 +126,21 @@ export function StudioLocationMap() {
         style={{
           display: "flex",
           alignItems: "center",
-          gap: "12px",
-          marginBottom: "16px",
+          gap: 12,
+          marginBottom: 16,
           padding: "0 4px",
         }}
       >
-        <div
-          style={{
-            width: "36px",
-            height: "36px",
-            borderRadius: "10px",
-            backgroundColor: "rgba(16, 185, 129, 0.12)",
-            border: "1px solid rgba(16, 185, 129, 0.3)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            color: "#10b981",
-            flexShrink: 0,
-          }}
+        <span
+          className="hub-icon-box hub-icon-box-sm"
+          style={appAccentStyle("var(--accent-emerald)")}
         >
-          <MapPin size={18} />
-        </div>
+          <MapPin size={18} aria-hidden="true" />
+        </span>
         <div>
           <h2
             style={{
-              fontSize: "18px",
+              fontSize: 18,
               fontWeight: 800,
               color: "var(--text-main)",
               letterSpacing: "-0.01em",
@@ -163,9 +151,9 @@ export function StudioLocationMap() {
           </h2>
           <p
             style={{
-              fontSize: "13px",
+              fontSize: 13,
               color: "var(--text-secondary)",
-              margin: "2px 0 0 0",
+              margin: "2px 0 0",
             }}
           >
             {tContact("map_address")}
@@ -175,12 +163,11 @@ export function StudioLocationMap() {
 
       {/* Map Container Card */}
       <div
-        className="glass-card"
+        className="hub-panel"
         style={{
-          borderRadius: "24px",
+          borderRadius: 24,
           overflow: "hidden",
           border: "1px solid var(--border-subtle)",
-          boxShadow: "0 20px 40px -15px rgba(0, 0, 0, 0.08)",
           background: "var(--bg-card)",
           position: "relative",
         }}
@@ -189,8 +176,8 @@ export function StudioLocationMap() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-            gap: "12px",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
+            gap: 12,
             padding: "16px 20px",
             background: "var(--bg-card)",
             borderBottom: "1px solid var(--border-subtle)",
@@ -200,51 +187,24 @@ export function StudioLocationMap() {
         >
           {/* Working Hours Chip */}
           <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "12px",
-              padding: "10px 16px",
-              borderRadius: "14px",
-              background: "rgba(16, 185, 129, 0.06)",
-              border: "1px solid rgba(16, 185, 129, 0.2)",
-            }}
+            className="hub-info-chip"
+            style={appAccentStyle("var(--accent-emerald)")}
           >
-            <div
+            <span
+              className="hub-icon-box hub-icon-box-sm"
               style={{
-                width: "32px",
-                height: "32px",
+                width: 32,
+                height: 32,
                 borderRadius: "50%",
-                background: "rgba(16, 185, 129, 0.15)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "#10b981",
-                flexShrink: 0,
               }}
             >
-              <Clock size={16} />
-            </div>
-            <div>
-              <div
-                style={{
-                  fontSize: "10px",
-                  fontWeight: 800,
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
-                  color: "#10b981",
-                }}
-              >
+              <Clock size={16} aria-hidden="true" />
+            </span>
+            <div style={{ minWidth: 0 }}>
+              <div className="hub-info-chip-label">
                 {tContact("hours_label")}
               </div>
-              <div
-                style={{
-                  fontSize: "13px",
-                  fontWeight: 700,
-                  color: "var(--text-main)",
-                  marginTop: "1px",
-                }}
-              >
+              <div className="hub-info-chip-value">
                 {tContact("hours_value")}
               </div>
             </div>
@@ -252,51 +212,24 @@ export function StudioLocationMap() {
 
           {/* Region & Address Chip */}
           <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "12px",
-              padding: "10px 16px",
-              borderRadius: "14px",
-              background: "rgba(16, 185, 129, 0.06)",
-              border: "1px solid rgba(16, 185, 129, 0.2)",
-            }}
+            className="hub-info-chip"
+            style={appAccentStyle("var(--accent-emerald)")}
           >
-            <div
+            <span
+              className="hub-icon-box hub-icon-box-sm"
               style={{
-                width: "32px",
-                height: "32px",
+                width: 32,
+                height: 32,
                 borderRadius: "50%",
-                background: "rgba(16, 185, 129, 0.15)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "#10b981",
-                flexShrink: 0,
               }}
             >
-              <MapPin size={16} />
-            </div>
-            <div>
-              <div
-                style={{
-                  fontSize: "10px",
-                  fontWeight: 800,
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
-                  color: "#10b981",
-                }}
-              >
+              <MapPin size={16} aria-hidden="true" />
+            </span>
+            <div style={{ minWidth: 0 }}>
+              <div className="hub-info-chip-label">
                 {tContact("region_label")}
               </div>
-              <div
-                style={{
-                  fontSize: "13px",
-                  fontWeight: 700,
-                  color: "var(--text-main)",
-                  marginTop: "1px",
-                }}
-              >
+              <div className="hub-info-chip-value">
                 {tContact("region_value")}
               </div>
             </div>
@@ -316,11 +249,14 @@ export function StudioLocationMap() {
           style={{
             position: "relative",
             width: "100%",
-            height: "440px",
-            backgroundColor: isSatellite ? "#0a1128" : "#f1ede6",
+            height: 440,
+            backgroundColor: isSatellite
+              ? "var(--map-satellite-canvas)"
+              : "var(--map-canvas)",
             overflow: "hidden",
             cursor: isDragging ? "grabbing" : "grab",
             userSelect: "none",
+            touchAction: "pan-y",
           }}
         >
           {/* Dynamic Tiles Grid Container */}
@@ -330,8 +266,8 @@ export function StudioLocationMap() {
               top: "50%",
               left: "50%",
               transform: `translate(calc(-50% + ${panOffset.x}px), calc(-50% + ${panOffset.y}px))`,
-              width: "1280px",
-              height: "1280px",
+              width: 1280,
+              height: 1280,
               display: "grid",
               gridTemplateColumns: "repeat(5, 256px)",
               gridTemplateRows: "repeat(5, 256px)",
@@ -350,8 +286,8 @@ export function StudioLocationMap() {
                   <div
                     key={`${zoom}-${tx}-${ty}`}
                     style={{
-                      width: "256px",
-                      height: "256px",
+                      width: 256,
+                      height: 256,
                       backgroundImage: `url(${tileUrl})`,
                       backgroundSize: "256px 256px",
                       backgroundRepeat: "no-repeat",
@@ -369,13 +305,16 @@ export function StudioLocationMap() {
               top: "50%",
               left: "50%",
               transform: `translate(calc(-50% + ${panOffset.x}px), calc(-50% + ${panOffset.y}px))`,
-              width: "180px",
-              height: "180px",
+              width: 180,
+              height: 180,
               borderRadius: "50%",
-              backgroundColor: "rgba(16, 185, 129, 0.18)",
-              border: "2px solid rgba(16, 185, 129, 0.6)",
+              backgroundColor:
+                "color-mix(in srgb, var(--accent-emerald) 18%, transparent)",
+              border:
+                "2px solid color-mix(in srgb, var(--accent-emerald) 60%, transparent)",
               pointerEvents: "none",
-              boxShadow: "0 0 30px rgba(16, 185, 129, 0.25)",
+              boxShadow:
+                "0 0 30px color-mix(in srgb, var(--accent-emerald) 25%, transparent)",
             }}
           />
 
@@ -395,15 +334,16 @@ export function StudioLocationMap() {
           >
             <div
               style={{
-                width: "40px",
-                height: "40px",
+                width: 40,
+                height: 40,
                 borderRadius: "50% 50% 50% 0",
                 transform: "rotate(-45deg)",
-                background: "linear-gradient(135deg, #10b981 0%, #047857 100%)",
+                background:
+                  "linear-gradient(135deg, var(--accent-emerald) 0%, color-mix(in srgb, var(--accent-emerald) 55%, var(--primary)) 100%)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                boxShadow: "0 6px 16px rgba(0,0,0,0.35)",
+                boxShadow: "0 6px 16px rgba(0, 0, 0, 0.35)",
                 border: "2px solid #ffffff",
               }}
             >
@@ -416,17 +356,17 @@ export function StudioLocationMap() {
                   justifyContent: "center",
                 }}
               >
-                <MapPin size={18} fill="#ffffff" />
+                <MapPin size={18} fill="#ffffff" aria-hidden="true" />
               </div>
             </div>
             {/* Marker Shadow */}
             <div
               style={{
-                width: "12px",
-                height: "4px",
+                width: 12,
+                height: 4,
                 borderRadius: "50%",
-                background: "rgba(0,0,0,0.3)",
-                marginTop: "2px",
+                background: "rgba(0, 0, 0, 0.3)",
+                marginTop: 2,
               }}
             />
           </div>
@@ -435,58 +375,36 @@ export function StudioLocationMap() {
           <div
             style={{
               position: "absolute",
-              top: "16px",
-              left: "16px",
+              top: 16,
+              left: 16,
               display: "flex",
               flexDirection: "column",
-              borderRadius: "10px",
+              borderRadius: 10,
               overflow: "hidden",
-              boxShadow: "0 4px 14px rgba(0,0,0,0.15)",
+              boxShadow: "0 4px 14px rgba(0, 0, 0, 0.15)",
               border: "1px solid var(--border-subtle)",
               background: "var(--bg-card)",
               zIndex: 10,
             }}
           >
             <button
+              type="button"
               onClick={handleZoomIn}
-              aria-label="Zoom In"
-              style={{
-                width: "34px",
-                height: "34px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                background: "transparent",
-                border: "none",
-                borderBottom: "1px solid var(--border-subtle)",
-                color: "var(--text-main)",
-                cursor: "pointer",
-                transition: "background-color 0.2s",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "var(--bg-glass)")}
-              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "transparent")}
+              aria-label={hubStr("map_zoom_in")}
+              title={hubStr("map_zoom_in")}
+              className="hub-map-btn"
+              style={{ borderBottom: "1px solid var(--border-subtle)" }}
             >
-              <Plus size={16} />
+              <Plus size={16} aria-hidden="true" />
             </button>
             <button
+              type="button"
               onClick={handleZoomOut}
-              aria-label="Zoom Out"
-              style={{
-                width: "34px",
-                height: "34px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                background: "transparent",
-                border: "none",
-                color: "var(--text-main)",
-                cursor: "pointer",
-                transition: "background-color 0.2s",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "var(--bg-glass)")}
-              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "transparent")}
+              aria-label={hubStr("map_zoom_out")}
+              title={hubStr("map_zoom_out")}
+              className="hub-map-btn"
             >
-              <Minus size={16} />
+              <Minus size={16} aria-hidden="true" />
             </button>
           </div>
 
@@ -494,30 +412,20 @@ export function StudioLocationMap() {
           <div
             style={{
               position: "absolute",
-              top: "16px",
-              right: "16px",
+              top: 16,
+              right: 16,
               zIndex: 10,
             }}
           >
             <button
+              type="button"
               onClick={() => setIsSatellite(!isSatellite)}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "6px",
-                padding: "8px 14px",
-                borderRadius: "10px",
-                background: isSatellite ? "#10b981" : "var(--bg-card)",
-                color: isSatellite ? "#ffffff" : "var(--text-main)",
-                border: "1px solid var(--border-subtle)",
-                boxShadow: "0 4px 14px rgba(0,0,0,0.15)",
-                fontSize: "12px",
-                fontWeight: 700,
-                cursor: "pointer",
-                transition: "all 0.2s ease",
-              }}
+              aria-pressed={isSatellite}
+              className="hub-map-toggle"
             >
-              <span>{isSatellite ? "🗺 Harita" : "🗺 Uydu"}</span>
+              <span>
+                {isSatellite ? tContact("map_btn") : tContact("satellite_btn")}
+              </span>
             </button>
           </div>
 
@@ -525,13 +433,17 @@ export function StudioLocationMap() {
           <div
             style={{
               position: "absolute",
-              bottom: "4px",
-              right: "8px",
-              fontSize: "10px",
-              color: isSatellite ? "rgba(255,255,255,0.7)" : "rgba(0,0,0,0.6)",
-              background: isSatellite ? "rgba(0,0,0,0.6)" : "rgba(255,255,255,0.85)",
+              bottom: 4,
+              right: 8,
+              fontSize: 10,
+              color: isSatellite
+                ? "rgba(255, 255, 255, 0.75)"
+                : "var(--text-secondary)",
+              background: isSatellite
+                ? "rgba(0, 0, 0, 0.55)"
+                : "var(--bg-card)",
               padding: "2px 8px",
-              borderRadius: "4px",
+              borderRadius: 4,
               pointerEvents: "none",
               zIndex: 10,
             }}
@@ -546,7 +458,8 @@ export function StudioLocationMap() {
             display: "flex",
             alignItems: "center",
             justifyContent: "flex-end",
-            gap: "12px",
+            flexWrap: "wrap",
+            gap: 12,
             padding: "14px 20px",
             background: "var(--bg-card)",
             borderTop: "1px solid var(--border-subtle)",
@@ -556,59 +469,19 @@ export function StudioLocationMap() {
             href={googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
-              fontSize: "12.5px",
-              fontWeight: 700,
-              color: "var(--text-secondary)",
-              textDecoration: "none",
-              padding: "6px 12px",
-              borderRadius: "8px",
-              transition: "all 0.2s",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = "#10b981";
-              e.currentTarget.style.backgroundColor = "rgba(16, 185, 129, 0.08)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = "var(--text-secondary)";
-              e.currentTarget.style.backgroundColor = "transparent";
-            }}
+            className="hub-map-link"
           >
             <span>{tContact("open_maps")}</span>
-            <ExternalLink size={13} />
+            <ExternalLink size={13} aria-hidden="true" />
           </a>
 
           <a
             href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
-              fontSize: "12.5px",
-              fontWeight: 700,
-              color: "#10b981",
-              textDecoration: "none",
-              padding: "6px 14px",
-              borderRadius: "8px",
-              backgroundColor: "rgba(16, 185, 129, 0.1)",
-              border: "1px solid rgba(16, 185, 129, 0.25)",
-              transition: "all 0.2s",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = "#10b981";
-              e.currentTarget.style.color = "#ffffff";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = "rgba(16, 185, 129, 0.1)";
-              e.currentTarget.style.color = "#10b981";
-            }}
+            className="hub-map-link hub-map-link-primary"
           >
-            <Navigation size={13} />
+            <Navigation size={13} aria-hidden="true" />
             <span>{tContact("directions")}</span>
           </a>
         </div>
@@ -616,4 +489,3 @@ export function StudioLocationMap() {
     </div>
   );
 }
-

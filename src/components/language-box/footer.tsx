@@ -9,6 +9,7 @@ import { Shield, Gamepad2, Mail, ChevronRight, Globe, ExternalLink, Cookie } fro
 const productLinks = [
   { i18nKey: "nav_home", href: "/language-box", sectionId: "hero" },
   { i18nKey: "nav_screenshots", href: "/language-box/screenshots", sectionId: "screenshots" },
+  { i18nKey: "nav_videos", href: "/language-box#videos", sectionId: "videos" },
   { i18nKey: "nav_games", href: "/language-box/games", sectionId: "games" },
   { i18nKey: "nav_features", href: "/language-box/features", sectionId: "features" },
 ] as const;
@@ -47,7 +48,7 @@ export function Footer() {
             <Link href="/language-box" className="inline-flex items-center gap-3 mb-4">
               <img
                 src={LOGO_URL}
-                alt="Language Box Logo"
+                alt={t("app_title")}
                 className="h-9 md:h-10 w-auto object-contain shrink-0 rounded-lg drop-shadow-sm"
               />
               <span className="text-lg font-bold bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 bg-clip-text text-transparent">
@@ -86,7 +87,7 @@ export function Footer() {
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors group/hub"
               >
                 <span className="group-hover/hub:-translate-x-0.5 transition-transform">←</span>
-                <span>Wixtory Apps Ana Sayfası</span>
+                <span>{t("nav_back_to_hub")}</span>
               </Link>
             </div>
           </div>
@@ -165,7 +166,7 @@ export function Footer() {
                     <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 21.99 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 21.99C7.79 22.03 6.8 20.68 5.96 19.47C4.25 16.97 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z" />
                   </svg>
                   <div className="flex flex-col leading-none text-left">
-                    <span className="store-btn-sub text-[10px] font-normal uppercase tracking-wide" style={{ color: "rgba(255, 255, 255, 0.75)" }}>Download on the</span>
+                    <span className="store-btn-sub text-[10px] font-normal uppercase tracking-wide" style={{ color: "rgba(255, 255, 255, 0.75)" }}>{resolveI18n("common", "download_on_app_store", language)}</span>
                     <span className="store-btn-title text-base font-semibold -mt-0.5" style={{ color: "#ffffff" }}>App Store</span>
                   </div>
                 </a>
@@ -192,7 +193,7 @@ export function Footer() {
                     </defs>
                   </svg>
                   <div className="flex flex-col leading-none text-left">
-                    <span className="store-btn-sub text-[10px] font-normal uppercase tracking-wide" style={{ color: "rgba(255, 255, 255, 0.75)" }}>GET IT ON</span>
+                    <span className="store-btn-sub text-[10px] font-normal uppercase tracking-wide" style={{ color: "rgba(255, 255, 255, 0.75)" }}>{resolveI18n("common", "get_it_on_google_play", language)}</span>
                     <span className="store-btn-title text-base font-semibold -mt-0.5" style={{ color: "#ffffff" }}>Google Play</span>
                   </div>
                 </a>
@@ -263,7 +264,7 @@ export function Footer() {
               {resolveI18n("cookie", "cookie_manage_btn", language)}
             </button>
             <span className="text-white/10">|</span>
-            <span className="text-white/20 text-xs">Made with 💚 by Wixtory</span>
+            <span className="text-white/20 text-xs">{t("footer_made_with")}</span>
           </div>
         </div>
       </div>

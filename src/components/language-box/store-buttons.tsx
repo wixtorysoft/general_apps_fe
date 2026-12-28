@@ -66,8 +66,8 @@ function GooglePlayLogo({ className }: { className?: string }) {
 
 export function StoreButtons() {
   const { language } = useLanguage();
-  const applePrefix = resolveI18n("common", "download_on_app_store", language) || "Download on the";
-  const googlePrefix = resolveI18n("common", "get_it_on_google_play", language) || "GET IT ON";
+  const applePrefix = resolveI18n("common", "download_on_app_store", language);
+  const googlePrefix = resolveI18n("common", "get_it_on_google_play", language);
 
   return (
     <div className="flex flex-wrap gap-3">

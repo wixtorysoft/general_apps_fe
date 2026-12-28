@@ -22,9 +22,16 @@ import {
   MessageSquare,
   Terminal,
   ArrowRight,
-  Shield,
-  Smartphone,
 } from "lucide-react";
+import { resolveI18n } from "@/i18n";
+import {
+  FadeIn,
+  Reveal,
+  PageHero,
+  SectionHeading,
+  WindowShell,
+  appAccentStyle,
+} from "@/components/hub/HubPrimitives";
 
 import { LanguageCode } from "@/data/translations";
 
@@ -285,6 +292,71 @@ export default function DeveloperPage() {
       ja: "エンタープライズ水準のSpring Bootマイクロサービス、JWTによるゼロトラスト変更保護、TLS 1.3通信、MinIO S3による高速メディア配信。",
       zh: "企业级 Spring Boot 分布式微服务中枢，JWT 零信任安全数据校验体系，全面启用 TLS 1.3 传输加密，依托 MinIO 对象存储集群实现低延迟极速媒体分发。",
       ar: "خدمات مصغرة مؤسسية بـ Spring Boot مع حماية Zero-Trust وتشفير TLS 1.3 وتخزين كائنات MinIO لتوزيع وسائط عالي السرعة وبدون تأخير."
+    },
+    role_tag: {
+      tr: "Kıdemli Yazılım Mühendisi", en: "Senior Software Engineer", it: "Senior Software Engineer", pt: "Engenheiro de Software Sênior",
+      es: "Ingeniero de Software Senior", fr: "Ingénieur Logiciel Senior", de: "Senior Software Engineer", ru: "Ведущий инженер-программист",
+      ja: "シニアソフトウェアエンジニア", zh: "资深软件工程师", ar: "مهندس برمجيات أول"
+    },
+    company_tag: {
+      tr: "Wixtory Uygulamaları", en: "Wixtory Apps", it: "App Wixtory", pt: "Apps Wixtory",
+      es: "Apps Wixtory", fr: "Applications Wixtory", de: "Wixtory Apps", ru: "Приложения Wixtory",
+      ja: "Wixtory アプリ", zh: "Wixtory 应用", ar: "تطبيقات Wixtory"
+    },
+    location_value: {
+      tr: "Ankara, Yenimahalle, Türkiye", en: "Ankara, Yenimahalle, Türkiye", it: "Ankara, Yenimahalle, Turchia", pt: "Ancara, Yenimahalle, Turquia",
+      es: "Ankara, Yenimahalle, Turquía", fr: "Ankara, Yenimahalle, Turquie", de: "Ankara, Yenimahalle, Türkei", ru: "Анкара, Енимахалле, Турция",
+      ja: "アンカラ、イェニマハレ、トルコ", zh: "土耳其 安卡拉 耶尼马哈莱", ar: "أنقرة، يني محلّة، تركيا"
+    },
+    copy_title: {
+      tr: "E-postayı Kopyala", en: "Copy Email", it: "Copia Email", pt: "Copiar E-mail",
+      es: "Copiar Correo", fr: "Copier l'E-mail", de: "E-Mail Kopieren", ru: "Скопировать эл. почту",
+      ja: "メールアドレスをコピー", zh: "复制电子邮箱", ar: "نسخ البريد الإلكتروني"
+    },
+    tag_languages: {
+      tr: "11 Dil", en: "11 Languages", it: "11 Lingue", pt: "11 Idiomas",
+      es: "11 Idiomas", fr: "11 Langues", de: "11 Sprachen", ru: "11 Языков",
+      ja: "11言語", zh: "11 种语言", ar: "11 لغة"
+    },
+    tag_zero_accounts: {
+      tr: "Hesapsız", en: "Zero Accounts", it: "Zero Account", pt: "Sem Contas",
+      es: "Sin Cuentas", fr: "Sans Compte", de: "Ohne Konto", ru: "Без Аккаунтов",
+      ja: "アカウント不要", zh: "零账号", ar: "بدون حسابات"
+    },
+    tag_domain_search: {
+      tr: "Alan Adı Sorgulama", en: "Domain Search", it: "Ricerca Domini", pt: "Busca de Domínios",
+      es: "Búsqueda de Dominios", fr: "Recherche de Domaines", de: "Domain-Suche", ru: "Поиск Доменов",
+      ja: "ドメイン検索", zh: "域名查询", ar: "البحث عن النطاقات"
+    },
+    tag_tld_filter: {
+      tr: "TLD Filtresi", en: "TLD Filter", it: "Filtro TLD", pt: "Filtro de TLD",
+      es: "Filtro TLD", fr: "Filtre TLD", de: "TLD-Filter", ru: "Фильтр TLD",
+      ja: "TLDフィルター", zh: "TLD 筛选", ar: "تصفية النطاقات"
+    },
+    tag_https_api: {
+      tr: "HTTPS API", en: "HTTPS API", it: "API HTTPS", pt: "API HTTPS",
+      es: "API HTTPS", fr: "API HTTPS", de: "HTTPS-API", ru: "HTTPS API",
+      ja: "HTTPS API", zh: "HTTPS API", ar: "واجهة HTTPS API"
+    },
+    tag_local_cache: {
+      tr: "Yerel Önbellek", en: "Local Cache", it: "Cache Locale", pt: "Cache Local",
+      es: "Caché Local", fr: "Cache Local", de: "Lokaler Cache", ru: "Локальный Кэш",
+      ja: "ローカルキャッシュ", zh: "本地缓存", ar: "ذاكرة محلية"
+    },
+    tag_seven_horoscopes: {
+      tr: "7 Periyotlu Burç", en: "7-Period Horoscopes", it: "Oroscopi in 7 Periodi", pt: "Horóscopos em 7 Períodos",
+      es: "Horóscopos de 7 Períodos", fr: "Horoscopes sur 7 Périodes", de: "7-Zeitraum-Horoskope", ru: "Гороскопы на 7 Периодов",
+      ja: "7期間ホロスコープ", zh: "7 周期运势", ar: "أبراج بـ 7 فترات"
+    },
+    tag_nlp_engine: {
+      tr: "NLP Motoru", en: "NLP Engine", it: "Motore NLP", pt: "Motor NLP",
+      es: "Motor NLP", fr: "Moteur NLP", de: "NLP-Engine", ru: "NLP-Движок",
+      ja: "NLPエンジン", zh: "NLP 引擎", ar: "محرك NLP"
+    },
+    tag_responsive_ui: {
+      tr: "Uyumlu Arayüz", en: "Responsive UI", it: "UI Responsiva", pt: "UI Responsiva",
+      es: "UI Adaptable", fr: "UI Responsive", de: "Responsive UI", ru: "Адаптивный Интерфейс",
+      ja: "レスポンシブUI", zh: "响应式界面", ar: "واجهة متجاوبة"
     }
   };
 
@@ -302,22 +374,31 @@ export default function DeveloperPage() {
       name: "Wixtory Language Box",
       badge: dStr("app_lang_badge"),
       description: dStr("app_lang_desc"),
-      tags: ["Flutter", "SQLite", "SRS Algorithm", "11 Languages", "Zero Accounts"],
+      tags: [
+        "Flutter",
+        "SQLite",
+        dStr("tag_languages"),
+        dStr("tag_zero_accounts"),
+      ],
       href: "/language-box",
       icon: BookOpen,
-      accentColor: "#10b981",
-      gradient: "linear-gradient(135deg, #10b981, #06b6d4)",
+      accentColor: "var(--accent-emerald)",
     },
     {
       id: "domain-track",
       name: "Wixtory: Domain Track",
       badge: dStr("app_domain_badge"),
       description: dStr("app_domain_desc"),
-      tags: ["Flutter", "Domain Search", "TLD Filter", "HTTPS API", "Local Cache"],
+      tags: [
+        "Flutter",
+        dStr("tag_domain_search"),
+        dStr("tag_tld_filter"),
+        dStr("tag_https_api"),
+        dStr("tag_local_cache"),
+      ],
       href: "/domain-track",
       icon: Globe,
-      accentColor: "#0ea5e9",
-      gradient: "linear-gradient(135deg, #0ea5e9, #3b82f6)",
+      accentColor: "var(--accent-sky)",
     },
     {
       id: "astrovibe",
@@ -325,11 +406,15 @@ export default function DeveloperPage() {
       badge: dStr("app_astro_badge"),
       isComingSoon: true,
       description: dStr("app_astro_desc"),
-      tags: ["Flutter", "Spring Boot", "MinIO CDN", "7-Period Horoscopes"],
+      tags: [
+        "Flutter",
+        "Spring Boot",
+        "MinIO CDN",
+        dStr("tag_seven_horoscopes"),
+      ],
       href: "/astrovibe",
       icon: Sparkles,
-      accentColor: "#ec4899",
-      gradient: "linear-gradient(135deg, #ec4899, #8b5cf6)",
+      accentColor: "var(--accent-rose)",
     },
     {
       id: "excuse",
@@ -337,11 +422,15 @@ export default function DeveloperPage() {
       badge: dStr("app_excuse_badge"),
       isComingSoon: true,
       description: dStr("app_excuse_desc"),
-      tags: ["Spring Boot", "NLP Engine", "Flutter", "Responsive UI"],
+      tags: [
+        "Spring Boot",
+        dStr("tag_nlp_engine"),
+        "Flutter",
+        dStr("tag_responsive_ui"),
+      ],
       href: "/excuse",
       icon: MessageSquare,
-      accentColor: "#f59e0b",
-      gradient: "linear-gradient(135deg, #f59e0b, #ef4444)",
+      accentColor: "var(--accent-amber)",
     },
   ];
 
@@ -350,153 +439,102 @@ export default function DeveloperPage() {
       title: dStr("pillar_privacy_title"),
       subtitle: dStr("pillar_privacy_sub"),
       icon: Lock,
-      color: "#10b981",
+      color: "var(--accent-emerald)",
       description: dStr("pillar_privacy_desc"),
     },
     {
       title: dStr("pillar_perf_title"),
       subtitle: dStr("pillar_perf_sub"),
       icon: Zap,
-      color: "#38bdf8",
+      color: "var(--accent-sky)",
       description: dStr("pillar_perf_desc"),
     },
     {
       title: dStr("pillar_domain_title"),
       subtitle: dStr("pillar_domain_sub"),
       icon: Cpu,
-      color: "#a855f7",
+      color: "var(--accent-violet)",
       description: dStr("pillar_domain_desc"),
     },
     {
       title: dStr("pillar_infra_title"),
       subtitle: dStr("pillar_infra_sub"),
       icon: Layers,
-      color: "#f59e0b",
+      color: "var(--accent-amber)",
       description: dStr("pillar_infra_desc"),
     },
   ];
 
   return (
-    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+    <div className="hub-page">
+      <div className="hub-ambient" aria-hidden="true">
+        <span className="hub-orb hub-orb-1" />
+        <span className="hub-orb hub-orb-2" />
+      </div>
+
       {/* Ecosystem Hub Top Navbar */}
       <MainNavbar />
 
       {/* Main Content Area */}
-      <main style={{ flex: 1, padding: "50px 0 90px 0" }}>
-        <div className="container" style={{ maxWidth: "980px" }}>
-          
-          {/* Hero Profile Header */}
-          <div style={{ textAlign: "center", marginBottom: "40px" }}>
-            <span
-              className="pill-badge"
-              style={{
-                background: "var(--badge-bg)",
-                borderColor: "var(--border-active)",
-                color: "var(--primary)",
-                marginBottom: "16px",
-                padding: "6px 16px",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                fontWeight: 700,
-              }}
-            >
-              <Code size={15} />
-              <span>{dStr("hero_badge")}</span>
-            </span>
-
-            <h1
-              style={{
-                fontSize: "clamp(34px, 5.5vw, 50px)",
-                fontWeight: 900,
-                letterSpacing: "-0.03em",
-                marginBottom: "12px",
-                color: "var(--text-main)",
-                lineHeight: "1.15",
-              }}
-            >
-              Wixtory
-            </h1>
-
-            <p
-              style={{
-                fontSize: "18px",
-                color: "var(--primary)",
-                fontWeight: 650,
-                marginBottom: "8px",
-              }}
-            >
-              {dStr("hero_role")}
-            </p>
-
-            <p
-              style={{
-                fontSize: "15px",
-                color: "var(--text-secondary)",
-                maxWidth: "640px",
-                margin: "0 auto",
-                lineHeight: "1.6",
-              }}
-            >
-              {dStr("hero_bio")}
-            </p>
-          </div>
-
-          {/* Profile & Contact Details Card */}
-          <div
-            className="glass-card"
+      <main className="hub-main">
+        <PageHero
+          badge={dStr("hero_badge")}
+          icon={<Code size={15} aria-hidden="true" />}
+          title="Wixtory"
+          subtitle={dStr("hero_role")}
+        >
+          <p
             style={{
-              padding: "clamp(24px, 4vw, 36px)",
-              borderRadius: "28px",
-              border: "1.5px solid var(--border-active)",
-              background: "var(--bg-card)",
-              boxShadow: "var(--shadow-card)",
-              marginBottom: "44px",
-              position: "relative",
-              overflow: "hidden",
+              maxWidth: 640,
+              margin: "12px auto 0",
+              textAlign: "center",
+              fontSize: 15,
+              lineHeight: 1.65,
+              color: "var(--text-secondary)",
             }}
           >
-            {/* Ambient accent background blur */}
-            <div
-              style={{
-                position: "absolute",
-                top: 0,
-                right: 0,
-                width: "280px",
-                height: "280px",
-                background: "radial-gradient(circle, var(--primary) 0%, transparent 70%)",
-                opacity: 0.12,
-                filter: "blur(60px)",
-                pointerEvents: "none",
-              }}
-            />
+            {dStr("hero_bio")}
+          </p>
+        </PageHero>
 
+        <section className="hub-section" style={{ paddingTop: 8 }}>
+          <div className="container" style={{ maxWidth: 980 }}>
+
+          {/* Profile & Contact Details Card */}
+          <WindowShell
+            title="Wixtory"
+            url="/developer"
+            accentColor="var(--accent-emerald)"
+            style={{ marginBottom: 60 }}
+          >
             {/* Profile Info Header */}
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "20px",
-                marginBottom: "28px",
+                gap: 20,
+                marginBottom: 28,
                 borderBottom: "1px solid var(--border-subtle)",
-                paddingBottom: "22px",
+                paddingBottom: 22,
                 flexWrap: "wrap",
               }}
             >
               {/* Avatar Initial Ring */}
               <div
+                aria-hidden="true"
                 style={{
-                  width: "70px",
-                  height: "70px",
-                  borderRadius: "20px",
-                  background: "linear-gradient(135deg, var(--primary) 0%, #38bdf8 100%)",
+                  width: 70,
+                  height: 70,
+                  borderRadius: 20,
+                  background:
+                    "linear-gradient(135deg, var(--primary) 0%, var(--accent-sky) 100%)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   color: "#ffffff",
-                  fontSize: "26px",
+                  fontSize: 26,
                   fontWeight: 850,
-                  boxShadow: "0 10px 24px -4px var(--shadow-glow)",
+                  boxShadow: "0 10px 24px -4px var(--primary-glow)",
                   flexShrink: 0,
                 }}
               >
@@ -504,26 +542,23 @@ export default function DeveloperPage() {
               </div>
 
               <div>
-                <h2 style={{ fontSize: "22px", fontWeight: 800, color: "var(--text-main)", marginBottom: "4px" }}>
+                <h2
+                  style={{
+                    fontSize: 22,
+                    fontWeight: 800,
+                    color: "var(--text-main)",
+                    marginBottom: 8,
+                  }}
+                >
                   Wixtory
                 </h2>
-                <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+                <div className="hub-pill-row" style={{ gap: 8 }}>
+                  <span className="hub-chip">{dStr("role_tag")}</span>
                   <span
-                    style={{
-                      fontSize: "12.5px",
-                      padding: "3px 10px",
-                      borderRadius: "9999px",
-                      backgroundColor: "var(--badge-bg)",
-                      color: "var(--primary)",
-                      border: "1px solid var(--border-active)",
-                      fontWeight: 650,
-                    }}
+                    className="hub-status"
+                    style={{ color: "var(--accent-emerald)" }}
                   >
-                    Senior Software Engineer
-                  </span>
-                  <span style={{ fontSize: "13px", color: "var(--text-muted)" }}>•</span>
-                  <span style={{ fontSize: "13px", color: "var(--text-secondary)", fontWeight: 550 }}>
-                    Wixtory Apps
+                    {dStr("company_tag")}
                   </span>
                 </div>
               </div>
@@ -533,106 +568,159 @@ export default function DeveloperPage() {
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-                gap: "18px",
+                gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+                gap: 18,
               }}
             >
               {/* Email Card */}
               <div
+                className="hub-panel"
                 style={{
                   padding: "16px 20px",
-                  borderRadius: "18px",
+                  borderRadius: 18,
                   background: "var(--bg-glass)",
-                  border: "1px solid var(--border-subtle)",
+                  boxShadow: "none",
                   display: "flex",
                   flexDirection: "column",
-                  gap: "6px",
+                  gap: 6,
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                  <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 8,
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: 12,
+                      color: "var(--text-muted)",
+                      fontWeight: 600,
+                      textTransform: "uppercase",
+                      letterSpacing: "0.05em",
+                    }}
+                  >
                     {dStr("email_label")}
                   </span>
                   <button
+                    type="button"
                     onClick={handleCopyEmail}
+                    title={dStr("copy_title")}
+                    aria-label={dStr("copy_title")}
                     style={{
                       background: "transparent",
                       border: "none",
-                      color: copied ? "#10B981" : "var(--text-muted)",
+                      color: copied
+                        ? "var(--accent-emerald)"
+                        : "var(--text-muted)",
                       cursor: "pointer",
-                      padding: "2px",
+                      padding: 2,
                       display: "flex",
                       alignItems: "center",
-                      gap: "4px",
-                      fontSize: "11px",
+                      gap: 4,
+                      fontSize: 11,
                       fontWeight: 600,
                     }}
-                    title="Copy Email"
                   >
-                    {copied ? <Check size={14} color="#10B981" /> : <Copy size={14} />}
-                    <span>{copied ? dStr("copied_label") : dStr("copy_label")}</span>
+                    {copied ? (
+                      <Check size={14} aria-hidden="true" />
+                    ) : (
+                      <Copy size={14} aria-hidden="true" />
+                    )}
+                    <span>
+                      {copied ? dStr("copied_label") : dStr("copy_label")}
+                    </span>
                   </button>
                 </div>
                 <a
                   href="mailto:wixtoryy@gmail.com"
                   style={{
-                    fontSize: "15px",
+                    fontSize: 15,
                     fontWeight: 700,
                     color: "var(--text-main)",
                     textDecoration: "none",
                     display: "flex",
                     alignItems: "center",
-                    gap: "8px",
+                    gap: 8,
+                    overflowWrap: "anywhere",
                   }}
                 >
-                  <Mail size={16} color="var(--primary)" />
+                  <Mail
+                    size={16}
+                    aria-hidden="true"
+                    style={{ color: "var(--primary)", flexShrink: 0 }}
+                  />
                   <span>wixtoryy@gmail.com</span>
                 </a>
               </div>
 
               {/* Location Card */}
               <div
+                className="hub-panel"
                 style={{
                   padding: "16px 20px",
-                  borderRadius: "18px",
+                  borderRadius: 18,
                   background: "var(--bg-glass)",
-                  border: "1px solid var(--border-subtle)",
+                  boxShadow: "none",
                   display: "flex",
                   flexDirection: "column",
-                  gap: "6px",
+                  gap: 6,
                 }}
               >
-                <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                <span
+                  style={{
+                    fontSize: 12,
+                    color: "var(--text-muted)",
+                    fontWeight: 600,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.05em",
+                  }}
+                >
                   {dStr("location_label")}
                 </span>
                 <div
                   style={{
-                    fontSize: "15px",
+                    fontSize: 15,
                     fontWeight: 700,
                     color: "var(--text-main)",
                     display: "flex",
                     alignItems: "center",
-                    gap: "8px",
+                    gap: 8,
                   }}
                 >
-                  <MapPin size={16} color="var(--primary)" />
-                  <span>Ankara, Yenimahalle, Türkiye</span>
+                  <MapPin
+                    size={16}
+                    aria-hidden="true"
+                    style={{ color: "var(--primary)", flexShrink: 0 }}
+                  />
+                  <span>{dStr("location_value")}</span>
                 </div>
               </div>
 
               {/* Official Website Card */}
               <div
+                className="hub-panel"
                 style={{
                   padding: "16px 20px",
-                  borderRadius: "18px",
+                  borderRadius: 18,
                   background: "var(--bg-glass)",
-                  border: "1px solid var(--border-subtle)",
+                  boxShadow: "none",
                   display: "flex",
                   flexDirection: "column",
-                  gap: "6px",
+                  gap: 6,
                 }}
               >
-                <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                <span
+                  style={{
+                    fontSize: 12,
+                    color: "var(--text-muted)",
+                    fontWeight: 600,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.05em",
+                  }}
+                >
                   {dStr("portal_label")}
                 </span>
                 <a
@@ -640,259 +728,247 @@ export default function DeveloperPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{
-                    fontSize: "15px",
+                    fontSize: 15,
                     fontWeight: 700,
                     color: "var(--primary)",
                     textDecoration: "none",
                     display: "flex",
                     alignItems: "center",
-                    gap: "8px",
+                    gap: 8,
                   }}
                 >
-                  <Globe size={16} />
+                  <Globe size={16} aria-hidden="true" />
                   <span>www.wixtory.com</span>
-                  <ExternalLink size={13} />
+                  <ExternalLink size={13} aria-hidden="true" />
                 </a>
               </div>
             </div>
-          </div>
+          </WindowShell>
 
           {/* Geliştirilen Uygulamalar (Developed Applications) Section */}
-          <section style={{ marginBottom: "50px" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "8px" }}>
-              <div
-                style={{
-                  width: "36px",
-                  height: "36px",
-                  borderRadius: "10px",
-                  background: "rgba(16, 185, 129, 0.12)",
-                  border: "1px solid rgba(16, 185, 129, 0.25)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "#10b981",
-                }}
-              >
-                <Layers size={18} />
-              </div>
-              <h2 style={{ fontSize: "22px", fontWeight: 850, color: "var(--text-main)", margin: 0 }}>
-                {dStr("apps_heading")}
-              </h2>
-            </div>
-            <p style={{ fontSize: "14.5px", color: "var(--text-secondary)", marginBottom: "22px" }}>
-              {dStr("apps_desc")}
-            </p>
+          <section style={{ marginBottom: 64 }}>
+            <SectionHeading
+              align="start"
+              title={dStr("apps_heading")}
+              subtitle={dStr("apps_desc")}
+            />
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "20px" }}>
-              {applications.map((app) => {
+            <div className="hub-grid-2" style={{ gap: 20 }}>
+              {applications.map((app, idx) => {
                 const IconComponent = app.icon;
                 return (
-                  <Link
+                  <Reveal
                     key={app.id}
-                    href={app.href}
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "space-between",
-                      padding: "24px",
-                      borderRadius: "22px",
-                      background: "var(--bg-card)",
-                      border: "1px solid var(--border-subtle)",
-                      textDecoration: "none",
-                      color: "inherit",
-                      transition: "all 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
-                      position: "relative",
-                      overflow: "hidden",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.borderColor = app.accentColor;
-                      e.currentTarget.style.transform = "translateY(-3px)";
-                      e.currentTarget.style.boxShadow = `0 12px 28px -6px ${app.accentColor}25`;
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = "var(--border-subtle)";
-                      e.currentTarget.style.transform = "translateY(0)";
-                      e.currentTarget.style.boxShadow = "none";
-                    }}
+                    index={idx}
+                    side={idx % 2 === 0 ? "left" : "right"}
+                    style={{ height: "100%" }}
                   >
-                    <div>
-                      {/* Top Row: Icon + Badge */}
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "16px" }}>
+                    <Link
+                      href={app.href}
+                      className="hub-card hub-card-hover hub-interactive"
+                      style={{
+                        ...appAccentStyle(app.accentColor),
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "space-between",
+                        padding: 24,
+                        textDecoration: "none",
+                        color: "inherit",
+                        height: "100%",
+                      }}
+                    >
+                      <div>
+                        {/* Top Row: Icon + Badge */}
                         <div
                           style={{
-                            width: "48px",
-                            height: "48px",
-                            borderRadius: "14px",
-                            background: app.gradient,
                             display: "flex",
                             alignItems: "center",
-                            justifyContent: "center",
-                            color: "#fff",
-                            boxShadow: `0 8px 18px -4px ${app.accentColor}40`,
+                            justifyContent: "space-between",
+                            gap: 12,
+                            marginBottom: 16,
                           }}
                         >
-                          <IconComponent size={22} />
-                        </div>
-                        <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap", justifyContent: "flex-end" }}>
-                          {app.isComingSoon && (
+                          <div className="hub-icon-box">
+                            <IconComponent size={22} aria-hidden="true" />
+                          </div>
+                          <div
+                            className="hub-pill-row"
+                            style={{
+                              gap: 6,
+                              justifyContent: "flex-end",
+                            }}
+                          >
+                            {app.isComingSoon && (
+                              <span
+                                className="hub-status"
+                                style={{ color: "var(--accent-amber)" }}
+                              >
+                                🚀 {t("coming_soon")}
+                              </span>
+                            )}
                             <span
+                              className="hub-status"
+                              style={{ color: app.accentColor }}
+                            >
+                              {app.badge}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* App Title */}
+                        <h3
+                          style={{
+                            fontSize: 18,
+                            fontWeight: 800,
+                            color: "var(--text-main)",
+                            margin: "0 0 8px",
+                          }}
+                        >
+                          {app.name}
+                        </h3>
+
+                        {/* Description */}
+                        <p
+                          style={{
+                            fontSize: 13.5,
+                            color: "var(--text-secondary)",
+                            lineHeight: 1.6,
+                            margin: "0 0 18px",
+                          }}
+                        >
+                          {app.description}
+                        </p>
+                      </div>
+
+                      {/* Footer Row: Tags + Link Indicator */}
+                      <div>
+                        <div
+                          className="hub-pill-row"
+                          style={{ gap: 6, marginBottom: 16 }}
+                        >
+                          {app.tags.map((tag, tIdx) => (
+                            <span
+                              key={tIdx}
+                              className="hub-tag"
                               style={{
-                                fontSize: "11px",
-                                fontWeight: 800,
-                                padding: "4px 8px",
-                                borderRadius: "9999px",
-                                backgroundColor: "rgba(245, 158, 11, 0.15)",
-                                color: "#F59E0B",
-                                border: "1px solid rgba(245, 158, 11, 0.35)",
+                                padding: "4px 9px",
+                                borderRadius: 8,
+                                fontSize: 11.5,
                               }}
                             >
-                              🚀 {t("coming_soon")}
+                              {tag}
                             </span>
-                          )}
-                          <span
-                            style={{
-                              fontSize: "11.5px",
-                              fontWeight: 700,
-                              padding: "4px 10px",
-                              borderRadius: "9999px",
-                              backgroundColor: `${app.accentColor}15`,
-                              color: app.accentColor,
-                              border: `1px solid ${app.accentColor}30`,
-                            }}
-                          >
-                            {app.badge}
-                          </span>
+                          ))}
+                        </div>
+
+                        <div
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 6,
+                            fontSize: 13,
+                            fontWeight: 700,
+                            color: app.accentColor,
+                          }}
+                        >
+                          <span>{dStr("explore_app_hub")}</span>
+                          <ArrowRight size={14} aria-hidden="true" />
                         </div>
                       </div>
-
-                      {/* App Title */}
-                      <h3 style={{ fontSize: "18px", fontWeight: 800, color: "var(--text-main)", marginBottom: "8px" }}>
-                        {app.name}
-                      </h3>
-
-                      {/* Description */}
-                      <p style={{ fontSize: "13.5px", color: "var(--text-secondary)", lineHeight: "1.6", marginBottom: "18px" }}>
-                        {app.description}
-                      </p>
-                    </div>
-
-                    {/* Footer Row: Tags + Link Indicator */}
-                    <div>
-                      <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "14px" }}>
-                        {app.tags.map((tag, tIdx) => (
-                          <span
-                            key={tIdx}
-                            style={{
-                              fontSize: "11px",
-                              fontWeight: 600,
-                              padding: "2px 8px",
-                              borderRadius: "6px",
-                              background: "var(--bg-glass)",
-                              border: "1px solid var(--border-subtle)",
-                              color: "var(--text-muted)",
-                            }}
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "6px",
-                          fontSize: "13px",
-                          fontWeight: 700,
-                          color: app.accentColor,
-                        }}
-                      >
-                        <span>{dStr("explore_app_hub")}</span>
-                        <ArrowRight size={14} />
-                      </div>
-                    </div>
-                  </Link>
+                    </Link>
+                  </Reveal>
                 );
               })}
             </div>
           </section>
 
           {/* Mühendislik Vizyonu (Engineering Vision) Section */}
-          <section style={{ marginBottom: "40px" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "8px" }}>
-              <div
-                style={{
-                  width: "36px",
-                  height: "36px",
-                  borderRadius: "10px",
-                  background: "rgba(56, 189, 248, 0.12)",
-                  border: "1px solid rgba(56, 189, 248, 0.25)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "#38bdf8",
-                }}
-              >
-                <Terminal size={18} />
-              </div>
-              <h2 style={{ fontSize: "22px", fontWeight: 850, color: "var(--text-main)", margin: 0 }}>
-                {dStr("vision_heading")}
-              </h2>
-            </div>
-            <p style={{ fontSize: "14.5px", color: "var(--text-secondary)", marginBottom: "22px" }}>
-              {dStr("vision_desc")}
-            </p>
+          <section style={{ marginBottom: 24 }}>
+            <SectionHeading
+              align="start"
+              kickerIcon={<Terminal size={15} aria-hidden="true" />}
+              kicker={resolveI18n("navigation", "developer", language)}
+              title={dStr("vision_heading")}
+              subtitle={dStr("vision_desc")}
+            />
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "20px" }}>
+            <div className="hub-grid-2" style={{ gap: 20 }}>
               {visionPillars.map((pillar, pIdx) => {
                 const PillarIcon = pillar.icon;
                 return (
-                  <div
+                  <FadeIn
                     key={pIdx}
-                    style={{
-                      padding: "24px",
-                      borderRadius: "22px",
-                      background: "var(--bg-card)",
-                      border: "1px solid var(--border-subtle)",
-                      boxShadow: "0 2px 8px rgba(0,0,0,0.02)",
-                    }}
+                    index={pIdx}
+                    style={{ height: "100%" }}
                   >
-                    <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "14px" }}>
+                    <div
+                      className="hub-card hub-card-hover"
+                      style={{
+                        ...appAccentStyle(pillar.color),
+                        padding: 24,
+                        height: "100%",
+                      }}
+                    >
                       <div
                         style={{
-                          width: "42px",
-                          height: "42px",
-                          borderRadius: "12px",
-                          background: `${pillar.color}15`,
-                          border: `1px solid ${pillar.color}35`,
                           display: "flex",
                           alignItems: "center",
-                          justifyContent: "center",
-                          color: pillar.color,
-                          flexShrink: 0,
+                          gap: 12,
+                          marginBottom: 14,
                         }}
                       >
-                        <PillarIcon size={20} />
+                        <div
+                          className="hub-icon-box"
+                          style={{
+                            width: 42,
+                            height: 42,
+                            borderRadius: 12,
+                          }}
+                        >
+                          <PillarIcon size={20} aria-hidden="true" />
+                        </div>
+                        <div>
+                          <span
+                            className="hub-app-kicker"
+                            style={{
+                              fontSize: 11.5,
+                              display: "block",
+                              marginBottom: 2,
+                            }}
+                          >
+                            {pillar.subtitle}
+                          </span>
+                          <h3
+                            style={{
+                              fontSize: 16.5,
+                              fontWeight: 800,
+                              color: "var(--text-main)",
+                              margin: 0,
+                            }}
+                          >
+                            {pillar.title}
+                          </h3>
+                        </div>
                       </div>
-                      <div>
-                        <span style={{ fontSize: "11.5px", fontWeight: 700, color: pillar.color, textTransform: "uppercase", letterSpacing: "0.04em" }}>
-                          {pillar.subtitle}
-                        </span>
-                        <h3 style={{ fontSize: "16.5px", fontWeight: 800, color: "var(--text-main)", margin: 0 }}>
-                          {pillar.title}
-                        </h3>
-                      </div>
+                      <p
+                        style={{
+                          fontSize: 13.5,
+                          color: "var(--text-secondary)",
+                          lineHeight: 1.65,
+                          margin: 0,
+                        }}
+                      >
+                        {pillar.description}
+                      </p>
                     </div>
-                    <p style={{ fontSize: "13.5px", color: "var(--text-secondary)", lineHeight: "1.65", margin: 0 }}>
-                      {pillar.description}
-                    </p>
-                  </div>
+                  </FadeIn>
                 );
               })}
             </div>
           </section>
 
-        </div>
+          </div>
+        </section>
       </main>
 
       {/* Main Ecosystem Footer */}

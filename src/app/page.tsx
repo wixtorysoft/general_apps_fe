@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
   Sparkles,
-  Bot,
   Shield,
   ArrowRight,
   CheckCircle2,
@@ -14,38 +13,28 @@ import {
   Compass,
   Lock,
   Cpu,
-  Code,
-  Menu,
-  X,
-  ChevronRight,
   Globe,
-  ExternalLink,
-  Gamepad2,
   MessageSquare,
 } from "lucide-react";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { LanguageToggle } from "@/components/LanguageToggle";
 import { useLanguage } from "@/context/LanguageContext";
-import { resolveI18n, ecosystemI18n, LanguageCode } from "@/i18n";
+import { resolveI18n, LanguageCode } from "@/i18n";
 import { MainNavbar } from "@/components/MainNavbar";
 import { MainFooter } from "@/components/MainFooter";
 import { StoreBadgesRow } from "@/components/games/StoreBadges";
 import { HeroOrbitalShowcase } from "@/components/home/HeroOrbitalShowcase";
+import { YouTubeShowcaseSection } from "@/components/home/YouTubeShowcaseSection";
+import {
+  FadeIn,
+  Reveal,
+  SectionHeading,
+  WindowShell,
+  appAccentStyle,
+} from "@/components/hub/HubPrimitives";
 
 export default function HubPortalPage() {
   const { t, language } = useLanguage();
 
   const hubI18n: Record<string, Record<string, string>> = {
-    hero_pre: {
-      tr: "Geleceğin Mobil Deneyimlerini ", en: "Experience the Future of ", it: "Scopri il Futuro delle ", pt: "Experimente o Futuro dos ",
-      es: "Experimenta el Futuro de las ", fr: "Découvrez le Futur des ", de: "Erleben Sie die Zukunft ", ru: "Откройте Будущее ",
-      ja: "未来のモバイル体験を ", zh: "探索未来的移动体验：", ar: "اكتشف مستقبل التجارب المحمولة: "
-    },
-    hero_title: {
-      tr: "Keşfedin", en: "Mobile Apps", it: "App Mobili", pt: "Aplicativos Móveis",
-      es: "Aplicaciones Móviles", fr: "Applications Mobiles", de: "Mobiler Apps", ru: "Мобильных Приложений",
-      ja: "発見する", zh: "移动应用矩阵", ar: "تطبيقات الهاتف"
-    },
     explore_apps_btn: {
       tr: "Uygulamaları Keşfet", en: "Explore Applications", it: "Esplora Applicazioni", pt: "Explorar Aplicativos",
       es: "Explorar Aplicaciones", fr: "Explorer les Applications", de: "Apps Erkunden", ru: "Изучить Приложения",
@@ -121,16 +110,6 @@ export default function HubPortalPage() {
       ja: "0.5x〜2.0xの再生倍速、画面タッチ音量HUDバー、MP3用の回転レコード盤演出、歪みのないアスペクト比最適化。",
       zh: "0.5x 至 2.0x 灵活倍速控制、触屏音量 HUD 浮层、MP3 专属复古旋转黑胶唱片视觉以及绝不变形的画面自适应技术。",
       ar: "مضاعفات سرعة من 0.5x إلى 2.0x، مؤشر صوت مرئي ذكي على الشاشة، أسطوانة فينيل لمقاطع MP3 ونظام أبعاد يحافظ على الدقة."
-    },
-    go_lang_box: {
-      tr: "Language Box Sayfasına Git", en: "Explore Language Box", it: "Esplora Language Box", pt: "Explorar Language Box",
-      es: "Explorar Language Box", fr: "Explorer Language Box", de: "Language Box Erkunden", ru: "Перейти к Language Box",
-      ja: "Language Boxの詳細を見る", zh: "前往 Language Box 页面", ar: "استعراض Language Box"
-    },
-    go_domain_track: {
-      tr: "Domain Track Sayfasına Git", en: "Explore Domain Track", it: "Esplora Domain Track", pt: "Explorar Domain Track",
-      es: "Explorar Domain Track", fr: "Explorer Domain Track", de: "Domain Track Erkunden", ru: "Перейти к Domain Track",
-      ja: "Domain Trackの詳細を見る", zh: "前往 Domain Track 页面", ar: "استعراض Domain Track"
     },
     vision_section_badge: {
       tr: "Ekosistem Vizyonu & Felsefesi", en: "Ecosystem Vision & Philosophy", it: "Visione e Filosofia dell'Ecosistema", pt: "Visão e Filosofia do Ecossistema",
@@ -411,6 +390,8 @@ export default function HubPortalPage() {
   };
 
   const hStr = (key: string) => hubI18n[key]?.[language] || hubI18n[key]?.en || "";
+  const hubStr = (key: string) => resolveI18n("hub", key, language);
+  const rightsText = resolveI18n("navigation", "rights", language);
 
   const appBullets: Record<string, Record<LanguageCode, string[]>> = {
     lang_box: {
@@ -502,7 +483,7 @@ export default function HubPortalPage() {
       ],
       pt: [
         "Consulta instantânea multi-TLD (.com, .net, .org, .io, .ai) em tempo real",
-        "Portfólio pessoal e dominiós favoritos salvos com um toque",
+        "Portfólio pessoal e domínios favoritos salvos com um toque",
         "Cache local no dispositivo e controle total com 'Limpar Cache'",
         "Localização completa em 10 idiomas globais com interface moderna",
       ],
@@ -757,1696 +738,568 @@ export default function HubPortalPage() {
 
   const getBullets = (key: string) => appBullets[key]?.[language] || appBullets[key]?.en || [];
 
-  return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "var(--bg-primary)",
-        color: "var(--text-main)",
-        display: "flex",
-        flexDirection: "column",
-        position: "relative",
-        overflowX: "clip",
-      }}
-    >
-      {/* Ambient Chromatic Void Glows */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          top: "-180px",
-          left: "50%",
-          transform: "translateX(-50%)",
-          width: "1000px",
-          maxWidth: "100vw",
-          height: "500px",
-          background:
-            "radial-gradient(ellipse at center, rgba(139, 92, 246, 0.22) 0%, rgba(6, 182, 212, 0.14) 45%, transparent 70%)",
-          filter: "blur(90px)",
-          pointerEvents: "none",
-          zIndex: 0,
-        }}
-      />
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          top: "800px",
-          right: "-100px",
-          width: "500px",
-          height: "500px",
-          background: "radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, transparent 70%)",
-          filter: "blur(100px)",
-          pointerEvents: "none",
-          zIndex: 0,
-        }}
-      />
+  const features = [
+    {
+      icon: <Layers size={18} />,
+      title: t("feature_flagship_apps_title"),
+      desc: t("feature_flagship_apps_desc"),
+      accent: "var(--accent-emerald)",
+    },
+    {
+      icon: <Globe size={18} />,
+      title: t("feature_global_languages_title"),
+      desc: t("feature_global_languages_desc"),
+      accent: "var(--accent-cyan)",
+    },
+    {
+      icon: <Shield size={18} />,
+      title: t("feature_privacy_title"),
+      desc: t("feature_privacy_desc"),
+      accent: "var(--accent-emerald)",
+    },
+    {
+      icon: <Cpu size={18} />,
+      title: t("feature_flutter_cdn_title"),
+      desc: t("feature_flutter_cdn_desc"),
+      accent: "var(--accent-amber)",
+    },
+  ];
 
-      {/* Shared Ecosystem Navbar */}
+  type HubApp = {
+    id: string;
+    title: string;
+    href: string;
+    accent: string;
+    categoryKey: string;
+    statusKey: string;
+    descKey: string;
+    p2Key: string;
+    bulletsKey: string;
+    images: { src: string; alt: string; className?: string }[];
+    store: {
+      appleUrl?: string;
+      googleUrl?: string;
+      detailUrl?: string;
+      isComingSoon?: boolean;
+    } | null;
+    detailHref?: string;
+    detailLabelKey?: string;
+  };
+
+  const apps: HubApp[] = [
+    {
+      id: "language-box",
+      title: "Wixtory Language Box",
+      href: "/language-box",
+      accent: "var(--accent-emerald)",
+      categoryKey: "cat_lang",
+      statusKey: "live",
+      descKey: "lang_box_desc",
+      p2Key: "lang_box_p2",
+      bulletsKey: "lang_box",
+      images: [{ src: "/apps/language-box-icon.png", alt: hubStr("alt_lang_box") }],
+      store: {
+        appleUrl: "https://apps.apple.com/tr/app/wixtory-language-box/id6761607811",
+        googleUrl: "https://play.google.com/store/apps/details?id=com.wixbook.language_box",
+        detailUrl: "/language-box",
+      },
+    },
+    {
+      id: "domain-track",
+      title: "Wixtory: Domain Track",
+      href: "/domain-track",
+      accent: "var(--accent-sky)",
+      categoryKey: "cat_domain",
+      statusKey: "live",
+      descKey: "domain_track_desc",
+      p2Key: "domain_track_p2",
+      bulletsKey: "domain_track",
+      images: [
+        {
+          src: "/domain-track/logo-dark.png",
+          alt: hubStr("alt_domain_track"),
+          className: "theme-logo-light",
+        },
+        {
+          src: "/domain-track/logo.png",
+          alt: hubStr("alt_domain_track"),
+          className: "theme-logo-dark",
+        },
+      ],
+      store: {
+        appleUrl: "https://apps.apple.com/tr/app/wixtory-domain-track/id6790164419",
+        googleUrl: "https://play.google.com/store/apps/details?id=com.wixtory.domain_track",
+        detailUrl: "/domain-track",
+      },
+    },
+    {
+      id: "astrovibe",
+      title: "AstroVibe",
+      href: "/astrovibe",
+      accent: "var(--accent-violet)",
+      categoryKey: "cat_astro",
+      statusKey: "soon",
+      descKey: "astrovibe_desc",
+      p2Key: "astrovibe_p2",
+      bulletsKey: "astrovibe",
+      images: [{ src: "/apps/astrovibe-icon.png", alt: hubStr("alt_astrovibe") }],
+      store: {
+        detailUrl: "/astrovibe",
+        isComingSoon: true,
+      },
+    },
+    {
+      id: "excuse",
+      title: "Excuse AI",
+      href: "/excuse",
+      accent: "var(--accent-amber)",
+      categoryKey: "cat_excuse",
+      statusKey: "soon",
+      descKey: "excuse_desc",
+      p2Key: "excuse_p2",
+      bulletsKey: "excuse_ai",
+      images: [{ src: "/apps/excuse-icon.png", alt: hubStr("alt_excuse") }],
+      store: {
+        detailUrl: "/excuse",
+        isComingSoon: true,
+      },
+    },
+    {
+      id: "player",
+      title: "Wixtory Player",
+      href: "/player",
+      accent: "var(--accent-cyan)",
+      categoryKey: "cat_player",
+      statusKey: "version_soon",
+      descKey: "player_p1",
+      p2Key: "player_p2",
+      bulletsKey: "wixtory_player",
+      images: [{ src: "/apps/wixtory-player-icon.png", alt: hubStr("alt_player") }],
+      store: null,
+      detailHref: "/wixtory-player",
+      detailLabelKey: "go_player",
+    },
+  ];
+
+  const pillars = [
+    {
+      icon: <Zap size={22} />,
+      title: hStr("pillar_zero_bloat"),
+      desc: hStr("pillar_zero_bloat_desc"),
+      accent: "var(--accent-cyan)",
+    },
+    {
+      icon: <Lock size={22} />,
+      title: hStr("pillar_unified_privacy"),
+      desc: hStr("pillar_unified_privacy_desc"),
+      accent: "var(--accent-emerald)",
+    },
+    {
+      icon: <Cpu size={22} />,
+      title: hStr("pillar_modern_flutter"),
+      desc: hStr("pillar_modern_flutter_desc"),
+      accent: "var(--accent-violet)",
+    },
+  ];
+
+  return (
+    <div className="hub-page">
+      <div className="hub-ambient" aria-hidden="true">
+        <span className="hub-orb hub-orb-1" />
+        <span className="hub-orb hub-orb-2" />
+      </div>
+
       <MainNavbar />
 
-      {/* Main Content */}
-      <main style={{ flex: 1, position: "relative", zIndex: 1 }}>
-        {/* Grand Split 2-Column Hero Section with Orbital App Showcase */}
-        <section
-          style={{
-            position: "relative",
-            padding: "64px 0 56px 0",
-            overflow: "hidden",
-          }}
-        >
-          {/* Animated Ambient Background Lines & Light Beams */}
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              pointerEvents: "none",
-              overflow: "hidden",
-              zIndex: 0,
-            }}
-          >
-            <div
-              style={{
-                position: "absolute",
-                top: "10%",
-                left: "45%",
-                transform: "translate(-50%, -50%)",
-                width: "min(950px, 95vw)",
-                height: "600px",
-                background: "radial-gradient(ellipse at center, rgba(16, 185, 129, 0.1) 0%, rgba(6, 182, 212, 0.05) 45%, transparent 75%)",
-                filter: "blur(80px)",
-              }}
-            />
-            {/* Subtle Vertical Flow Lines */}
-            {[6, 18, 32, 48, 64, 78, 92].map((leftPct, i) => (
-              <div
-                key={i}
-                style={{
-                  position: "absolute",
-                  left: `${leftPct}%`,
-                  top: 0,
-                  bottom: 0,
-                  width: "1px",
-                  background: "linear-gradient(to bottom, transparent, rgba(16, 185, 129, 0.1), transparent)",
-                  opacity: 0.5,
-                }}
-              />
-            ))}
-          </div>
-
-          <div className="container" style={{ maxWidth: "1280px", position: "relative", zIndex: 1 }}>
-            {/* Split 2-Column Grid: Left Content / Right Orbital Showcase */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-                gap: "48px",
-                alignItems: "center",
-                marginBottom: "56px",
-              }}
-            >
-              {/* Left Column: Wixtory Apps Value Proposition */}
-              <div style={{ textAlign: "left" }}>
-                {/* Pulsing Pill Badge */}
-                <div
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "10px",
-                    padding: "7px 18px",
-                    borderRadius: "9999px",
-                    background: "rgba(16, 185, 129, 0.08)",
-                    border: "1px solid rgba(16, 185, 129, 0.3)",
-                    backdropFilter: "blur(16px)",
-                    WebkitBackdropFilter: "blur(16px)",
-                    marginBottom: "22px",
-                    boxShadow: "0 0 24px -4px rgba(16, 185, 129, 0.2)",
-                  }}
-                >
-                  <span
-                    style={{
-                      width: "8px",
-                      height: "8px",
-                      borderRadius: "50%",
-                      backgroundColor: "#10b981",
-                      boxShadow: "0 0 10px #10b981",
-                      display: "inline-block",
-                    }}
-                  />
-                  <span
-                    style={{
-                      fontSize: "12px",
-                      fontWeight: 800,
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
-                      background: "linear-gradient(135deg, #10b981 0%, #06b6d4 100%)",
-                      WebkitBackgroundClip: "text",
-                      WebkitTextFillColor: "transparent",
-                    }}
-                  >
-                    Wixtory Apps & Software Studio
+      <main className="hub-main">
+        {/* Hero */}
+        <section className="hub-hero">
+          <div className="container">
+            <div className="hub-hero-grid">
+              <div>
+                <FadeIn>
+                  <span className="pill-badge hub-eyebrow">
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        width: 8,
+                        height: 8,
+                        borderRadius: "50%",
+                        background: "var(--accent-emerald)",
+                        boxShadow: "0 0 10px var(--accent-emerald)",
+                        display: "inline-block",
+                      }}
+                    />
+                    <span>{hubStr("studio_badge")}</span>
                   </span>
-                </div>
+                </FadeIn>
 
-                {/* Display Headline */}
-                <h1
-                  style={{
-                    fontSize: "clamp(34px, 4.6vw, 56px)",
-                    fontWeight: 900,
-                    letterSpacing: "-0.035em",
-                    lineHeight: "1.14",
-                    marginBottom: "20px",
-                    color: "var(--text-main)",
-                  }}
-                >
-                  <span>{resolveI18n("ecosystem", "hero_headline_1", language)}</span>
-                  <br />
-                  <span
-                    style={{
-                      background: "linear-gradient(135deg, #10b981 0%, #06b6d4 45%, #8b5cf6 100%)",
-                      WebkitBackgroundClip: "text",
-                      WebkitTextFillColor: "transparent",
-                    }}
-                  >
-                    {resolveI18n("ecosystem", "hero_headline_2", language)}
-                  </span>
-                </h1>
+                <FadeIn delay={0.06}>
+                  <h1 className="hub-display" style={{ marginTop: 22 }}>
+                    <span>{resolveI18n("ecosystem", "hero_headline_1", language)}</span>
+                    <br />
+                    <span className="hub-grad-text">
+                      {resolveI18n("ecosystem", "hero_headline_2", language)}
+                    </span>
+                  </h1>
+                </FadeIn>
 
-                {/* Short, Impactful 2-Line Description (No word-dump) */}
-                <p
-                  style={{
-                    fontSize: "16px",
-                    color: "var(--text-secondary)",
-                    lineHeight: "1.7",
-                    maxWidth: "520px",
-                    margin: "0 0 32px 0",
-                  }}
-                >
-                  {resolveI18n("ecosystem", "hero_concise_sub", language)}
-                </p>
+                <FadeIn delay={0.12}>
+                  <p className="hub-lead">
+                    {resolveI18n("ecosystem", "hero_concise_sub", language)}
+                  </p>
+                </FadeIn>
 
-                {/* Hero Interactive CTAs: Ekosistemi Keşfet & İletişim / Destek */}
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "14px",
-                    flexWrap: "wrap",
-                    marginBottom: "32px",
-                  }}
-                >
-                  <a
-                    href="#apps"
-                    className="btn-cosmic"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "10px",
-                      padding: "14px 28px",
-                      borderRadius: "16px",
-                      background: "linear-gradient(135deg, #10B981 0%, #06B6D4 100%)",
-                      color: "#ffffff",
-                      fontSize: "14.5px",
-                      fontWeight: 800,
-                      textDecoration: "none",
-                      boxShadow: "0 10px 28px -6px rgba(16, 185, 129, 0.55)",
-                      transition: "all 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.transform = "translateY(-2px) scale(1.02)";
-                      e.currentTarget.style.boxShadow = "0 14px 36px -4px rgba(16, 185, 129, 0.7)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.transform = "translateY(0) scale(1)";
-                      e.currentTarget.style.boxShadow = "0 10px 28px -6px rgba(16, 185, 129, 0.55)";
-                    }}
-                  >
-                    <span>{resolveI18n("ecosystem", "explore_ecosystem_btn", language)}</span>
-                    <ArrowRight size={16} />
-                  </a>
-
-                  <Link
-                    href="/contact"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "8px",
-                      padding: "14px 24px",
-                      borderRadius: "16px",
-                      background: "var(--bg-glass)",
-                      border: "1px solid var(--border-subtle)",
-                      color: "var(--text-main)",
-                      fontSize: "14.5px",
-                      fontWeight: 700,
-                      textDecoration: "none",
-                      backdropFilter: "blur(16px)",
-                      WebkitBackdropFilter: "blur(16px)",
-                      boxShadow: "var(--shadow-card)",
-                      transition: "all 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.transform = "translateY(-2px)";
-                      e.currentTarget.style.borderColor = "rgba(16, 185, 129, 0.5)";
-                      e.currentTarget.style.backgroundColor = "rgba(16, 185, 129, 0.05)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.transform = "translateY(0)";
-                      e.currentTarget.style.borderColor = "var(--border-subtle)";
-                      e.currentTarget.style.backgroundColor = "var(--bg-glass)";
-                    }}
-                  >
-                    <MessageSquare size={16} color="#10b981" />
-                    <span>{resolveI18n("ecosystem", "contact_us_btn", language)}</span>
-                  </Link>
-                </div>
-
-                {/* Quick Quality Bullets */}
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "18px",
-                    flexWrap: "wrap",
-                    fontSize: "12.5px",
-                    fontWeight: 700,
-                    color: "var(--text-muted)",
-                  }}
-                >
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                    <CheckCircle2 size={15} color="#10b981" />
-                    <span>5 Amiral Ürün</span>
+                <FadeIn delay={0.18}>
+                  <div className="hub-hero-actions">
+                    <a href="#apps" className="hub-btn hub-btn-primary">
+                      <span>{resolveI18n("ecosystem", "explore_ecosystem_btn", language)}</span>
+                      <ArrowRight size={17} aria-hidden="true" />
+                    </a>
+                    <Link href="/contact" className="hub-btn hub-btn-ghost">
+                      <MessageSquare size={17} aria-hidden="true" style={{ color: "var(--accent-emerald)" }} />
+                      <span>{resolveI18n("ecosystem", "contact_us_btn", language)}</span>
+                    </Link>
                   </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                    <CheckCircle2 size={15} color="#06b6d4" />
-                    <span>11 Dil Desteği</span>
+                </FadeIn>
+
+                <FadeIn delay={0.24}>
+                  <div className="hub-hero-meta">
+                    <span className="hub-hero-meta-item">
+                      <CheckCircle2 size={16} aria-hidden="true" style={{ color: "var(--accent-emerald)" }} />
+                      <span>{hubStr("hero_q1")}</span>
+                    </span>
+                    <span className="hub-hero-meta-item">
+                      <CheckCircle2 size={16} aria-hidden="true" style={{ color: "var(--accent-cyan)" }} />
+                      <span>{hubStr("hero_q2")}</span>
+                    </span>
+                    <span className="hub-hero-meta-item">
+                      <CheckCircle2 size={16} aria-hidden="true" style={{ color: "var(--accent-violet)" }} />
+                      <span>{hubStr("hero_q3")}</span>
+                    </span>
                   </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                    <CheckCircle2 size={15} color="#8b5cf6" />
-                    <span>%100 Cihaz İçi Gizlilik</span>
-                  </div>
-                </div>
+                </FadeIn>
               </div>
 
-              {/* Right Column: Rotating Circular / Orbital App Showcase */}
-              <div style={{ display: "flex", justifyContent: "center" }}>
+              <FadeIn delay={0.15} style={{ display: "flex", justifyContent: "center" }}>
                 <HeroOrbitalShowcase />
-              </div>
+              </FadeIn>
             </div>
 
-            {/* Quick Metrics / Value Badges */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-                gap: "16px",
-                width: "100%",
-              }}
-            >
-              {[
-                {
-                  icon: <Zap size={16} color="#10B981" />,
-                  title: t("feature_flagship_apps_title"),
-                  desc: t("feature_flagship_apps_desc"),
-                  accent: "#10b981",
-                  bgLight: "rgba(16, 185, 129, 0.1)",
-                },
-                {
-                  icon: <Globe size={16} color="#06B6D4" />,
-                  title: t("feature_global_languages_title"),
-                  desc: t("feature_global_languages_desc"),
-                  accent: "#06b6d4",
-                  bgLight: "rgba(6, 182, 212, 0.1)",
-                },
-                {
-                  icon: <Shield size={16} color="#10B981" />,
-                  title: t("feature_privacy_title"),
-                  desc: t("feature_privacy_desc"),
-                  accent: "#10b981",
-                  bgLight: "rgba(16, 185, 129, 0.1)",
-                },
-                {
-                  icon: <Cpu size={16} color="#F59E0B" />,
-                  title: t("feature_flutter_cdn_title"),
-                  desc: t("feature_flutter_cdn_desc"),
-                  accent: "#f59e0b",
-                  bgLight: "rgba(245, 158, 11, 0.1)",
-                },
-              ].map((item, idx) => (
-                <div
+            {/* Value feature strip */}
+            <div className="hub-stat-grid" style={{ marginTop: "clamp(32px, 5vw, 56px)" }}>
+              {features.map((item, idx) => (
+                <Reveal
                   key={idx}
-                  className="glass-card"
-                  style={{
-                    padding: "16px 18px",
-                    borderRadius: "18px",
-                    background: "var(--bg-card)",
-                    border: "1px solid var(--border-subtle)",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "14px",
-                    textAlign: "left",
-                    backdropFilter: "blur(14px)",
-                    transition: "all 0.25s ease",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = "translateY(-2px)";
-                    e.currentTarget.style.borderColor = `${item.accent}55`;
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = "translateY(0)";
-                    e.currentTarget.style.borderColor = "var(--border-subtle)";
-                  }}
+                  index={idx}
+                  side={idx % 2 === 0 ? "left" : "right"}
+                  className="hub-feature hub-card-hover"
+                  style={appAccentStyle(item.accent)}
                 >
-                  <div
-                    style={{
-                      width: "40px",
-                      height: "40px",
-                      borderRadius: "12px",
-                      background: item.bgLight,
-                      border: `1px solid ${item.accent}33`,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      flexShrink: 0,
-                    }}
-                  >
-                    {item.icon}
-                  </div>
-                  <div>
-                    <div style={{ fontSize: "13px", fontWeight: 800, color: "var(--text-main)", lineHeight: 1.25 }}>
+                  <span className="hub-feature-icon">{item.icon}</span>
+                  <span>
+                    <span className="hub-feature-title" style={{ display: "block" }}>
                       {item.title}
-                    </div>
-                    <div style={{ fontSize: "11px", color: "var(--text-secondary)", marginTop: "3px" }}>
+                    </span>
+                    <span className="hub-feature-desc" style={{ display: "block" }}>
                       {item.desc}
-                    </div>
-                  </div>
-                </div>
+                    </span>
+                  </span>
+                </Reveal>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Applications Showcase Sections (Alternating Layout matching /apps) */}
-        <section id="apps" style={{ padding: "40px 0 80px 0" }}>
-          <div className="container" style={{ maxWidth: "1400px" }}>
-            <div
-              style={{
-                textAlign: "center",
-                marginBottom: "56px",
-              }}
-            >
-              <div
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  padding: "6px 16px",
-                  borderRadius: "9999px",
-                  background: "rgba(139, 92, 246, 0.12)",
-                  border: "1px solid rgba(139, 92, 246, 0.35)",
-                  color: "#8B5CF6",
-                  fontSize: "12px",
-                  fontWeight: 800,
-                  letterSpacing: "0.06em",
-                  textTransform: "uppercase",
-                  marginBottom: "16px",
-                }}
-              >
-                <Layers size={15} />
-                <span>{hStr("flagship_badge")}</span>
-              </div>
-              <h2
-                style={{
-                  fontSize: "clamp(30px, 4.5vw, 48px)",
-                  fontWeight: 850,
-                  letterSpacing: "-0.03em",
-                  lineHeight: "1.2",
-                  marginBottom: "16px",
-                  color: "var(--text-main)",
-                }}
-              >
-                {hStr("flagship_title")}
-              </h2>
-              <p
-                style={{
-                  fontSize: "17px",
-                  color: "var(--text-secondary)",
-                  lineHeight: "1.65",
-                  maxWidth: "740px",
-                  margin: "0 auto",
-                }}
-              >
-                {hStr("apps_hero_desc")}
-              </p>
-            </div>
+        {/* Flagship applications showcase */}
+        <section id="apps" className="hub-section" style={{ paddingTop: 0 }}>
+          <div className="container">
+            <SectionHeading
+              kicker={hStr("flagship_badge")}
+              kickerIcon={<Layers size={15} aria-hidden="true" />}
+              title={hStr("flagship_title")}
+              subtitle={hStr("apps_hero_desc")}
+            />
 
-            <div style={{ display: "flex", flexDirection: "column", gap: "80px" }}>
-              {/* APP 1: WIXTORY LANGUAGE BOX (Icon Left, Text Right) */}
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-                  gap: "clamp(32px, 5vw, 70px)",
-                  alignItems: "center",
-                  padding: "20px 0",
-                }}
-              >
-                {/* Left: App Icon */}
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "100%",
-                      maxWidth: "340px",
-                      aspectRatio: "1 / 1",
-                      borderRadius: "48px",
-                      overflow: "hidden",
-                      boxShadow: "0 24px 56px -12px rgba(16, 185, 129, 0.3)",
-                      border: "2px solid rgba(16, 185, 129, 0.35)",
-                      position: "relative",
-                      transition: "transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      background: "linear-gradient(135deg, #062b1f 0%, #0c3d2e 100%)",
-                      padding: "20px",
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.03)")}
-                    onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+            <div style={{ display: "flex", flexDirection: "column", gap: "clamp(56px, 8vw, 96px)" }}>
+              {apps.map((app, idx) => {
+                const flipped = idx % 2 === 1;
+                const statusText =
+                  app.statusKey === "live"
+                    ? t("live_badge")
+                    : app.statusKey === "soon"
+                      ? t("coming_soon_badge")
+                      : hubStr("version_soon");
+                return (
+                  <article
+                    key={app.id}
+                    className={`hub-app-row${flipped ? " hub-app-row-flip" : ""}`}
+                    style={appAccentStyle(app.accent)}
                   >
-                    <Image
-                      src="/apps/language-box-icon.png"
-                      alt="Wixtory Language Box App Icon"
-                      width={300}
-                      height={300}
-                      priority
-                      style={{ objectFit: "contain", borderRadius: "32px" }}
-                    />
-                  </div>
-                </div>
-
-                {/* Right: Content */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-                    <span
-                      style={{
-                        fontSize: "11px",
-                        fontWeight: 800,
-                        color: "#10B981",
-                        letterSpacing: "0.08em",
-                        textTransform: "uppercase",
-                      }}
+                    <Reveal
+                      index={idx}
+                      side={flipped ? "right" : "left"}
+                      className="hub-app-visual"
                     >
-                      {hStr("cat_lang")}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: "10px",
-                        fontWeight: 850,
-                        color: "#fff",
-                        background: "linear-gradient(135deg, #10B981, #06B6D4)",
-                        padding: "2px 8px",
-                        borderRadius: "9999px",
-                      }}
+                      <WindowShell
+                        title={app.title}
+                        url={app.href}
+                        accentColor={app.accent}
+                        badge={statusText}
+                        badgeColor={app.accent}
+                        style={{ maxWidth: 460, marginInline: "auto" }}
+                      >
+                        <div
+                          className="hub-app-visual-frame"
+                          style={{
+                            border: "none",
+                            boxShadow: "none",
+                            background: "transparent",
+                            maxWidth: 300,
+                            padding: 6,
+                          }}
+                        >
+                          {app.images.map((img) => (
+                            <Image
+                              key={img.src}
+                              src={img.src}
+                              alt={img.alt}
+                              width={300}
+                              height={300}
+                              priority={idx === 0}
+                              className={img.className}
+                              style={{
+                                width: "100%",
+                                height: "auto",
+                                maxWidth: 280,
+                                objectFit: "contain",
+                              }}
+                            />
+                          ))}
+                        </div>
+                      </WindowShell>
+                    </Reveal>
+
+                    <Reveal
+                      index={idx}
+                      side={flipped ? "left" : "right"}
+                      className="hub-app-content"
                     >
-                      {t("live_badge")}
-                    </span>
-                  </div>
+                      <span className="hub-app-kicker">
+                        <span>{hStr(app.categoryKey)}</span>
+                        <span className="hub-status" style={{ color: app.accent }}>
+                          {statusText}
+                        </span>
+                      </span>
 
-                  <h2
-                    style={{
-                      fontSize: "clamp(30px, 3.8vw, 42px)",
-                      fontWeight: 850,
-                      letterSpacing: "-0.03em",
-                      margin: 0,
-                      color: "var(--text-main)",
-                    }}
-                  >
-                    Wixtory Language Box
-                  </h2>
+                      <h2 className="hub-app-title">{app.title}</h2>
+                      <p className="hub-app-desc">{hStr(app.descKey)}</p>
+                      <p className="hub-app-desc-sm">{hStr(app.p2Key)}</p>
 
-                  <p
-                    style={{
-                      fontSize: "16px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.65",
-                      margin: 0,
-                    }}
-                  >
-                    {hStr("lang_box_desc")}
-                  </p>
+                      <ul className="hub-bullets">
+                        {getBullets(app.bulletsKey).map((item, bulletIdx) => (
+                          <li key={bulletIdx} className="hub-bullet">
+                            <CheckCircle2 size={16} aria-hidden="true" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
 
-                  <p
-                    style={{
-                      fontSize: "15px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.6",
-                      margin: 0,
-                    }}
-                  >
-                    {hStr("lang_box_p2")}
-                  </p>
-
-                  {/* Bullet Highlights */}
-                  <div style={{ display: "flex", flexDirection: "column", gap: "10px", margin: "4px 0" }}>
-                    {getBullets("lang_box").map((item, idx) => (
-                      <div key={idx} style={{ display: "flex", alignItems: "flex-start", gap: "10px" }}>
-                        <CheckCircle2 size={16} color="#10B981" style={{ flexShrink: 0, marginTop: "2px" }} />
-                        <span style={{ fontSize: "13.5px", color: "var(--text-secondary)", lineHeight: 1.45 }}>{item}</span>
+                      <div className="hub-copyline">
+                        {app.title} © 2026 Wixtory Software. {rightsText}
                       </div>
-                    ))}
-                  </div>
 
-                  <div
-                    style={{
-                      fontSize: "11.5px",
-                      color: "var(--text-muted)",
-                      lineHeight: "1.5",
-                      marginTop: "2px",
-                    }}
-                  >
-                    Wixtory Language Box © 2026 Wixtory Software. All rights reserved.
-                  </div>
+                      {app.store ? (
+                        <StoreBadgesRow
+                          appleUrl={app.store.appleUrl}
+                          googleUrl={app.store.googleUrl}
+                          detailUrl={app.store.detailUrl}
+                          detailText={t("explore_app")}
+                          isComingSoon={app.store.isComingSoon}
+                          comingSoonText={app.store.isComingSoon ? t("coming_soon_stores") : undefined}
+                        />
+                      ) : app.detailHref ? (
+                        <div>
+                          <Link
+                            href={app.detailHref}
+                            className="hub-btn hub-btn-primary hub-btn-sm"
+                            style={{ marginTop: 4 }}
+                          >
+                            <span>{hStr(app.detailLabelKey || "go_player")}</span>
+                            <ArrowRight size={15} aria-hidden="true" />
+                          </Link>
+                        </div>
+                      ) : null}
+                    </Reveal>
+                  </article>
+                );
+              })}
 
-                  {/* Store Badges & Explore Link */}
-                  <StoreBadgesRow
-                    appleUrl="https://apps.apple.com/tr/app/wixtory-language-box/id6761607811"
-                    googleUrl="https://play.google.com/store/apps/details?id=com.wixbook.language_box"
-                    detailUrl="/language-box"
-                    detailText={t("explore_app")}
-                  />
-                </div>
-              </div>
-
-              {/* APP 2: DOMAIN TRACK (Text Left, Icon Right - Alternating!) */}
-              <div
+              {/* Studio culture */}
+              <article
+                className="hub-app-row"
                 style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-                  gap: "clamp(32px, 5vw, 70px)",
-                  alignItems: "center",
-                  padding: "20px 0",
+                  ...appAccentStyle("var(--accent-violet)"),
+                  borderTop: "1px solid var(--border-subtle)",
+                  paddingTop: "clamp(40px, 6vw, 64px)",
                 }}
               >
-                {/* Left: Content */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "14px", order: 1 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                    <span
+                <Reveal index={0} side="left" className="hub-app-visual">
+                  <WindowShell
+                    title={hStr("life_at")}
+                    url="/about"
+                    accentColor="var(--accent-violet)"
+                    style={{ maxWidth: 480, marginInline: "auto" }}
+                  >
+                    <div
                       style={{
-                        fontSize: "11px",
-                        fontWeight: 800,
-                        color: "#8B5CF6",
-                        letterSpacing: "0.08em",
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {hStr("cat_domain")}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: "10px",
-                        fontWeight: 800,
-                        color: "#fff",
-                        background: "linear-gradient(135deg, #8B5CF6, #EC4899)",
-                        padding: "2px 8px",
-                        borderRadius: "9999px",
-                      }}
-                    >
-                      {t("live_badge")}
-                    </span>
-                  </div>
-
-                  <h2
-                    style={{
-                      fontSize: "clamp(30px, 3.8vw, 42px)",
-                      fontWeight: 850,
-                      letterSpacing: "-0.03em",
-                      margin: 0,
-                      color: "var(--text-main)",
-                    }}
-                  >
-                    Wixtory: Domain Track
-                  </h2>
-
-                  <p
-                    style={{
-                      fontSize: "16px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.65",
-                      margin: 0,
-                    }}
-                  >
-                    {hStr("domain_track_desc")}
-                  </p>
-
-                  <p
-                    style={{
-                      fontSize: "15px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.6",
-                      margin: 0,
-                    }}
-                  >
-                    {hStr("domain_track_p2")}
-                  </p>
-
-                  {/* Bullet Highlights */}
-                  <div style={{ display: "flex", flexDirection: "column", gap: "10px", margin: "4px 0" }}>
-                    {getBullets("domain_track").map((item, idx) => (
-                      <div key={idx} style={{ display: "flex", alignItems: "flex-start", gap: "10px" }}>
-                        <CheckCircle2 size={16} color="#8B5CF6" style={{ flexShrink: 0, marginTop: "2px" }} />
-                        <span style={{ fontSize: "13.5px", color: "var(--text-secondary)", lineHeight: 1.45 }}>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div
-                    style={{
-                      fontSize: "11.5px",
-                      color: "var(--text-muted)",
-                      lineHeight: "1.5",
-                      marginTop: "2px",
-                    }}
-                  >
-                    Wixtory: Domain Track © 2026 Wixtory Software. All rights reserved.
-                  </div>
-
-                  {/* Store Badges & Explore Link */}
-                  <StoreBadgesRow
-                    appleUrl="https://apps.apple.com/tr/app/wixtory-domain-track/id6790164419"
-                    googleUrl="https://play.google.com/store/apps/details?id=com.wixtory.domain_track"
-                    detailUrl="/domain-track"
-                    detailText={t("explore_app")}
-                  />
-                </div>
-
-                {/* Right: App Icon */}
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    order: 2,
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "100%",
-                      maxWidth: "340px",
-                      aspectRatio: "1 / 1",
-                      borderRadius: "48px",
-                      overflow: "hidden",
-                      boxShadow: "0 24px 56px -12px rgba(139, 92, 246, 0.3)",
-                      background: "var(--bg-card)",
-                      border: "2px solid var(--border-subtle)",
-                      position: "relative",
-                      transition: "transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      padding: "20px",
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.03)")}
-                    onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-                  >
-                    <Image
-                      src="/domain-track/logo-dark.png"
-                      alt="Wixtory: Domain Track App Icon"
-                      width={300}
-                      height={300}
-                      className="theme-logo-light"
-                      priority
-                      style={{ objectFit: "contain", borderRadius: "32px" }}
-                    />
-                    <Image
-                      src="/domain-track/logo.png"
-                      alt="Wixtory: Domain Track App Icon"
-                      width={300}
-                      height={300}
-                      className="theme-logo-dark"
-                      priority
-                      style={{ objectFit: "contain", borderRadius: "32px" }}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* APP 3: ASTROVIBE (Icon Left, Text Right) */}
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-                  gap: "clamp(32px, 5vw, 70px)",
-                  alignItems: "center",
-                  padding: "20px 0",
-                }}
-              >
-                {/* Left: App Icon */}
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "100%",
-                      maxWidth: "340px",
-                      aspectRatio: "1 / 1",
-                      borderRadius: "48px",
-                      overflow: "hidden",
-                      boxShadow: "0 24px 56px -12px rgba(99, 102, 241, 0.3)",
-                      border: "2px solid rgba(99, 102, 241, 0.35)",
-                      position: "relative",
-                      transition: "transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      background: "linear-gradient(135deg, #130D24 0%, #1E1538 100%)",
-                      padding: "20px",
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.03)")}
-                    onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-                  >
-                    <Image
-                      src="/apps/astrovibe-icon.png"
-                      alt="AstroVibe App Icon"
-                      width={300}
-                      height={300}
-                      priority
-                      style={{ objectFit: "contain", borderRadius: "32px" }}
-                    />
-                  </div>
-                </div>
-
-                {/* Right: Content */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-                    <span
-                      style={{
-                        fontSize: "11px",
-                        fontWeight: 800,
-                        color: "#6366F1",
-                        letterSpacing: "0.08em",
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {hStr("cat_astro")}
-                    </span>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "6px",
-                        padding: "3px 10px",
-                        borderRadius: "9999px",
-                        background: "rgba(245, 158, 11, 0.15)",
-                        border: "1px solid rgba(245, 158, 11, 0.35)",
-                        color: "#F59E0B",
-                        fontSize: "11.5px",
-                        fontWeight: 800,
-                        letterSpacing: "0.04em",
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {t("coming_soon_badge")}
-                    </span>
-                  </div>
-
-                  <h2
-                    style={{
-                      fontSize: "clamp(30px, 3.8vw, 42px)",
-                      fontWeight: 850,
-                      letterSpacing: "-0.03em",
-                      margin: 0,
-                      color: "var(--text-main)",
-                    }}
-                  >
-                    AstroVibe
-                  </h2>
-
-                  <p
-                    style={{
-                      fontSize: "16px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.65",
-                      margin: 0,
-                    }}
-                  >
-                    {hStr("astrovibe_desc")}
-                  </p>
-
-                  <p
-                    style={{
-                      fontSize: "15px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.6",
-                      margin: 0,
-                    }}
-                  >
-                    {hStr("astrovibe_p2")}
-                  </p>
-
-                  {/* Bullet Highlights */}
-                  <div style={{ display: "flex", flexDirection: "column", gap: "10px", margin: "4px 0" }}>
-                    {getBullets("astrovibe").map((item, idx) => (
-                      <div key={idx} style={{ display: "flex", alignItems: "flex-start", gap: "10px" }}>
-                        <CheckCircle2 size={16} color="#6366F1" style={{ flexShrink: 0, marginTop: "2px" }} />
-                        <span style={{ fontSize: "13.5px", color: "var(--text-secondary)", lineHeight: 1.45 }}>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div
-                    style={{
-                      fontSize: "11.5px",
-                      color: "var(--text-muted)",
-                      lineHeight: "1.5",
-                      marginTop: "2px",
-                    }}
-                  >
-                    AstroVibe © 2026 Wixtory Software. All rights reserved.
-                  </div>
-
-                  {/* Store Badges & Explore Link */}
-                  <StoreBadgesRow
-                    detailUrl="/astrovibe"
-                    isComingSoon={true}
-                    comingSoonText={t("coming_soon_stores")}
-                    detailText={t("explore_app")}
-                  />
-                </div>
-              </div>
-
-              {/* APP 4: EXCUSE AI (Text Left, Icon Right - Alternating!) */}
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-                  gap: "clamp(32px, 5vw, 70px)",
-                  alignItems: "center",
-                  padding: "20px 0",
-                }}
-              >
-                {/* Left: Content */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "14px", order: 1 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-                    <span
-                      style={{
-                        fontSize: "11px",
-                        fontWeight: 800,
-                        color: "#10B981",
-                        letterSpacing: "0.08em",
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {hStr("cat_excuse")}
-                    </span>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "6px",
-                        padding: "3px 10px",
-                        borderRadius: "9999px",
-                        background: "rgba(245, 158, 11, 0.15)",
-                        border: "1px solid rgba(245, 158, 11, 0.35)",
-                        color: "#F59E0B",
-                        fontSize: "11.5px",
-                        fontWeight: 800,
-                        letterSpacing: "0.04em",
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {t("coming_soon_badge")}
-                    </span>
-                  </div>
-
-                  <h2
-                    style={{
-                      fontSize: "clamp(30px, 3.8vw, 42px)",
-                      fontWeight: 850,
-                      letterSpacing: "-0.03em",
-                      margin: 0,
-                      color: "var(--text-main)",
-                    }}
-                  >
-                    Excuse AI
-                  </h2>
-
-                  <p
-                    style={{
-                      fontSize: "16px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.65",
-                      margin: 0,
-                    }}
-                  >
-                    {hStr("excuse_desc")}
-                  </p>
-
-                  <p
-                    style={{
-                      fontSize: "15px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.6",
-                      margin: 0,
-                    }}
-                  >
-                    {hStr("excuse_p2")}
-                  </p>
-
-                  {/* Bullet Highlights */}
-                  <div style={{ display: "flex", flexDirection: "column", gap: "10px", margin: "4px 0" }}>
-                    {getBullets("excuse_ai").map((item, idx) => (
-                      <div key={idx} style={{ display: "flex", alignItems: "flex-start", gap: "10px" }}>
-                        <CheckCircle2 size={16} color="#10B981" style={{ flexShrink: 0, marginTop: "2px" }} />
-                        <span style={{ fontSize: "13.5px", color: "var(--text-secondary)", lineHeight: 1.45 }}>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div
-                    style={{
-                      fontSize: "11.5px",
-                      color: "var(--text-muted)",
-                      lineHeight: "1.5",
-                      marginTop: "2px",
-                    }}
-                  >
-                    Excuse AI © 2026 Wixtory Software. All rights reserved.
-                  </div>
-
-                  {/* Store Badges & Explore Link */}
-                  <StoreBadgesRow
-                    detailUrl="/excuse"
-                    isComingSoon={true}
-                    comingSoonText={t("coming_soon_stores")}
-                    detailText={t("explore_app")}
-                  />
-                </div>
-
-                {/* Right: App Icon */}
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    order: 2,
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "100%",
-                      maxWidth: "340px",
-                      aspectRatio: "1 / 1",
-                      borderRadius: "48px",
-                      overflow: "hidden",
-                      boxShadow: "0 24px 56px -12px rgba(16, 185, 129, 0.3)",
-                      border: "2px solid rgba(16, 185, 129, 0.35)",
-                      position: "relative",
-                      transition: "transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      background: "linear-gradient(135deg, #0A231C 0%, #133A2E 100%)",
-                      padding: "20px",
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.03)")}
-                    onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-                  >
-                    <Image
-                      src="/apps/excuse-icon.png"
-                      alt="Excuse AI App Icon"
-                      width={300}
-                      height={300}
-                      style={{ objectFit: "contain", borderRadius: "32px" }}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* APP CARD 5: Wixtory Player */}
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-                  gap: "clamp(32px, 5vw, 60px)",
-                  alignItems: "center",
-                }}
-              >
-                {/* Left: App Icon */}
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    order: 1,
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "100%",
-                      maxWidth: "340px",
-                      aspectRatio: "1 / 1",
-                      borderRadius: "48px",
-                      overflow: "hidden",
-                      boxShadow: "0 24px 56px -12px rgba(0, 242, 254, 0.3)",
-                      border: "2px solid rgba(0, 242, 254, 0.35)",
-                      position: "relative",
-                      transition: "transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      background: "linear-gradient(135deg, #091224 0%, #064057 100%)",
-                      padding: "20px",
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.03)")}
-                    onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-                  >
-                    <Image
-                      src="/apps/wixtory-player-icon.png"
-                      alt="Wixtory Player App Icon"
-                      width={300}
-                      height={300}
-                      style={{ objectFit: "contain", borderRadius: "32px" }}
-                    />
-                  </div>
-                </div>
-
-                {/* Right: Content */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "14px", order: 2 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-                    <span
-                      style={{
-                        fontSize: "11px",
-                        fontWeight: 800,
-                        color: "var(--primary)",
-                        letterSpacing: "0.08em",
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {hStr("cat_player")}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: "10.5px",
-                        fontWeight: 700,
-                        padding: "3px 9px",
-                        borderRadius: "9999px",
-                        background: "var(--badge-bg)",
-                        color: "var(--primary)",
+                        position: "relative",
+                        aspectRatio: "16 / 11",
+                        borderRadius: 16,
+                        overflow: "hidden",
                         border: "1px solid var(--border-subtle)",
                       }}
                     >
-                      v1.0.0 (Coming Soon)
-                    </span>
-                  </div>
+                      <Image
+                        src="/about/studio-life.jpg"
+                        alt={hubStr("alt_studio_life")}
+                        fill
+                        sizes="(max-width: 900px) 100vw, 460px"
+                        style={{ objectFit: "cover" }}
+                      />
+                    </div>
+                  </WindowShell>
+                </Reveal>
 
-                  <h2
-                    style={{
-                      fontSize: "clamp(28px, 3.8vw, 38px)",
-                      fontWeight: 850,
-                      letterSpacing: "-0.03em",
-                      margin: 0,
-                      color: "var(--text-main)",
-                    }}
-                  >
-                    Wixtory Player
-                  </h2>
-
-                  <p
-                    style={{
-                      fontSize: "15px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.6",
-                      margin: 0,
-                    }}
-                  >
-                    {hStr("player_p1")}
-                  </p>
-
-                  <p
-                    style={{
-                      fontSize: "15px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.6",
-                      margin: 0,
-                    }}
-                  >
-                    {hStr("player_p2")}
-                  </p>
-
-                  <ul
-                    style={{
-                      listStyle: "none",
-                      padding: 0,
-                      margin: "4px 0 0 0",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "8px",
-                      fontSize: "13.5px",
-                      color: "var(--text-secondary)",
-                    }}
-                  >
-                    {getBullets("wixtory_player").map((bullet, idx) => (
-                      <li key={idx} style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}>
-                        <span style={{ color: "#10B981", fontWeight: 800 }}>✓</span>
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div
-                    style={{
-                      fontSize: "11.5px",
-                      color: "var(--text-muted)",
-                      lineHeight: "1.5",
-                      marginTop: "2px",
-                    }}
-                  >
-                    Wixtory Player © 2026 Wixtory Software. All rights reserved.
-                  </div>
-
-                  <div style={{ display: "flex", gap: "10px", marginTop: "4px" }}>
-                    <Link
-                      href="/wixtory-player"
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "8px",
-                        padding: "10px 20px",
-                        borderRadius: "12px",
-                        background: "var(--primary)",
-                        color: "#FFFFFF",
-                        fontWeight: 700,
-                        fontSize: "13px",
-                        textDecoration: "none",
-                        boxShadow: "0 6px 20px -4px rgba(2, 132, 199, 0.4)",
-                      }}
-                    >
-                      <span>{hStr("go_player")}</span>
-                      <ArrowRight size={15} />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-
-              {/* STUDIO CULTURE SECTION: Life at Wixtory Apps */}
-              <div
-                style={{
-                  borderTop: "1px solid var(--border-subtle)",
-                  paddingTop: "70px",
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-                  gap: "clamp(32px, 5vw, 60px)",
-                  alignItems: "center",
-                }}
-              >
-                {/* Left: Studio Photos Container */}
-                <div>
-                  <div
-                    style={{
-                      borderRadius: "28px",
-                      overflow: "hidden",
-                      border: "1px solid var(--border-subtle)",
-                      boxShadow: "0 20px 48px -10px rgba(0,0,0,0.22)",
-                      position: "relative",
-                      aspectRatio: "16 / 11",
-                    }}
-                  >
-                    <Image
-                      src="/about/studio-life.jpg"
-                      alt="Life at Wixtory Apps Team"
-                      fill
-                      sizes="(max-width: 768px) 100vw, 540px"
-                      style={{ objectFit: "cover" }}
-                    />
-                  </div>
-                </div>
-
-                {/* Right: Studio Culture Content */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-                  <h2
-                    style={{
-                      fontSize: "clamp(30px, 4vw, 42px)",
-                      fontWeight: 850,
-                      letterSpacing: "-0.03em",
-                      margin: 0,
-                      color: "var(--text-main)",
-                    }}
-                  >
-                    {hStr("life_at")}
-                  </h2>
-
-                  <p
-                    style={{
-                      fontSize: "16px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.65",
-                      margin: 0,
-                    }}
-                  >
-                    {hStr("life_desc_1")}
-                  </p>
-
-                  <p
-                    style={{
-                      fontSize: "15px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.6",
-                      margin: 0,
-                    }}
-                  >
-                    {hStr("life_desc_2")}
-                  </p>
-
+                <Reveal index={1} side="right" className="hub-app-content">
+                  <h2 className="hub-app-title">{hStr("life_at")}</h2>
+                  <p className="hub-app-desc">{hStr("life_desc_1")}</p>
+                  <p className="hub-app-desc-sm">{hStr("life_desc_2")}</p>
                   <div>
-                    <Link
-                      href="/about"
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "10px",
-                        background: "#4C1D95",
-                        color: "#ffffff",
-                        padding: "14px 28px",
-                        borderRadius: "9999px",
-                        fontWeight: 700,
-                        fontSize: "15px",
-                        textDecoration: "none",
-                        boxShadow: "0 8px 24px -4px rgba(76, 29, 149, 0.45)",
-                        transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.transform = "translateY(-2px)";
-                        e.currentTarget.style.background = "#5B21B6";
-                        e.currentTarget.style.boxShadow = "0 12px 28px -4px rgba(91, 33, 182, 0.6)";
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.transform = "translateY(0)";
-                        e.currentTarget.style.background = "#4C1D95";
-                        e.currentTarget.style.boxShadow = "0 8px 24px -4px rgba(76, 29, 149, 0.45)";
-                      }}
-                    >
+                    <Link href="/about" className="hub-btn hub-btn-primary" style={{ marginTop: 4 }}>
                       <span>{hStr("see_more")}</span>
-                      <ArrowRight size={17} />
+                      <ArrowRight size={17} aria-hidden="true" />
                     </Link>
                   </div>
+                </Reveal>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* Official YouTube Channel & Videos Showcase */}
+        <YouTubeShowcaseSection />
+
+        {/* Ecosystem philosophy */}
+        <section id="about" className="hub-section">
+          <div className="container">
+            <div className="hub-panel">
+              <div className="hub-panel-accent" aria-hidden="true" />
+              <div style={{ padding: "clamp(32px, 5vw, 64px) clamp(20px, 4vw, 52px)" }}>
+                <SectionHeading
+                  kicker={hStr("vision_section_badge")}
+                  kickerIcon={<Compass size={15} aria-hidden="true" />}
+                  title={<span className="gradient-text-primary">{hStr("philosophy_h2")}</span>}
+                  subtitle={hStr("philosophy_sub")}
+                />
+
+                <div className="hub-grid-3">
+                  {pillars.map((pillar, idx) => (
+                    <Reveal
+                      key={idx}
+                      index={idx}
+                      side={idx % 2 === 0 ? "left" : "right"}
+                      className="hub-card hub-card-hover"
+                      style={{ ...appAccentStyle(pillar.accent), padding: 28 }}
+                    >
+                      <div className="hub-icon-box" style={{ marginBottom: 20 }}>
+                        {pillar.icon}
+                      </div>
+                      <h3 style={{ fontSize: 19, fontWeight: 800, marginBottom: 10, letterSpacing: "-0.01em" }}>
+                        {pillar.title}
+                      </h3>
+                      <p style={{ fontSize: 14.5, color: "var(--text-secondary)", lineHeight: 1.65, margin: 0 }}>
+                        {pillar.desc}
+                      </p>
+                    </Reveal>
+                  ))}
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Ecosystem Philosophy & Architecture Section (Language Box Caliber Aesthetic) */}
-        <section id="about" style={{ padding: "60px 0 90px 0", position: "relative" }}>
-          {/* Subtle Ambient Glow */}
-          <div
-            style={{
-              position: "absolute",
-              top: "50%",
-              left: "50%",
-              transform: "translate(-50%, -50%)",
-              width: "min(900px, 95vw)",
-              height: "450px",
-              background: "radial-gradient(ellipse at center, rgba(16, 185, 129, 0.08) 0%, rgba(139, 92, 246, 0.05) 50%, transparent 75%)",
-              filter: "blur(90px)",
-              pointerEvents: "none",
-            }}
-          />
-
-          <div className="container" style={{ position: "relative", zIndex: 1 }}>
-            <div
-              className="glass-card"
-              style={{
-                borderRadius: "32px",
-                border: "1px solid var(--border-subtle)",
-                background: "var(--bg-card)",
-                boxShadow: "0 24px 60px -20px rgba(0, 0, 0, 0.1)",
-                position: "relative",
-                overflow: "hidden",
-              }}
-            >
-              {/* Top Accent Gradient Bar */}
-              <div
-                style={{
-                  height: "4px",
-                  background: "linear-gradient(90deg, #10b981 0%, #06b6d4 50%, #8b5cf6 100%)",
-                }}
-              />
-
-              <div style={{ padding: "clamp(40px, 6vw, 72px) clamp(24px, 4vw, 56px)" }}>
-                <div style={{ textAlign: "center", maxWidth: "780px", margin: "0 auto 52px auto" }}>
-                  {/* Badge */}
+        {/* Metrics + closing CTA */}
+        <section className="hub-section" style={{ paddingTop: 0 }}>
+          <div className="container">
+            <Reveal index={0} side="left" className="hub-card" style={{ padding: "clamp(28px, 4vw, 48px)" }}>
+              <div className="hub-stat-grid" style={{ textAlign: "center" }}>
+                <FadeIn index={0}>
+                  <div className="hub-metric-value hub-grad-text">{hStr("metric_lang_num")}</div>
+                  <div className="hub-metric-title">{hStr("metric_lang_title")}</div>
+                  <div className="hub-metric-desc">{hStr("metric_lang_desc")}</div>
+                </FadeIn>
+                <FadeIn index={1}>
                   <div
+                    className="hub-metric-value"
                     style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "8px",
-                      padding: "7px 20px",
-                      borderRadius: "9999px",
-                      background: "rgba(16, 185, 129, 0.08)",
-                      border: "1px solid rgba(16, 185, 129, 0.3)",
-                      color: "#10b981",
-                      fontSize: "12px",
-                      fontWeight: 800,
-                      textTransform: "uppercase",
-                      letterSpacing: "0.08em",
-                      marginBottom: "18px",
+                      background: "linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%)",
+                      WebkitBackgroundClip: "text",
+                      backgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                      color: "transparent",
                     }}
                   >
-                    <Compass size={15} />
-                    <span>{hStr("vision_section_badge")}</span>
+                    {hubStr("metric_privacy_value")}
                   </div>
-
-                  <h2
+                  <div className="hub-metric-title">{hStr("metric_privacy_title")}</div>
+                  <div className="hub-metric-desc">{hStr("metric_privacy_desc")}</div>
+                </FadeIn>
+                <FadeIn index={2}>
+                  <div
+                    className="hub-metric-value"
                     style={{
-                      fontSize: "clamp(28px, 4.2vw, 44px)",
-                      fontWeight: 900,
-                      letterSpacing: "-0.03em",
-                      lineHeight: "1.18",
-                      marginBottom: "18px",
-                      color: "var(--text-main)",
+                      background: "linear-gradient(135deg, var(--accent-violet) 0%, var(--accent-rose) 100%)",
+                      WebkitBackgroundClip: "text",
+                      backgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                      color: "transparent",
                     }}
                   >
-                    <span
-                      style={{
-                        background: "linear-gradient(135deg, var(--text-main) 30%, #10b981 100%)",
-                        WebkitBackgroundClip: "text",
-                        WebkitTextFillColor: "transparent",
-                      }}
-                    >
-                      {hStr("philosophy_h2")}
-                    </span>
+                    {hubStr("metric_fps_value")}
+                  </div>
+                  <div className="hub-metric-title">{hStr("metric_ui_title")}</div>
+                  <div className="hub-metric-desc">{hStr("metric_ui_desc")}</div>
+                </FadeIn>
+              </div>
+            </Reveal>
+
+            <FadeIn delay={0.08} style={{ marginTop: 28 }}>
+              <div className="hub-cta-band">
+                <div style={{ maxWidth: 620 }}>
+                  <h2 style={{ fontSize: "clamp(22px, 2.6vw, 30px)", fontWeight: 800, letterSpacing: "-0.025em", marginBottom: 8 }}>
+                    {hStr("flagship_title")}
                   </h2>
-
-                  <p
-                    style={{
-                      fontSize: "16.5px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.7",
-                      margin: 0,
-                    }}
-                  >
-                    {hStr("philosophy_sub")}
+                  <p style={{ fontSize: 15, lineHeight: 1.65, color: "var(--text-secondary)", margin: 0 }}>
+                    {hStr("apps_hero_desc")}
                   </p>
                 </div>
-
-                {/* 3 Pillars Grid */}
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-                    gap: "24px",
-                  }}
-                >
-                  {/* Pillar 1 */}
-                  <div
-                    className="glass-card"
-                    style={{
-                      padding: "32px 28px",
-                      borderRadius: "24px",
-                      background: "var(--bg-glass)",
-                      border: "1px solid var(--border-subtle)",
-                      transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-                      position: "relative",
-                      overflow: "hidden",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.transform = "translateY(-4px)";
-                      e.currentTarget.style.borderColor = "rgba(6, 182, 212, 0.45)";
-                      e.currentTarget.style.boxShadow = "0 16px 36px -8px rgba(6, 182, 212, 0.15)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.transform = "translateY(0)";
-                      e.currentTarget.style.borderColor = "var(--border-subtle)";
-                      e.currentTarget.style.boxShadow = "none";
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: "52px",
-                        height: "52px",
-                        borderRadius: "16px",
-                        background: "rgba(6, 182, 212, 0.12)",
-                        border: "1px solid rgba(6, 182, 212, 0.3)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        color: "#06b6d4",
-                        marginBottom: "20px",
-                      }}
-                    >
-                      <Zap size={24} />
-                    </div>
-                    <h3
-                      style={{
-                        fontSize: "19px",
-                        fontWeight: 800,
-                        marginBottom: "10px",
-                        color: "var(--text-main)",
-                        letterSpacing: "-0.01em",
-                      }}
-                    >
-                      {hStr("pillar_zero_bloat")}
-                    </h3>
-                    <p
-                      style={{
-                        fontSize: "14.5px",
-                        color: "var(--text-secondary)",
-                        lineHeight: "1.65",
-                        margin: 0,
-                      }}
-                    >
-                      {hStr("pillar_zero_bloat_desc")}
-                    </p>
-                  </div>
-
-                  {/* Pillar 2 */}
-                  <div
-                    className="glass-card"
-                    style={{
-                      padding: "32px 28px",
-                      borderRadius: "24px",
-                      background: "var(--bg-glass)",
-                      border: "1px solid var(--border-subtle)",
-                      transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-                      position: "relative",
-                      overflow: "hidden",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.transform = "translateY(-4px)";
-                      e.currentTarget.style.borderColor = "rgba(16, 185, 129, 0.45)";
-                      e.currentTarget.style.boxShadow = "0 16px 36px -8px rgba(16, 185, 129, 0.15)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.transform = "translateY(0)";
-                      e.currentTarget.style.borderColor = "var(--border-subtle)";
-                      e.currentTarget.style.boxShadow = "none";
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: "52px",
-                        height: "52px",
-                        borderRadius: "16px",
-                        background: "rgba(16, 185, 129, 0.12)",
-                        border: "1px solid rgba(16, 185, 129, 0.3)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        color: "#10b981",
-                        marginBottom: "20px",
-                      }}
-                    >
-                      <Lock size={24} />
-                    </div>
-                    <h3
-                      style={{
-                        fontSize: "19px",
-                        fontWeight: 800,
-                        marginBottom: "10px",
-                        color: "var(--text-main)",
-                        letterSpacing: "-0.01em",
-                      }}
-                    >
-                      {hStr("pillar_unified_privacy")}
-                    </h3>
-                    <p
-                      style={{
-                        fontSize: "14.5px",
-                        color: "var(--text-secondary)",
-                        lineHeight: "1.65",
-                        margin: 0,
-                      }}
-                    >
-                      {hStr("pillar_unified_privacy_desc")}
-                    </p>
-                  </div>
-
-                  {/* Pillar 3 */}
-                  <div
-                    className="glass-card"
-                    style={{
-                      padding: "32px 28px",
-                      borderRadius: "24px",
-                      background: "var(--bg-glass)",
-                      border: "1px solid var(--border-subtle)",
-                      transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-                      position: "relative",
-                      overflow: "hidden",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.transform = "translateY(-4px)";
-                      e.currentTarget.style.borderColor = "rgba(139, 92, 246, 0.45)";
-                      e.currentTarget.style.boxShadow = "0 16px 36px -8px rgba(139, 92, 246, 0.15)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.transform = "translateY(0)";
-                      e.currentTarget.style.borderColor = "var(--border-subtle)";
-                      e.currentTarget.style.boxShadow = "none";
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: "52px",
-                        height: "52px",
-                        borderRadius: "16px",
-                        background: "rgba(139, 92, 246, 0.12)",
-                        border: "1px solid rgba(139, 92, 246, 0.3)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        color: "#8b5cf6",
-                        marginBottom: "20px",
-                      }}
-                    >
-                      <Cpu size={24} />
-                    </div>
-                    <h3
-                      style={{
-                        fontSize: "19px",
-                        fontWeight: 800,
-                        marginBottom: "10px",
-                        color: "var(--text-main)",
-                        letterSpacing: "-0.01em",
-                      }}
-                    >
-                      {hStr("pillar_modern_flutter")}
-                    </h3>
-                    <p
-                      style={{
-                        fontSize: "14.5px",
-                        color: "var(--text-secondary)",
-                        lineHeight: "1.65",
-                        margin: 0,
-                      }}
-                    >
-                      {hStr("pillar_modern_flutter_desc")}
-                    </p>
-                  </div>
+                <div className="hub-hero-actions" style={{ margin: 0 }}>
+                  <Link href="/apps" className="hub-btn hub-btn-primary">
+                    <span>{hStr("explore_apps_btn")}</span>
+                    <ArrowRight size={17} aria-hidden="true" />
+                  </Link>
+                  <Link href="/vision-mission" className="hub-btn hub-btn-ghost">
+                    <Sparkles size={17} aria-hidden="true" style={{ color: "var(--accent-violet)" }} />
+                    <span>{hStr("ecosystem_vision_btn")}</span>
+                  </Link>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Global Infrastructure & Performance Metrics Banner */}
-        <section style={{ padding: "0 0 90px 0" }}>
-          <div className="container">
-            <div
-              className="glass-card"
-              style={{
-                padding: "44px 36px",
-                borderRadius: "28px",
-                border: "1px solid var(--border-subtle)",
-                background: "var(--bg-card)",
-                boxShadow: "0 20px 48px -15px rgba(0, 0, 0, 0.08)",
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-                gap: "36px",
-                textAlign: "center",
-                position: "relative",
-                overflow: "hidden",
-              }}
-            >
-              <div>
-                <div
-                  style={{
-                    fontSize: "clamp(36px, 4vw, 44px)",
-                    fontWeight: 900,
-                    letterSpacing: "-0.02em",
-                    background: "linear-gradient(135deg, #10b981 0%, #06b6d4 100%)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    marginBottom: "8px",
-                  }}
-                >
-                  {hStr("metric_lang_num")}
-                </div>
-                <div style={{ fontSize: "15px", fontWeight: 800, color: "var(--text-main)" }}>
-                  {hStr("metric_lang_title")}
-                </div>
-                <div style={{ fontSize: "12.5px", color: "var(--text-secondary)", marginTop: "4px" }}>
-                  {hStr("metric_lang_desc")}
-                </div>
-              </div>
-
-              <div>
-                <div
-                  style={{
-                    fontSize: "clamp(36px, 4vw, 44px)",
-                    fontWeight: 900,
-                    letterSpacing: "-0.02em",
-                    background: "linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    marginBottom: "8px",
-                  }}
-                >
-                  %100
-                </div>
-                <div style={{ fontSize: "15px", fontWeight: 800, color: "var(--text-main)" }}>
-                  {hStr("metric_privacy_title")}
-                </div>
-                <div style={{ fontSize: "12.5px", color: "var(--text-secondary)", marginTop: "4px" }}>
-                  {hStr("metric_privacy_desc")}
-                </div>
-              </div>
-
-              <div>
-                <div
-                  style={{
-                    fontSize: "clamp(36px, 4vw, 44px)",
-                    fontWeight: 900,
-                    letterSpacing: "-0.02em",
-                    background: "linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    marginBottom: "8px",
-                  }}
-                >
-                  60 - 120 FPS
-                </div>
-                <div style={{ fontSize: "15px", fontWeight: 800, color: "var(--text-main)" }}>
-                  {hStr("metric_ui_title")}
-                </div>
-                <div style={{ fontSize: "12.5px", color: "var(--text-secondary)", marginTop: "4px" }}>
-                  {hStr("metric_ui_desc")}
-                </div>
-              </div>
-            </div>
+            </FadeIn>
           </div>
         </section>
       </main>
 
-      {/* Shared Ecosystem Footer */}
       <MainFooter />
     </div>
   );

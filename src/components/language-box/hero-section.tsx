@@ -13,7 +13,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center overflow-hidden pt-20 section-hover scroll-mt-24"
+      className="relative min-h-screen flex items-center overflow-hidden section-hover scroll-mt-24"
       style={{ background: "var(--section-hero)" }}
     >
       {/* Animated Background Lines */}
@@ -56,7 +56,7 @@ export function HeroSection() {
             <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 backdrop-blur-md mb-6 shadow-sm shadow-emerald-500/10">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
               <span className="text-sm font-bold tracking-wide bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
-                Wixtory Language Box
+                {t("app_title")}
               </span>
             </div>
 
@@ -125,7 +125,7 @@ export function HeroSection() {
               <div className="absolute inset-0 bg-gradient-to-br from-emerald-400/20 to-teal-400/20 rounded-full blur-3xl" />
               <img
                 src={LOGO_URL}
-                alt="Language Box Logo"
+                alt={t("app_title")}
                 className="relative z-10 h-64 md:h-80 lg:h-96 w-auto"
               />
             </motion.div>

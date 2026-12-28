@@ -228,7 +228,7 @@ export default function NotFound() {
               fontWeight: 900,
               lineHeight: 1,
               letterSpacing: "-0.04em",
-              fontFamily: "'Space Grotesk', -apple-system, sans-serif",
+              fontFamily: "var(--font-geist-sans), ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
               background: "linear-gradient(135deg, var(--text-main) 10%, var(--primary) 55%, var(--secondary) 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",

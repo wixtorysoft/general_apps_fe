@@ -32,6 +32,10 @@ import {
   type ScreenshotDevice,
 } from "@/data/screenshots";
 
+const SCREENSHOT_COPY_LOCALE: Record<string, "tr" | "default"> = {
+  tr: "tr",
+};
+
 interface ScreenshotsSectionProps {
   initialViewMode?: "carousel" | "grid";
   titleKey?: string;
@@ -53,32 +57,40 @@ export function ScreenshotsSection({
     showViewToggle ? initialViewMode : "carousel"
   );
 
-  const resolveText = (trText: string, fallbackEn?: string) =>
-    language === "tr" ? trText : fallbackEn || trText;
+  // Screenshot data only ships Turkish and English copy; every other locale
+  // resolves through the English field with a Turkish source fallback.
+  const resolveText = (trText: string, fallbackEn?: string) => {
+    const locale = SCREENSHOT_COPY_LOCALE[language] || "default";
+    const candidates: Record<"tr" | "default", string> = {
+      tr: trText,
+      default: fallbackEn || trText,
+    };
+    return candidates[locale];
+  };
 
   // Device options (All, Phone, Tablet)
   const devices = useMemo(
     () => [
       {
         id: "all" as const,
-        label: t("dev_tab_all") || resolveText("Tüm Cihazlar", "All Devices"),
+        label: t("dev_tab_all"),
         icon: Layers,
         count: screenshots.length,
       },
       {
         id: "phone" as const,
-        label: t("dev_tab_phone") || resolveText("Telefon", "Phone"),
+        label: t("dev_tab_phone"),
         icon: Smartphone,
         count: screenshots.filter((s) => s.device === "phone").length,
       },
       {
         id: "tablet" as const,
-        label: t("dev_tab_tablet") || resolveText("Tablet", "Tablet"),
+        label: t("dev_tab_tablet"),
         icon: Tablet,
         count: screenshots.filter((s) => s.device === "tablet").length,
       },
     ],
-    [t, language]
+    [t]
   );
 
   // Category options (Filtered dynamically by device)
@@ -227,7 +239,7 @@ export function ScreenshotsSection({
 
         {/* 1. Device Filter Tabs (All / Phone / Tablet) */}
         <div className="flex justify-center mb-6">
-          <div className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md shadow-sm">
+          <div className="screen-filter-shell inline-flex items-center gap-1.5 p-1 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md shadow-sm">
             {devices.map((dev) => {
               const DevIcon = dev.icon;
               const isDevActive = activeDevice === dev.id;
@@ -304,27 +316,29 @@ export function ScreenshotsSection({
             <div className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-card border border-border shadow-sm">
               <button
                 onClick={() => setViewMode("carousel")}
+                aria-pressed={viewMode === "carousel"}
                 className={cn(
                   "flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors",
                   viewMode === "carousel"
-                    ? "bg-emerald-500/20 text-emerald-900 dark:text-emerald-300 border border-emerald-500/40 shadow-sm"
+                    ? "bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/40 shadow-sm"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 <Tv className="w-3.5 h-3.5" />
-                <span>Carousel</span>
+                <span>{t("screens_view_carousel")}</span>
               </button>
               <button
                 onClick={() => setViewMode("grid")}
+                aria-pressed={viewMode === "grid"}
                 className={cn(
                   "flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors",
                   viewMode === "grid"
-                    ? "bg-emerald-500/20 text-emerald-900 dark:text-emerald-300 border border-emerald-500/40 shadow-sm"
+                    ? "bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/40 shadow-sm"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
-                <span>Grid Gallery</span>
+                <span>{t("screens_view_grid")}</span>
               </button>
             </div>
           </div>
@@ -343,7 +357,7 @@ export function ScreenshotsSection({
             >
               <button
                 onClick={() => api?.scrollPrev()}
-                aria-label="Önceki Ekran"
+                aria-label={t("screens_prev")}
                 className="slider-arrow-btn absolute -left-2 sm:-left-6 md:-left-10 lg:-left-12 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full border flex items-center justify-center shadow-xl backdrop-blur-md hover:scale-110 active:scale-95 transition-all"
               >
                 <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -351,7 +365,7 @@ export function ScreenshotsSection({
 
               <button
                 onClick={() => api?.scrollNext()}
-                aria-label="Sonraki Ekran"
+                aria-label={t("screens_next")}
                 className="slider-arrow-btn absolute -right-2 sm:-right-6 md:-right-10 lg:-right-12 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full border flex items-center justify-center shadow-xl backdrop-blur-md hover:scale-110 active:scale-95 transition-all"
               >
                 <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -416,8 +430,8 @@ export function ScreenshotsSection({
 
                           {/* Device & Category Badge */}
                           <div className="absolute top-4 right-4 z-20 flex gap-1.5">
-                            <span className="px-2 py-0.5 rounded-full text-[9px] font-bold border backdrop-blur-md shadow-sm bg-black/60 text-white/80 border-white/20">
-                              {isTablet ? "TABLET" : "PHONE"}
+                            <span className="screen-device-badge px-2 py-0.5 rounded-full text-[9px] font-bold uppercase border backdrop-blur-md shadow-sm bg-black/60 text-white/80 border-white/20">
+                              {isTablet ? t("dev_tab_tablet") : t("dev_tab_phone")}
                             </span>
                             {shot.tag && (
                               <span
@@ -454,6 +468,7 @@ export function ScreenshotsSection({
               <Button
                 variant="outline"
                 size="icon"
+                aria-label={t("screens_prev")}
                 onClick={() => api?.scrollPrev()}
                 className="rounded-full border-border bg-card hover:bg-muted text-foreground w-10 h-10 shadow-sm"
               >
@@ -467,6 +482,7 @@ export function ScreenshotsSection({
               <Button
                 variant="outline"
                 size="icon"
+                aria-label={t("screens_next")}
                 onClick={() => api?.scrollNext()}
                 className="rounded-full border-border bg-card hover:bg-muted text-foreground w-10 h-10 shadow-sm"
               >
@@ -488,7 +504,7 @@ export function ScreenshotsSection({
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: idx * 0.03 }}
                   onClick={() => setLightboxIndex(idx)}
-                  className="group relative cursor-pointer p-4 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-emerald-500/40 hover:bg-white/[0.06] transition-all duration-300 flex flex-col justify-between shadow-lg"
+                  className="screen-grid-card group relative cursor-pointer p-4 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-emerald-500/40 hover:bg-white/[0.06] transition-all duration-300 flex flex-col justify-between shadow-lg"
                 >
                   {/* Device Preview */}
                   <div
@@ -515,8 +531,8 @@ export function ScreenshotsSection({
 
                     {/* Device Badge */}
                     <div className="absolute top-3 left-3 z-10">
-                      <span className="px-2 py-0.5 rounded-full text-[9px] font-bold border backdrop-blur-md shadow-sm bg-black/60 text-white/80 border-white/20">
-                        {isTablet ? "TABLET" : "PHONE"}
+                      <span className="screen-device-badge px-2 py-0.5 rounded-full text-[9px] font-bold uppercase border backdrop-blur-md shadow-sm bg-black/60 text-white/80 border-white/20">
+                        {isTablet ? t("dev_tab_tablet") : t("dev_tab_phone")}
                       </span>
                     </div>
 
@@ -536,7 +552,7 @@ export function ScreenshotsSection({
                   </div>
 
                   <div>
-                    <h4 className="text-white font-bold text-base group-hover:text-emerald-400 transition-colors">
+                    <h4 className="text-white font-bold text-base group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                       {resolveText(shot.title, shot.titleEn)}
                     </h4>
                     <p className="text-white/60 text-xs leading-relaxed mt-1 line-clamp-2">
@@ -556,12 +572,13 @@ export function ScreenshotsSection({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 bg-black/90 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6"
+              className="screen-lightbox fixed inset-0 z-50 bg-black/90 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6"
               onClick={() => setLightboxIndex(null)}
             >
               {/* Close Button */}
               <button
                 onClick={() => setLightboxIndex(null)}
+                aria-label={t("screens_close")}
                 className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-50"
               >
                 <X className="w-6 h-6" />
@@ -576,6 +593,7 @@ export function ScreenshotsSection({
                       filteredScreens.length
                   );
                 }}
+                aria-label={t("screens_prev")}
                 className="absolute left-4 sm:left-8 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-50"
               >
                 <ChevronLeft className="w-6 h-6" />
@@ -588,6 +606,7 @@ export function ScreenshotsSection({
                     (lightboxIndex + 1) % filteredScreens.length
                   );
                 }}
+                aria-label={t("screens_next")}
                 className="absolute right-4 sm:right-8 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-50"
               >
                 <ChevronRight className="w-6 h-6" />
@@ -627,14 +646,16 @@ export function ScreenshotsSection({
                   <div className="flex items-center justify-center gap-2 mb-1">
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-white/80 border border-white/20">
                       {filteredScreens[lightboxIndex].device === "tablet"
-                        ? "TABLET"
-                        : "PHONE"}
+                        ? t("dev_tab_tablet")
+                        : t("dev_tab_phone")}
                     </span>
                     <span className="text-emerald-400 text-xs font-semibold uppercase tracking-wider">
-                      {resolveText(
-                        filteredScreens[lightboxIndex].tag || "EKRAN DETAYI",
-                        filteredScreens[lightboxIndex].tagEn || "SCREEN DETAIL"
-                      )}
+                      {filteredScreens[lightboxIndex].tag
+                        ? resolveText(
+                            filteredScreens[lightboxIndex].tag,
+                            filteredScreens[lightboxIndex].tagEn
+                          )
+                        : t("screens_detail")}
                     </span>
                   </div>
                   <h3 className="text-white text-lg font-bold">

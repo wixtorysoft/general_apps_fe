@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Play,
@@ -11,6 +11,16 @@ import {
   CheckCircle2,
   Share2,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
+import {
+  videos,
+  YOUTUBE_CHANNEL_URL,
+  getVideoEmbedUrl,
+  resolveVideoText,
+} from "@/data/videos";
+import { useLanguage } from "@/lib/i18n/language-context";
 
 function YoutubeIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -19,19 +29,6 @@ function YoutubeIcon({ className = "w-4 h-4" }: { className?: string }) {
     </svg>
   );
 }
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
-import {
-  YOUTUBE_CHANNEL_URL,
-  YOUTUBE_PROMO_URL,
-  YOUTUBE_SHORTS_URL,
-  YOUTUBE_SHORTS_2_URL,
-  YOUTUBE_PROMO_ID,
-  YOUTUBE_SHORTS_ID,
-  YOUTUBE_SHORTS_2_ID,
-} from "@/data/language-box/nav";
-import { useLanguage } from "@/lib/i18n/language-context";
 
 type VideoTab = "walkthrough" | "shorts" | "dual";
 
@@ -44,21 +41,37 @@ export function VideoShowcaseSection({
   className,
   showTitle = true,
 }: VideoShowcaseSectionProps) {
-  const { t } = useLanguage();
-  const [activeTab, setActiveTab] = useState<VideoTab>("walkthrough");
-  const [selectedShort, setSelectedShort] = useState<1 | 2>(1);
-  const [copied, setCopied] = useState(false);
+  const { t, language } = useLanguage();
+  const longVideos = useMemo(() => videos.filter((v) => v.kind === "long"), []);
+  const shortVideos = useMemo(() => videos.filter((v) => v.kind === "short"), []);
 
-  const handleShare = (url: string) => {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+  const [activeTab, setActiveTab] = useState<VideoTab>("walkthrough");
+  const [selectedShort, setSelectedShort] = useState(0);
+  const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
+
+  const currentLong = longVideos[0];
+  const safeShortIndex =
+    selectedShort >= 0 && selectedShort < shortVideos.length ? selectedShort : 0;
+  const currentShort = shortVideos[safeShortIndex];
+
+  const handleShare = async (url: string) => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedUrl(url);
+      setTimeout(() => setCopiedUrl(null), 2000);
+    } catch {
+      // Clipboard may be unavailable in restricted browser contexts
     }
   };
 
-  const currentShortId = selectedShort === 1 ? YOUTUBE_SHORTS_ID : YOUTUBE_SHORTS_2_ID;
-  const currentShortUrl = selectedShort === 1 ? YOUTUBE_SHORTS_URL : YOUTUBE_SHORTS_2_URL;
+  const longTitle = currentLong ? resolveVideoText(currentLong.title, language) : "";
+  const longDescription = currentLong
+    ? resolveVideoText(currentLong.description, language)
+    : "";
+  const shortTitle = currentShort ? resolveVideoText(currentShort.title, language) : "";
+  const shortDescription = currentShort
+    ? resolveVideoText(currentShort.description, language)
+    : "";
 
   return (
     <section
@@ -89,7 +102,7 @@ export function VideoShowcaseSection({
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 hover:bg-red-500/20 text-xs sm:text-sm font-medium transition-all mb-4 group shadow-sm shadow-red-500/10"
               >
                 <YoutubeIcon className="w-4 h-4 text-red-600 dark:text-red-500 group-hover:scale-110 transition-transform" />
-                <span>YouTube @Wixtoryy</span>
+                <span>{t("video_section_badge")}</span>
                 <ExternalLink className="w-3 h-3 text-red-500/70" />
               </a>
 
@@ -109,49 +122,57 @@ export function VideoShowcaseSection({
 
         {/* Tab Controls */}
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8 sm:mb-12">
-          <button
-            onClick={() => setActiveTab("walkthrough")}
-            className={cn(
-              "video-tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 border",
-              activeTab === "walkthrough"
-                ? "active bg-red-600 text-white border-red-500 shadow-lg shadow-red-600/30 scale-[1.02]"
-                : "bg-card text-foreground/80 border-border hover:bg-card/80 hover:text-foreground shadow-sm"
-            )}
-          >
-            <Tv className="w-4 h-4" />
-            <span>{t("video_tab_walkthrough")}</span>
-          </button>
+          {currentLong && (
+            <button
+              onClick={() => setActiveTab("walkthrough")}
+              className={cn(
+                "video-tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 border",
+                activeTab === "walkthrough"
+                  ? "active bg-red-600 text-white border-red-500 shadow-lg shadow-red-600/30 scale-[1.02]"
+                  : "bg-card text-foreground/80 border-border hover:bg-card/80 hover:text-foreground shadow-sm"
+              )}
+            >
+              <Tv className="w-4 h-4" />
+              <span>{t("video_tab_walkthrough")}</span>
+            </button>
+          )}
 
-          <button
-            onClick={() => setActiveTab("shorts")}
-            className={cn(
-              "video-tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 border",
-              activeTab === "shorts"
-                ? "active bg-red-600 text-white border-red-500 shadow-lg shadow-red-600/30 scale-[1.02]"
-                : "bg-card text-foreground/80 border-border hover:bg-card/80 hover:text-foreground shadow-sm"
-            )}
-          >
-            <Smartphone className="w-4 h-4" />
-            <span>{t("video_tab_shorts")} (2 Videos)</span>
-          </button>
+          {shortVideos.length > 0 && (
+            <button
+              onClick={() => setActiveTab("shorts")}
+              className={cn(
+                "video-tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 border",
+                activeTab === "shorts"
+                  ? "active bg-red-600 text-white border-red-500 shadow-lg shadow-red-600/30 scale-[1.02]"
+                  : "bg-card text-foreground/80 border-border hover:bg-card/80 hover:text-foreground shadow-sm"
+              )}
+            >
+              <Smartphone className="w-4 h-4" />
+              <span>
+                {t("video_tab_shorts")} · {shortVideos.length}
+              </span>
+            </button>
+          )}
 
-          <button
-            onClick={() => setActiveTab("dual")}
-            className={cn(
-              "video-tab-btn hidden md:flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 border",
-              activeTab === "dual"
-                ? "active bg-red-600 text-white border-red-500 shadow-lg shadow-red-600/30 scale-[1.02]"
-                : "bg-card text-foreground/80 border-border hover:bg-card/80 hover:text-foreground shadow-sm"
-            )}
-          >
-            <LayoutGrid className="w-4 h-4" />
-            <span>{t("video_tab_dual")}</span>
-          </button>
+          {currentLong && shortVideos.length > 0 && (
+            <button
+              onClick={() => setActiveTab("dual")}
+              className={cn(
+                "video-tab-btn hidden md:flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 border",
+                activeTab === "dual"
+                  ? "active bg-red-600 text-white border-red-500 shadow-lg shadow-red-600/30 scale-[1.02]"
+                  : "bg-card text-foreground/80 border-border hover:bg-card/80 hover:text-foreground shadow-sm"
+              )}
+            >
+              <LayoutGrid className="w-4 h-4" />
+              <span>{t("video_tab_dual")}</span>
+            </button>
+          )}
         </div>
 
         {/* Video Player Display */}
         <AnimatePresence mode="wait">
-          {activeTab === "walkthrough" && (
+          {activeTab === "walkthrough" && currentLong && (
             <motion.div
               key="walkthrough"
               initial={{ opacity: 0, scale: 0.98 }}
@@ -166,9 +187,10 @@ export function VideoShowcaseSection({
               >
                 <div className="relative w-full aspect-video rounded-xl sm:rounded-2xl overflow-hidden bg-black shadow-inner">
                   <iframe
+                    key={currentLong.id}
                     className="w-full h-full object-cover"
-                    src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_PROMO_ID}?start=20&rel=0&modestbranding=1`}
-                    title="Wixtory Language Box - Master Gameplay Walkthrough"
+                    src={getVideoEmbedUrl(currentLong)}
+                    title={longTitle}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
                   />
@@ -182,25 +204,37 @@ export function VideoShowcaseSection({
                         {t("video_badge_full")}
                       </Badge>
                       <span className="text-muted-foreground text-xs font-medium">• 1080p Full HD</span>
-                      <span className="text-muted-foreground text-xs font-medium">• 10 Languages</span>
+                      <span className="text-muted-foreground text-xs font-medium">
+                        • {t("video_meta_languages")}
+                      </span>
+                      <span className="text-muted-foreground text-xs font-medium">
+                        • {currentLong.project}
+                      </span>
                     </div>
                     <h3 className="text-lg sm:text-xl font-bold text-foreground">
-                      {t("video_card_title_text")}
+                      {longTitle}
                     </h3>
+                    <p className="text-sm text-muted-foreground mt-1 line-clamp-2">
+                      {longDescription}
+                    </p>
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => handleShare(YOUTUBE_PROMO_URL)}
+                      onClick={() => handleShare(currentLong.url)}
                       className="border-border bg-card hover:bg-muted text-foreground gap-1.5 text-xs shadow-sm"
                     >
                       <Share2 className="w-3.5 h-3.5" />
-                      <span>{copied ? t("video_copied_btn") : t("video_share_btn")}</span>
+                      <span>
+                        {copiedUrl === currentLong.url
+                          ? t("video_copied_btn")
+                          : t("video_share_btn")}
+                      </span>
                     </Button>
                     <a
-                      href={YOUTUBE_PROMO_URL}
+                      href={currentLong.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-semibold shadow-md transition-colors"
@@ -214,49 +248,42 @@ export function VideoShowcaseSection({
             </motion.div>
           )}
 
-          {activeTab === "shorts" && (
+          {activeTab === "shorts" && currentShort && (
             <motion.div
               key="shorts"
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.3 }}
-              className="max-w-4xl mx-auto space-y-6"
+              className="max-w-5xl mx-auto space-y-6"
             >
               {/* Short Video Selector Pills */}
               <div className="flex justify-center">
-                <div className="inline-flex items-center gap-2 p-1.5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md">
-                  <button
-                    onClick={() => setSelectedShort(1)}
-                    className={cn(
-                      "flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all",
-                      selectedShort === 1
-                        ? "bg-red-600 text-white shadow-md shadow-red-600/30"
-                        : "text-white/70 hover:text-white hover:bg-white/[0.06]"
-                    )}
-                  >
-                    <Play className="w-3.5 h-3.5 fill-current" />
-                    <span>{t("video_shorts_1_title") || "Short #1: Quick Tour"}</span>
-                  </button>
-
-                  <button
-                    onClick={() => setSelectedShort(2)}
-                    className={cn(
-                      "flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all",
-                      selectedShort === 2
-                        ? "bg-red-600 text-white shadow-md shadow-red-600/30"
-                        : "text-white/70 hover:text-white hover:bg-white/[0.06]"
-                    )}
-                  >
-                    <Play className="w-3.5 h-3.5 fill-current" />
-                    <span>{t("video_shorts_2_title") || "Short #2: Gameplay Action"}</span>
-                  </button>
+                <div className="inline-flex items-center gap-2 p-1.5 rounded-2xl bg-card/60 border border-border backdrop-blur-md flex-wrap justify-center">
+                  {shortVideos.map((video, index) => (
+                    <button
+                      key={video.id}
+                      onClick={() => setSelectedShort(index)}
+                      title={resolveVideoText(video.title, language)}
+                      className={cn(
+                        "flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all",
+                        safeShortIndex === index
+                          ? "bg-red-600 text-white shadow-md shadow-red-600/30"
+                          : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                      )}
+                    >
+                      <Play className="w-3.5 h-3.5 fill-current" />
+                      <span>
+                        {t("video_short_label")} #{index + 1}
+                      </span>
+                    </button>
+                  ))}
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center pt-2">
                 {/* Vertical Phone Mockup for Shorts */}
-                <div className="md:col-span-6 flex justify-center">
+                <div className="md:col-span-5 flex justify-center">
                   <div className="relative w-full max-w-[340px] aspect-[9/16] rounded-[36px] p-3 bg-gradient-to-b from-neutral-800 via-neutral-900 to-black border-4 border-slate-700/60 shadow-2xl shadow-red-500/15">
                     {/* Phone notch */}
                     <div className="absolute top-5 left-1/2 -translate-x-1/2 w-28 h-4 bg-neutral-950 rounded-full z-20 flex items-center justify-end px-2">
@@ -265,10 +292,10 @@ export function VideoShowcaseSection({
 
                     <div className="w-full h-full rounded-[28px] overflow-hidden bg-black">
                       <iframe
-                        key={currentShortId}
+                        key={currentShort.id}
                         className="w-full h-full object-cover"
-                        src={`https://www.youtube-nocookie.com/embed/${currentShortId}?rel=0&modestbranding=1&loop=1`}
-                        title={`Wixtory Language Box - YouTube Shorts ${selectedShort}`}
+                        src={getVideoEmbedUrl(currentShort, { loop: true })}
+                        title={shortTitle}
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowFullScreen
                       />
@@ -277,33 +304,31 @@ export function VideoShowcaseSection({
                 </div>
 
                 {/* Shorts Side Information Card */}
-                <div className="md:col-span-6 space-y-6">
+                <div className="md:col-span-7 space-y-6">
                   <div>
                     <Badge className="bg-red-500/15 text-red-600 dark:text-red-300 border-red-500/30 text-xs font-semibold mb-3">
-                      {selectedShort === 1 ? "YOUTUBE SHORTS • 58 SECONDS" : "YOUTUBE SHORTS • GAMEPLAY HIGHLIGHTS"}
+                      {t("video_section_title_highlight")} • {currentShort.project}
                     </Badge>
 
                     <h3 className="text-2xl sm:text-3xl font-extrabold text-foreground mb-3">
-                      {selectedShort === 1
-                        ? "Quick Mobile Tour: Stop Memorizing, Start Playing!"
-                        : "Cognitive Word Puzzles & Interactive Gameplay"}
+                      {shortTitle}
                     </h3>
 
                     <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-                      {selectedShort === 1
-                        ? "Designed for fast social watching on mobile devices. See how 5 minutes of Sentence Builder and Word Compass fit seamlessly into your daily commute."
-                        : "Watch instant tactile feedback, fluid swipe mechanics, and dynamic cognitive puzzle action across Language Box game modes."}
+                      {shortDescription}
                     </p>
                   </div>
 
                   <div className="space-y-3">
                     {[
-                      "Watch in 9:16 vertical Full HD reel format",
-                      "Real in-game tile tap & victory sound effects",
-                      "Shows Sunset Dark & Mint Fresh day/night modes",
-                      selectedShort === 1 ? "Under 1 minute — perfect for busy learners" : "Fast-paced word building and sentence puzzle solving",
+                      ...currentShort.tags,
+                      t("video_shorts_vertical_feature"),
+                      t("video_shorts_themes_feature"),
                     ].map((item, idx) => (
-                      <div key={idx} className="flex items-center gap-3 text-sm text-foreground/90 font-medium">
+                      <div
+                        key={idx}
+                        className="flex items-center gap-3 text-sm text-foreground/90 font-medium"
+                      >
                         <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                         <span>{item}</span>
                       </div>
@@ -312,23 +337,27 @@ export function VideoShowcaseSection({
 
                   <div className="pt-2 flex flex-wrap items-center gap-3">
                     <a
-                      href={currentShortUrl}
+                      href={currentShort.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-sm transition-all shadow-lg shadow-red-600/30"
                     >
                       <Play className="w-4 h-4 fill-white" />
-                      <span>Open in YouTube Shorts</span>
+                      <span>{t("video_open_shorts_btn")}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
 
                     <Button
                       variant="outline"
-                      onClick={() => handleShare(currentShortUrl)}
+                      onClick={() => handleShare(currentShort.url)}
                       className="border-border bg-card hover:bg-muted text-foreground"
                     >
                       <Share2 className="w-4 h-4 mr-2" />
-                      <span>{copied ? "Link Copied!" : "Share Short"}</span>
+                      <span>
+                        {copiedUrl === currentShort.url
+                          ? t("video_copied_btn")
+                          : t("video_share_short_btn")}
+                      </span>
                     </Button>
                   </div>
                 </div>
@@ -336,7 +365,7 @@ export function VideoShowcaseSection({
             </motion.div>
           )}
 
-          {activeTab === "dual" && (
+          {activeTab === "dual" && currentLong && currentShort && (
             <motion.div
               key="dual"
               initial={{ opacity: 0, scale: 0.98 }}
@@ -352,57 +381,60 @@ export function VideoShowcaseSection({
               >
                 <div className="w-full aspect-video rounded-xl sm:rounded-2xl overflow-hidden bg-black shadow-inner">
                   <iframe
+                    key={`dual-long-${currentLong.id}`}
                     className="w-full h-full object-cover"
-                    src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_PROMO_ID}?start=20&rel=0`}
-                    title="Wixtory Language Box - 16:9"
+                    src={getVideoEmbedUrl(currentLong)}
+                    title={longTitle}
                     allowFullScreen
                   />
                 </div>
-                <div className="p-3 flex items-center justify-between">
-                  <span className="text-sm font-semibold text-foreground">Full Gameplay (16:9)</span>
+                <div className="p-3 flex items-center justify-between gap-3">
+                  <span className="text-sm font-semibold text-foreground line-clamp-1">
+                    {longTitle}
+                  </span>
                   <a
-                    href={YOUTUBE_PROMO_URL}
+                    href={currentLong.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs text-red-600 dark:text-red-400 hover:underline flex items-center gap-1 font-medium"
+                    className="text-xs text-red-600 dark:text-red-400 hover:underline flex items-center gap-1 font-medium shrink-0"
                   >
-                    Open YouTube <ExternalLink className="w-3 h-3" />
+                    {t("video_open_youtube_btn")} <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
               </div>
 
               {/* Right: 9:16 Shorts Player (4 cols) */}
               <div className="lg:col-span-4 flex flex-col items-center">
-                <div className="flex gap-2 mb-3">
-                  <button
-                    onClick={() => setSelectedShort(1)}
-                    className={cn(
-                      "px-3 py-1 rounded-lg text-xs font-bold transition-colors",
-                      selectedShort === 1 ? "bg-red-600 text-white" : "bg-card text-foreground/70 border border-border"
-                    )}
-                  >
-                    Short #1
-                  </button>
-                  <button
-                    onClick={() => setSelectedShort(2)}
-                    className={cn(
-                      "px-3 py-1 rounded-lg text-xs font-bold transition-colors",
-                      selectedShort === 2 ? "bg-red-600 text-white" : "bg-card text-foreground/70 border border-border"
-                    )}
-                  >
-                    Short #2
-                  </button>
+                <div className="flex flex-wrap justify-center gap-2 mb-3">
+                  {shortVideos.map((video, index) => (
+                    <button
+                      key={video.id}
+                      onClick={() => setSelectedShort(index)}
+                      title={resolveVideoText(video.title, language)}
+                      className={cn(
+                        "px-3 py-1 rounded-lg text-xs font-bold transition-colors",
+                        safeShortIndex === index
+                          ? "bg-red-600 text-white"
+                          : "bg-card text-foreground/70 border border-border"
+                      )}
+                    >
+                      {t("video_short_label")} #{index + 1}
+                    </button>
+                  ))}
                 </div>
 
                 <div className="w-full max-w-[280px] aspect-[9/16] rounded-3xl p-2.5 bg-neutral-900 border-2 border-slate-700/60 shadow-xl overflow-hidden">
                   <iframe
-                    key={`dual-${currentShortId}`}
+                    key={`dual-short-${currentShort.id}`}
                     className="w-full h-full rounded-2xl object-cover bg-black"
-                    src={`https://www.youtube-nocookie.com/embed/${currentShortId}?rel=0`}
-                    title={`Wixtory Language Box - 9:16 (Short ${selectedShort})`}
+                    src={getVideoEmbedUrl(currentShort)}
+                    title={shortTitle}
                     allowFullScreen
                   />
                 </div>
+                <p className="mt-3 text-xs text-muted-foreground text-center line-clamp-2 max-w-[280px]">
+                  {shortTitle}
+                </p>
               </div>
             </motion.div>
           )}
@@ -419,13 +451,13 @@ export function VideoShowcaseSection({
             </div>
             <div>
               <h4 className="text-lg font-bold text-foreground flex items-center gap-2">
-                <span>Official @Wixtoryy Channel</span>
+                <span>{t("video_channel_banner_title")}</span>
                 <Badge className="bg-red-600 text-white text-[10px] uppercase font-bold py-0.5 px-1.5">
-                  SUBSCRIBE
+                  {t("video_channel_subscribe_badge")}
                 </Badge>
               </h4>
               <p className="text-muted-foreground text-xs sm:text-sm">
-                Follow @Wixtoryy for gameplay strategies, new language drops, and update releases.
+                {t("video_channel_banner_desc")}
               </p>
             </div>
           </div>
@@ -437,7 +469,7 @@ export function VideoShowcaseSection({
             className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm shadow-lg shadow-red-600/30 hover:scale-105 transition-all"
           >
             <YoutubeIcon className="w-4 h-4 fill-white" />
-            <span>Subscribe on YouTube</span>
+            <span>{t("video_channel_subscribe_btn")}</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>

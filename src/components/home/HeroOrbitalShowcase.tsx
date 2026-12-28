@@ -9,9 +9,7 @@ import {
   Moon,
   MessageSquare,
   PlaySquare,
-  Sparkles,
   ArrowRight,
-  ExternalLink,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { resolveI18n } from "@/i18n";
@@ -22,7 +20,8 @@ export function HeroOrbitalShowcase() {
   const [isPaused, setIsPaused] = useState(false);
   const [rotationAngle, setRotationAngle] = useState(0);
 
-  const tEco = (key: any) => resolveI18n("ecosystem", key, language);
+  const tEco = (key: string) => resolveI18n("ecosystem", key, language);
+  const hubStr = (key: string) => resolveI18n("hub", key, language);
 
   const apps = [
     {
@@ -45,10 +44,8 @@ export function HeroOrbitalShowcase() {
       },
       href: "/language-box",
       icon: Gamepad2,
-      accent: "#10b981",
-      glow: "rgba(16, 185, 129, 0.35)",
-      bgLight: "rgba(16, 185, 129, 0.12)",
-      badge: "LIVE",
+      accent: "var(--accent-emerald)",
+      badgeKey: "status_live",
     },
     {
       id: "domaintrack",
@@ -71,10 +68,8 @@ export function HeroOrbitalShowcase() {
       },
       href: "/domain-track",
       icon: Globe,
-      accent: "#0284c7",
-      glow: "rgba(2, 132, 199, 0.35)",
-      bgLight: "rgba(2, 132, 199, 0.12)",
-      badge: "NEW",
+      accent: "var(--accent-sky)",
+      badgeKey: "status_new",
     },
     {
       id: "astrovibe",
@@ -96,10 +91,8 @@ export function HeroOrbitalShowcase() {
       },
       href: "/astrovibe",
       icon: Moon,
-      accent: "#8b5cf6",
-      glow: "rgba(139, 92, 246, 0.35)",
-      bgLight: "rgba(139, 92, 246, 0.12)",
-      badge: "SOON",
+      accent: "var(--accent-violet)",
+      badgeKey: "status_soon",
     },
     {
       id: "excuse",
@@ -116,15 +109,13 @@ export function HeroOrbitalShowcase() {
         ru: "Умный генератор отговорок",
         zh: "高情商创意借口与社交救星",
         ja: "スマート言い訳ジェネレーター",
-        ar: "مولد الأعذar الذكي والمنقذ",
+        ar: "مولد الأعذار الذكي والمنقذ",
         pt: "Gerador Inteligente de Desculpas",
       },
       href: "/excuse",
       icon: MessageSquare,
-      accent: "#f59e0b",
-      glow: "rgba(245, 158, 11, 0.35)",
-      bgLight: "rgba(245, 158, 11, 0.12)",
-      badge: "SOON",
+      accent: "var(--accent-amber)",
+      badgeKey: "status_soon",
     },
     {
       id: "player",
@@ -146,14 +137,12 @@ export function HeroOrbitalShowcase() {
       },
       href: "/player",
       icon: PlaySquare,
-      accent: "#06b6d4",
-      glow: "rgba(6, 182, 212, 0.35)",
-      bgLight: "rgba(6, 182, 212, 0.12)",
-      badge: "NATIVE",
+      accent: "var(--accent-cyan)",
+      badgeKey: "status_native",
     },
   ];
 
-  // Rotate smoothly over time (stops on hover)
+  // Rotate smoothly over time (stops on hover / focus)
   useEffect(() => {
     if (isPaused) return;
     const interval = setInterval(() => {
@@ -162,389 +151,353 @@ export function HeroOrbitalShowcase() {
     return () => clearInterval(interval);
   }, [isPaused]);
 
-  // Radius of the main circular orbit path in pixels
   const ORBIT_RADIUS = 176;
 
   const activeApp = apps[activeAppIndex];
-  const activeTagline =
-    activeApp.tagline[language as keyof typeof activeApp.tagline] ||
-    activeApp.tagline["en"] ||
-    activeApp.tagline["tr"];
+  const taglines = activeApp.tagline as Record<string, string>;
+  const activeTagline = taglines[language] || taglines["en"] || taglines["tr"];
 
   return (
-    <div
-      style={{
-        position: "relative",
-        width: "100%",
-        maxWidth: "520px",
-        height: "500px",
-        margin: "0 auto",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-    >
-      {/* Dynamic Ambient Radiant Glows */}
+    <div className="orbit-wrap">
       <div
-        style={{
-          position: "absolute",
-          top: "50%",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-          width: "360px",
-          height: "360px",
-          borderRadius: "50%",
-          background: `radial-gradient(circle, ${activeApp.glow} 0%, transparent 70%)`,
-          filter: "blur(60px)",
-          pointerEvents: "none",
-          transition: "background 0.5s ease",
-          opacity: 0.75,
-        }}
-      />
-
-      {/* Outer Decorative Dashed Ring */}
-      <div
-        style={{
-          position: "absolute",
-          top: "50%",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-          width: "440px",
-          height: "440px",
-          borderRadius: "50%",
-          border: "1px dashed var(--border-subtle)",
-          pointerEvents: "none",
-          opacity: 0.45,
-        }}
-      />
-
-      {/* Main Orbit Track Ring */}
-      <div
-        style={{
-          position: "absolute",
-          top: "50%",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-          width: `${ORBIT_RADIUS * 2}px`,
-          height: `${ORBIT_RADIUS * 2}px`,
-          borderRadius: "50%",
-          border: "1.5px solid var(--border-subtle)",
-          boxShadow: "inset 0 0 20px rgba(0, 0, 0, 0.03)",
-          pointerEvents: "none",
-        }}
-      />
-
-      {/* Central Wixtory Hub Core */}
-      <div
-        style={{
-          position: "absolute",
-          top: "50%",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-          width: "114px",
-          height: "114px",
-          borderRadius: "30px",
-          background: "var(--bg-card)",
-          border: "1px solid var(--border-subtle)",
-          boxShadow: "0 12px 32px -8px rgba(0, 0, 0, 0.12), 0 0 0 1px var(--border-subtle)",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          zIndex: 10,
-          padding: "10px",
-          textAlign: "center",
-          transition: "all 0.3s ease",
-        }}
+        className="orbit-stage"
+        style={{ "--orbit-accent": activeApp.accent } as React.CSSProperties}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onFocus={() => setIsPaused(true)}
+        onBlur={() => setIsPaused(false)}
       >
+        {/* Dynamic Ambient Radiant Glow */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            width: "360px",
+            height: "360px",
+            borderRadius: "50%",
+            background:
+              "radial-gradient(circle, color-mix(in srgb, var(--orbit-accent) 32%, transparent) 0%, transparent 70%)",
+            filter: "blur(60px)",
+            pointerEvents: "none",
+            transition: "background 0.5s ease",
+            opacity: 0.8,
+          }}
+        />
+
+        {/* Outer Decorative Dashed Ring */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            width: "440px",
+            height: "440px",
+            borderRadius: "50%",
+            border: "1px dashed var(--border-subtle)",
+            pointerEvents: "none",
+            opacity: 0.55,
+          }}
+        />
+
+        {/* Main Orbit Track Ring */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            width: `${ORBIT_RADIUS * 2}px`,
+            height: `${ORBIT_RADIUS * 2}px`,
+            borderRadius: "50%",
+            border: "1.5px solid var(--border-subtle)",
+            boxShadow: "inset 0 0 24px var(--primary-glow)",
+            pointerEvents: "none",
+          }}
+        />
+
+        {/* Central Wixtory Hub Core */}
         <div
           style={{
-            width: "46px",
-            height: "46px",
-            borderRadius: "14px",
-            background: "#080c18",
-            border: "1px solid rgba(16, 185, 129, 0.4)",
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            width: "116px",
+            height: "116px",
+            borderRadius: "30px",
+            background: "var(--bg-card)",
+            border: "1px solid var(--border-subtle)",
+            boxShadow: "var(--shadow-card)",
             display: "flex",
+            flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            marginBottom: "6px",
-            boxShadow: "0 6px 16px -2px rgba(16, 185, 129, 0.3)",
+            zIndex: 10,
+            padding: "10px",
+            textAlign: "center",
+            transition: "all 0.3s ease",
           }}
         >
-          <Image
-            src="/general/icon.png"
-            alt="Wixtory Core"
-            width={32}
-            height={32}
-            style={{ objectFit: "contain" }}
-          />
-        </div>
-        <span
-          style={{
-            fontSize: "9.5px",
-            fontWeight: 800,
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            color: "var(--text-main)",
-            lineHeight: 1.1,
-          }}
-        >
-          {tEco("orbit_center_label")}
-        </span>
-      </div>
-
-      {/* 5 Orbiting App Nodes */}
-      {apps.map((app, index) => {
-        const Icon = app.icon;
-        // Evenly space 5 apps (360 / 5 = 72 degrees each)
-        const angleDeg = rotationAngle + index * (360 / apps.length);
-        const angleRad = (angleDeg * Math.PI) / 180;
-        const x = Math.cos(angleRad) * ORBIT_RADIUS;
-        const y = Math.sin(angleRad) * ORBIT_RADIUS;
-        const isActive = activeAppIndex === index;
-
-        return (
-          <Link
-            key={app.id}
-            href={app.href}
-            onMouseEnter={() => {
-              setActiveAppIndex(index);
-              setIsPaused(true);
-            }}
-            onMouseLeave={() => setIsPaused(false)}
-            style={{
-              position: "absolute",
-              top: "50%",
-              left: "50%",
-              transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(${isActive ? 1.12 : 1})`,
-              transition: "transform 0.15s ease-out, box-shadow 0.2s ease, border-color 0.2s ease",
-              textDecoration: "none",
-              zIndex: isActive ? 25 : 15,
-            }}
-          >
-            <div
-              className="glass-card"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "10px",
-                padding: "6px 14px 6px 6px",
-                borderRadius: "18px",
-                background: isActive ? "var(--bg-card)" : "var(--bg-glass)",
-                border: `1.5px solid ${isActive ? app.accent : "var(--border-subtle)"}`,
-                boxShadow: isActive
-                  ? `0 12px 30px -4px ${app.glow}, 0 0 0 2px ${app.accent}44`
-                  : "0 6px 18px -4px rgba(0, 0, 0, 0.08)",
-                backdropFilter: "blur(20px)",
-                WebkitBackdropFilter: "blur(20px)",
-                cursor: "pointer",
-                whiteSpace: "nowrap",
-                transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
-              }}
-            >
-              {/* Real App Logo Icon */}
-              <div
-                style={{
-                  width: "36px",
-                  height: "36px",
-                  borderRadius: "10px",
-                  overflow: "hidden",
-                  backgroundColor: "var(--bg-card)",
-                  border: `1px solid ${isActive ? app.accent : "var(--border-subtle)"}`,
-                  boxShadow: `0 3px 10px rgba(0, 0, 0, 0.12)`,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexShrink: 0,
-                  position: "relative",
-                }}
-              >
-                {app.logoDarkUrl ? (
-                  <>
-                    <Image
-                      src={app.logoDarkUrl}
-                      alt={app.name}
-                      width={36}
-                      height={36}
-                      className="theme-logo-light"
-                      style={{
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                      }}
-                    />
-                    <Image
-                      src={app.logoUrl}
-                      alt={app.name}
-                      width={36}
-                      height={36}
-                      className="theme-logo-dark"
-                      style={{
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                      }}
-                    />
-                  </>
-                ) : (
-                  <Image
-                    src={app.logoUrl}
-                    alt={app.name}
-                    width={36}
-                    height={36}
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                    }}
-                  />
-                )}
-              </div>
-
-              {/* App Label */}
-              <span
-                style={{
-                  fontSize: "13px",
-                  fontWeight: 700,
-                  color: isActive ? app.accent : "var(--text-main)",
-                  lineHeight: 1,
-                }}
-              >
-                {app.name}
-              </span>
-
-              {/* Badge */}
-              <span
-                style={{
-                  fontSize: "8.5px",
-                  fontWeight: 800,
-                  padding: "2px 6px",
-                  borderRadius: "6px",
-                  backgroundColor: `${app.accent}18`,
-                  color: app.accent,
-                  border: `1px solid ${app.accent}33`,
-                  letterSpacing: "0.04em",
-                }}
-              >
-                {app.badge}
-              </span>
-            </div>
-          </Link>
-        );
-      })}
-
-      {/* Active App Interactive Pill / Callout at Bottom */}
-      <div
-        style={{
-          position: "absolute",
-          bottom: "12px",
-          left: "50%",
-          transform: "translateX(-50%)",
-          zIndex: 20,
-          textAlign: "center",
-          width: "90%",
-          maxWidth: "360px",
-        }}
-      >
-        <Link
-          href={activeApp.href}
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "12px",
-            padding: "8px 16px 8px 10px",
-            borderRadius: "16px",
-            background: "var(--bg-card)",
-            border: `1px solid ${activeApp.accent}55`,
-            boxShadow: `0 8px 26px -4px ${activeApp.glow}`,
-            textDecoration: "none",
-            width: "100%",
-            boxSizing: "border-box",
-            transition: "all 0.2s ease",
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.transform = "translateY(-1px)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = "translateY(0)";
-          }}
-        >
-          {/* Active App Logo */}
           <div
             style={{
-              width: "40px",
-              height: "40px",
-              borderRadius: "11px",
-              overflow: "hidden",
-              border: `1px solid ${activeApp.accent}44`,
-              boxShadow: "0 3px 10px rgba(0, 0, 0, 0.12)",
-              flexShrink: 0,
-              background: "var(--bg-card)",
+              width: "46px",
+              height: "46px",
+              borderRadius: "14px",
+              background: "var(--bg-glass)",
+              border: "1px solid var(--border-active)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              marginBottom: "6px",
+              boxShadow: "0 6px 16px -4px var(--primary-glow)",
             }}
           >
-            {activeApp.logoDarkUrl ? (
-              <>
-                <Image
-                  src={activeApp.logoDarkUrl}
-                  alt={activeApp.fullName}
-                  width={40}
-                  height={40}
-                  className="theme-logo-light"
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                />
+            <Image
+              src="/general/icon.png"
+              alt={hubStr("alt_wixtory_core")}
+              width={32}
+              height={32}
+              style={{ objectFit: "contain" }}
+            />
+          </div>
+          <span
+            style={{
+              fontSize: "10.5px",
+              fontWeight: 800,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              color: "var(--text-main)",
+              lineHeight: 1.15,
+            }}
+          >
+            {tEco("orbit_center_label")}
+          </span>
+        </div>
+
+        {/* 5 Orbiting App Nodes */}
+        {apps.map((app, index) => {
+          const angleDeg = rotationAngle + index * (360 / apps.length);
+          const angleRad = (angleDeg * Math.PI) / 180;
+          const x = Math.cos(angleRad) * ORBIT_RADIUS;
+          const y = Math.sin(angleRad) * ORBIT_RADIUS;
+          const isActive = activeAppIndex === index;
+          const badge = hubStr(app.badgeKey);
+
+          return (
+            <Link
+              key={app.id}
+              href={app.href}
+              aria-label={`${app.fullName} — ${badge}`}
+              onMouseEnter={() => {
+                setActiveAppIndex(index);
+                setIsPaused(true);
+              }}
+              onMouseLeave={() => setIsPaused(false)}
+              onFocus={() => {
+                setActiveAppIndex(index);
+                setIsPaused(true);
+              }}
+              onBlur={() => setIsPaused(false)}
+              style={{
+                position: "absolute",
+                top: "50%",
+                left: "50%",
+                transform: `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px)) scale(${isActive ? 1.1 : 1})`,
+                transition:
+                  "transform 0.15s ease-out, box-shadow 0.2s ease, border-color 0.2s ease",
+                textDecoration: "none",
+                zIndex: isActive ? 25 : 15,
+                borderRadius: 18,
+              }}
+            >
+              <div
+                style={{
+                  "--node-accent": app.accent,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "10px",
+                  padding: "6px 14px 6px 6px",
+                  borderRadius: "18px",
+                  background: isActive ? "var(--bg-card)" : "var(--bg-glass)",
+                  border: `1.5px solid ${
+                    isActive
+                      ? "color-mix(in srgb, var(--node-accent) 65%, transparent)"
+                      : "var(--border-subtle)"
+                  }`,
+                  boxShadow: isActive
+                    ? "0 14px 32px -8px color-mix(in srgb, var(--node-accent) 42%, transparent), var(--shadow-card)"
+                    : "var(--shadow-card)",
+                  backdropFilter: "blur(20px)",
+                  WebkitBackdropFilter: "blur(20px)",
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
+                  transition: "all 0.22s var(--ease-out-expo)",
+                } as React.CSSProperties}
+              >
+                {/* Real App Logo Icon */}
+                <div
+                  style={{
+                    width: "36px",
+                    height: "36px",
+                    borderRadius: "10px",
+                    overflow: "hidden",
+                    backgroundColor: "var(--bg-card)",
+                    border: `1px solid ${
+                      isActive
+                        ? "color-mix(in srgb, var(--node-accent) 60%, transparent)"
+                        : "var(--border-subtle)"
+                    }`,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                    position: "relative",
+                  }}
+                >
+                  {"logoDarkUrl" in app && app.logoDarkUrl ? (
+                    <>
+                      <Image
+                        src={app.logoDarkUrl}
+                        alt={app.fullName}
+                        width={36}
+                        height={36}
+                        className="theme-logo-light"
+                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                      />
+                      <Image
+                        src={app.logoUrl}
+                        alt={app.fullName}
+                        width={36}
+                        height={36}
+                        className="theme-logo-dark"
+                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                      />
+                    </>
+                  ) : (
+                    <Image
+                      src={app.logoUrl}
+                      alt={app.fullName}
+                      width={36}
+                      height={36}
+                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    />
+                  )}
+                </div>
+
+                {/* App Label */}
+                <span
+                  style={{
+                    fontSize: "13.5px",
+                    fontWeight: 700,
+                    color: isActive ? "var(--node-accent)" : "var(--text-main)",
+                    lineHeight: 1,
+                  }}
+                >
+                  {app.name}
+                </span>
+
+                {/* Status Badge */}
+                <span
+                  style={{
+                    fontSize: "10.5px",
+                    fontWeight: 800,
+                    padding: "3px 7px",
+                    borderRadius: "6px",
+                    backgroundColor:
+                      "color-mix(in srgb, var(--node-accent) 13%, transparent)",
+                    color: "var(--node-accent)",
+                    border:
+                      "1px solid color-mix(in srgb, var(--node-accent) 28%, transparent)",
+                    letterSpacing: "0.03em",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  {badge}
+                </span>
+              </div>
+            </Link>
+          );
+        })}
+
+        {/* Active App Callout at Bottom */}
+        <div
+          style={{
+            position: "absolute",
+            bottom: "2px",
+            left: "50%",
+            transform: "translateX(-50%)",
+            zIndex: 20,
+            textAlign: "center",
+            width: "92%",
+            maxWidth: "380px",
+          }}
+        >
+          <Link
+            href={activeApp.href}
+            className="orbit-callout"
+            style={{ "--orbit-accent": activeApp.accent } as React.CSSProperties}
+          >
+            <div
+              style={{
+                width: "42px",
+                height: "42px",
+                borderRadius: "12px",
+                overflow: "hidden",
+                border:
+                  "1px solid color-mix(in srgb, var(--orbit-accent) 38%, transparent)",
+                flexShrink: 0,
+                background: "var(--bg-card)",
+                position: "relative",
+              }}
+            >
+              {"logoDarkUrl" in activeApp && activeApp.logoDarkUrl ? (
+                <>
+                  <Image
+                    src={activeApp.logoDarkUrl}
+                    alt={activeApp.fullName}
+                    width={42}
+                    height={42}
+                    className="theme-logo-light"
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  />
+                  <Image
+                    src={activeApp.logoUrl}
+                    alt={activeApp.fullName}
+                    width={42}
+                    height={42}
+                    className="theme-logo-dark"
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  />
+                </>
+              ) : (
                 <Image
                   src={activeApp.logoUrl}
                   alt={activeApp.fullName}
-                  width={40}
-                  height={40}
-                  className="theme-logo-dark"
+                  width={42}
+                  height={42}
                   style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
-              </>
-            ) : (
-              <Image
-                src={activeApp.logoUrl}
-                alt={activeApp.fullName}
-                width={40}
-                height={40}
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              />
-            )}
-          </div>
+              )}
+            </div>
 
-          <div style={{ textAlign: "left", minWidth: 0, flex: 1 }}>
-            <div
-              style={{
-                fontSize: "12.5px",
-                fontWeight: 800,
-                color: activeApp.accent,
-                whiteSpace: "nowrap",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-              }}
-            >
-              {activeApp.fullName}
+            <div style={{ textAlign: "start", minWidth: 0, flex: 1 }}>
+              <div className="orbit-callout-title">{activeApp.fullName}</div>
+              <div className="orbit-callout-tagline">{activeTagline}</div>
             </div>
-            <div
-              style={{
-                fontSize: "11px",
-                color: "var(--text-secondary)",
-                whiteSpace: "nowrap",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-                marginTop: "1px",
-              }}
-            >
-              {activeTagline}
-            </div>
-          </div>
-          <ArrowRight size={15} color={activeApp.accent} style={{ flexShrink: 0 }} />
-        </Link>
+            <ArrowRight
+              size={16}
+              style={{ color: "var(--orbit-accent)", flexShrink: 0 }}
+              aria-hidden="true"
+            />
+          </Link>
+        </div>
       </div>
     </div>
   );
 }
-

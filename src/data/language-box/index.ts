@@ -17,3 +17,20 @@ export {
   YOUTUBE_SHORTS_ID,
   YOUTUBE_SHORTS_2_ID,
 } from "./nav";
+export {
+  videos,
+  longVideos,
+  shortVideos,
+  YOUTUBE_CHANNEL_HANDLE,
+  getVideoById,
+  getVideoByYoutubeId,
+  getVideoEmbedUrl,
+  getVideoThumbnailUrl,
+  resolveVideoText,
+} from "../videos";
+export type {
+  VideoItem,
+  VideoKind,
+  VideoLanguageCode,
+  LocalizedVideoText,
+} from "../videos";

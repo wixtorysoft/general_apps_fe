@@ -102,10 +102,10 @@ export function ComingSoonSection() {
                           <div className="coming-soon-device-icon w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center mb-2 shadow-lg shadow-cyan-500/10 text-cyan-400">
                             <Smartphone className="w-5 h-5 sm:w-6 sm:h-6" />
                           </div>
-                          <span className="coming-soon-device-title text-[11px] sm:text-xs font-bold text-white">Device A</span>
-                          <span className="coming-soon-device-sub text-[9px] text-white/50">Phone</span>
+                          <span className="coming-soon-device-title text-[11px] sm:text-xs font-bold text-white">{t("coming_soon_device_a")}</span>
+                          <span className="coming-soon-device-sub text-[9px] text-white/50">{t("dev_tab_phone")}</span>
                           <div className="coming-soon-badge-export mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 text-[9px] font-mono border border-cyan-500/20">
-                            <Download className="w-2.5 h-2.5" /> Export
+                            <Download className="w-2.5 h-2.5" /> {t("coming_soon_export")}
                           </div>
                         </div>
 
@@ -125,10 +125,10 @@ export function ComingSoonSection() {
                           <div className="coming-soon-device-icon w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center mb-2 shadow-lg shadow-emerald-500/10 text-emerald-400">
                             <Tablet className="w-5 h-5 sm:w-6 sm:h-6" />
                           </div>
-                          <span className="coming-soon-device-title text-[11px] sm:text-xs font-bold text-white">Device B</span>
-                          <span className="coming-soon-device-sub text-[9px] text-white/50">Phone / Tablet</span>
+                          <span className="coming-soon-device-title text-[11px] sm:text-xs font-bold text-white">{t("coming_soon_device_b")}</span>
+                          <span className="coming-soon-device-sub text-[9px] text-white/50">{t("dev_tab_phone")} / {t("dev_tab_tablet")}</span>
                           <div className="coming-soon-badge-import mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 text-[9px] font-mono border border-emerald-500/20">
-                            <Upload className="w-2.5 h-2.5" /> Import
+                            <Upload className="w-2.5 h-2.5" /> {t("coming_soon_import")}
                           </div>
                         </div>
                       </div>
@@ -136,7 +136,7 @@ export function ComingSoonSection() {
                       {/* Status pill under diagram */}
                       <div className="coming-soon-status-pill mt-4 w-full flex items-center justify-center gap-2 py-1.5 px-3 rounded-xl bg-white/[0.03] border border-white/10 text-white/70 text-[11px]">
                         <CheckCircle2 className="coming-soon-check-icon w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                        <span>Zero Cloud • 100% Privacy • Offline JSON</span>
+                        <span>{t("coming_soon_privacy_line")}</span>
                       </div>
                     </div>
                   </div>
@@ -144,7 +144,7 @@ export function ComingSoonSection() {
                   {/* Feature Tag */}
                   <div className="coming-soon-feature-pill mt-6 flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs font-medium">
                     <FileJson className="w-3.5 h-3.5 text-cyan-400" />
-                    <span>JSON Data Portability • Free & Private</span>
+                    <span>{t("coming_soon_portability")}</span>
                   </div>
                 </div>
 

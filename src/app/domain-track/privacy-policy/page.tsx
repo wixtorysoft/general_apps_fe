@@ -121,7 +121,7 @@ export default function DomainTrackPrivacyPolicyPage() {
             <p style={{ fontSize: "18px", color: "var(--dt-text-secondary)", fontWeight: 600, marginBottom: "8px" }}>
               {t.privacy_subtitle}
             </p>
-            <p style={{ fontSize: "14px", color: "var(--dt-text-muted)", fontFamily: "monospace" }}>
+            <p style={{ fontSize: "14px", color: "var(--dt-text-muted)", fontFamily: "var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace" }}>
               {t.privacy_effective_date}
             </p>
           </motion.div>
@@ -269,7 +269,7 @@ export default function DomainTrackPrivacyPolicyPage() {
                     </div>
 
                     <h2 style={{ fontSize: "20px", fontWeight: 750, color: "#ffffff", margin: 0 }}>
-                      <span style={{ color: "rgba(255, 255, 255, 0.4)", fontFamily: "monospace", marginRight: "8px" }}>
+                      <span style={{ color: "rgba(255, 255, 255, 0.4)", fontFamily: "var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace", marginRight: "8px" }}>
                         {section.numberKey}.
                       </span>
                       {t[section.titleKey]}

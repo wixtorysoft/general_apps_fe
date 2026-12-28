@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useLanguage, LANGUAGES, LanguageMeta } from "@/context/LanguageContext";
 import { resolveI18n } from "@/i18n";
-import { Globe, Check, ChevronDown } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 
 export function LanguageToggle() {
   const { language, setLanguage, currentLanguageMeta } = useLanguage();
@@ -98,23 +98,6 @@ export function LanguageToggle() {
             gap: "4px",
           }}
         >
-          <div
-            style={{
-              padding: "6px 10px",
-              fontSize: "11px",
-              textTransform: "uppercase",
-              letterSpacing: "0.08em",
-              color: "var(--text-muted)",
-              fontWeight: 700,
-              display: "flex",
-              alignItems: "center",
-              gap: "6px",
-            }}
-          >
-            <Globe size={13} />
-            <span>{resolveI18n("navigation", "languages_support", language)}</span>
-          </div>
-
           {LANGUAGES.map((langItem) => {
             const isSelected = langItem.code === language;
             return (

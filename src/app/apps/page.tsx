@@ -3,11 +3,19 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Layers, Sparkles, Shield, Zap } from "lucide-react";
+import { ArrowRight, Layers, Sparkles } from "lucide-react";
 import { MainNavbar } from "@/components/MainNavbar";
 import { MainFooter } from "@/components/MainFooter";
 import { StoreBadgesRow } from "@/components/games/StoreBadges";
 import { useLanguage } from "@/context/LanguageContext";
+import { resolveI18n } from "@/i18n";
+import {
+  FadeIn,
+  Reveal,
+  PageHero,
+  WindowShell,
+  appAccentStyle,
+} from "@/components/hub/HubPrimitives";
 
 export default function AppsPage() {
   const { t, language } = useLanguage();
@@ -90,7 +98,7 @@ export default function AppsPage() {
       ru: "Наш главный приоритет — создать вдохновляющую рабочую атмосферу, позволяющую каждому раскрыть весь свой потенциал.",
       ja: "メンバーが効率的に働き、その能力を最大限に発揮できる理想的な環境と文化を築くことが最優先事項です。",
       zh: "打造能够激发灵感并帮助团队每位成员充分释放潜能的工作环境，是我们的最高准则。",
-      ar: "أولويتنا القصوى هي بناء بيئة عمل ملهمة تتيح لجميع أعضاء الفريق إطلاق كامل طاقاتهم وإمكاناتهم."
+      ar: "أولويتنا القصوى هي بناء بيئة عمل ملهمة تتيح لجميع أعضاء الفريق إطلاق كامل طاقاتهم وإمكانياتهم."
     },
     see_more: {
       tr: "Daha Fazlası", en: "See More", it: "Scopri di Più", pt: "Ver Mais", es: "Ver Más",
@@ -229,876 +237,340 @@ export default function AppsPage() {
   };
 
   const aStr = (key: string) => appsI18n[key]?.[language] || appsI18n[key]?.en || "";
+  const hubStr = (key: string) => resolveI18n("hub", key, language);
+  const rightsText = resolveI18n("navigation", "rights", language);
+
+  type StoreConfig = {
+    appleUrl?: string;
+    googleUrl?: string;
+    detailUrl?: string;
+    isComingSoon?: boolean;
+  };
+
+  const appRows: {
+    id: string;
+    title: string;
+    href: string;
+    accent: string;
+    catKey: string;
+    p1Key: string;
+    p2Key: string;
+    statusText: string;
+    statusAccent: string;
+    images: { src: string; alt: string; className?: string }[];
+    store: StoreConfig;
+    iconBoxBackground: string;
+  }[] = [
+    {
+      id: "language-box",
+      title: "Wixtory Language Box",
+      href: "/language-box",
+      accent: "var(--accent-emerald)",
+      catKey: "cat_lang",
+      p1Key: "lang_box_p1",
+      p2Key: "lang_box_p2",
+      statusText: t("live_badge"),
+      statusAccent: "var(--accent-emerald)",
+      images: [
+        { src: "/apps/language-box-icon.png", alt: hubStr("alt_lang_box") },
+      ],
+      store: {
+        appleUrl: "https://apps.apple.com/tr/app/wixtory-language-box/id6761607811",
+        googleUrl: "https://play.google.com/store/apps/details?id=com.wixbook.language_box",
+        detailUrl: "/language-box",
+      },
+      iconBoxBackground:
+        "linear-gradient(145deg, color-mix(in srgb, var(--accent-emerald) 16%, var(--bg-card)), var(--bg-card))",
+    },
+    {
+      id: "domain-track",
+      title: "Wixtory: Domain Track",
+      href: "/domain-track",
+      accent: "var(--accent-sky)",
+      catKey: "cat_domain",
+      p1Key: "domain_track_p1",
+      p2Key: "domain_track_p2",
+      statusText: t("live_badge"),
+      statusAccent: "var(--accent-sky)",
+      images: [
+        {
+          src: "/domain-track/logo-dark.png",
+          alt: hubStr("alt_domain_track"),
+          className: "theme-logo-light",
+        },
+        {
+          src: "/domain-track/logo.png",
+          alt: hubStr("alt_domain_track"),
+          className: "theme-logo-dark",
+        },
+      ],
+      store: {
+        appleUrl: "https://apps.apple.com/tr/app/wixtory-domain-track/id6790164419",
+        googleUrl: "https://play.google.com/store/apps/details?id=com.wixtory.domain_track",
+        detailUrl: "/domain-track",
+      },
+      iconBoxBackground:
+        "linear-gradient(145deg, color-mix(in srgb, var(--accent-sky) 16%, var(--bg-card)), var(--bg-card))",
+    },
+    {
+      id: "astrovibe",
+      title: "AstroVibe",
+      href: "/astrovibe",
+      accent: "var(--accent-violet)",
+      catKey: "cat_astro",
+      p1Key: "astrovibe_p1",
+      p2Key: "astrovibe_p2",
+      statusText: t("coming_soon_badge"),
+      statusAccent: "var(--accent-amber)",
+      images: [{ src: "/apps/astrovibe-icon.png", alt: hubStr("alt_astrovibe") }],
+      store: {
+        detailUrl: "/astrovibe",
+        isComingSoon: true,
+      },
+      iconBoxBackground:
+        "linear-gradient(145deg, color-mix(in srgb, var(--accent-violet) 18%, var(--bg-card)), var(--bg-card))",
+    },
+    {
+      id: "excuse",
+      title: "Excuse AI",
+      href: "/excuse",
+      accent: "var(--accent-amber)",
+      catKey: "cat_excuse",
+      p1Key: "excuse_p1",
+      p2Key: "excuse_p2",
+      statusText: t("coming_soon_badge"),
+      statusAccent: "var(--accent-amber)",
+      images: [{ src: "/apps/excuse-icon.png", alt: hubStr("alt_excuse") }],
+      store: {
+        detailUrl: "/excuse",
+        isComingSoon: true,
+      },
+      iconBoxBackground:
+        "linear-gradient(145deg, color-mix(in srgb, var(--accent-amber) 16%, var(--bg-card)), var(--bg-card))",
+    },
+    {
+      id: "player",
+      title: "Wixtory Player",
+      href: "/player",
+      accent: "var(--accent-cyan)",
+      catKey: "cat_player",
+      p1Key: "player_p1",
+      p2Key: "player_p2",
+      statusText: hubStr("version_soon"),
+      statusAccent: "var(--accent-cyan)",
+      images: [{ src: "/apps/wixtory-player-icon.png", alt: hubStr("alt_player") }],
+      store: {
+        detailUrl: "/wixtory-player",
+        isComingSoon: true,
+      },
+      iconBoxBackground:
+        "linear-gradient(145deg, color-mix(in srgb, var(--accent-cyan) 16%, var(--bg-card)), var(--bg-card))",
+    },
+  ];
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "var(--bg-primary)",
-        color: "var(--text-main)",
-        display: "flex",
-        flexDirection: "column",
-        position: "relative",
-        overflowX: "clip",
-      }}
-    >
+    <div className="hub-page">
+      <div className="hub-ambient" aria-hidden="true">
+        <span className="hub-orb hub-orb-1" />
+        <span className="hub-orb hub-orb-2" />
+      </div>
+
       <MainNavbar />
 
-      <main style={{ flex: 1, paddingBottom: "100px" }}>
-        {/* Header Hero */}
-        <section
-          style={{
-            padding: "60px 0 40px 0",
-            textAlign: "center",
-            position: "relative",
-          }}
-        >
-          <div className="container" style={{ maxWidth: "840px" }}>
-            <div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "6px 16px",
-                borderRadius: "9999px",
-                background: "rgba(139, 92, 246, 0.12)",
-                border: "1px solid rgba(139, 92, 246, 0.35)",
-                color: "#8B5CF6",
-                fontSize: "12px",
-                fontWeight: 800,
-                letterSpacing: "0.06em",
-                textTransform: "uppercase",
-                marginBottom: "16px",
-              }}
-            >
-              <Layers size={15} />
-              <span>Wixtory Apps</span>
-            </div>
-
-            <h1
-              style={{
-                fontSize: "clamp(32px, 5vw, 54px)",
-                fontWeight: 850,
-                letterSpacing: "-0.03em",
-                lineHeight: "1.15",
-                marginBottom: "16px",
-                color: "var(--text-main)",
-              }}
-            >
+      <main className="hub-main">
+        <PageHero
+          badge={hubStr("apps_badge")}
+          icon={<Layers size={15} aria-hidden="true" />}
+          title={
+            <>
               {aStr("hero_pre")}
-              <span
-                style={{
-                  background: "linear-gradient(135deg, #8B5CF6 0%, #EC4899 60%, #3B82F6 100%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                }}
-              >
-                {aStr("hero_title")}
-              </span>
-            </h1>
+              <span className="hub-grad-text">{aStr("hero_title")}</span>
+            </>
+          }
+          subtitle={aStr("hero_desc")}
+        />
 
-            <p
-              style={{
-                fontSize: "17px",
-                color: "var(--text-secondary)",
-                lineHeight: "1.65",
-                maxWidth: "700px",
-                margin: "0 auto",
-              }}
-            >
-              {aStr("hero_desc")}
-            </p>
+        <section className="hub-section" style={{ paddingTop: 16 }}>
+          <div className="container">
+            <div style={{ display: "flex", flexDirection: "column", gap: "clamp(56px, 8vw, 100px)" }}>
+              {appRows.map((app, idx) => {
+                const flipped = idx % 2 === 1;
+                return (
+                  <article
+                    key={app.id}
+                    className={`hub-app-row${flipped ? " hub-app-row-flip" : ""}`}
+                    style={appAccentStyle(app.accent)}
+                  >
+                    <Reveal
+                      index={idx}
+                      side={flipped ? "right" : "left"}
+                      className="hub-app-visual"
+                    >
+                      <WindowShell
+                        title={app.title}
+                        url={app.href}
+                        accentColor={app.accent}
+                        badge={app.statusText}
+                        badgeColor={app.statusAccent}
+                        style={{ maxWidth: 480, marginInline: "auto" }}
+                      >
+                        <div
+                          className="hub-app-visual-frame"
+                          style={{
+                            border: "none",
+                            boxShadow: "none",
+                            background: app.iconBoxBackground,
+                            maxWidth: 320,
+                          }}
+                        >
+                          {app.images.map((img) => (
+                            <Image
+                              key={img.src}
+                              src={img.src}
+                              alt={img.alt}
+                              width={300}
+                              height={300}
+                              priority={idx === 0}
+                              className={img.className}
+                              style={{
+                                width: "100%",
+                                height: "auto",
+                                maxWidth: 270,
+                                objectFit: "contain",
+                              }}
+                            />
+                          ))}
+                        </div>
+                      </WindowShell>
+                    </Reveal>
+
+                    <Reveal
+                      index={idx}
+                      side={flipped ? "left" : "right"}
+                      className="hub-app-content"
+                    >
+                      <span className="hub-app-kicker">
+                        <span>{aStr(app.catKey)}</span>
+                        <span className="hub-status" style={{ color: app.statusAccent }}>
+                          {app.statusText}
+                        </span>
+                      </span>
+
+                      <h2 className="hub-app-title">{app.title}</h2>
+                      <p className="hub-app-desc">{aStr(app.p1Key)}</p>
+                      <p className="hub-app-desc-sm">{aStr(app.p2Key)}</p>
+
+                      <div className="hub-copyline">
+                        {app.title} © 2026 Wixtory Software. {rightsText}
+                      </div>
+
+                      <StoreBadgesRow
+                        appleUrl={app.store.appleUrl}
+                        googleUrl={app.store.googleUrl}
+                        detailUrl={app.store.detailUrl}
+                        detailText={t("explore_app")}
+                        isComingSoon={app.store.isComingSoon}
+                        comingSoonText={app.store.isComingSoon ? t("coming_soon_stores") : undefined}
+                      />
+                    </Reveal>
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </section>
 
-        {/* Applications Showcase Sections (Alternating Layout) */}
-        <section style={{ padding: "20px 0" }}>
-          <div className="container" style={{ maxWidth: "1400px" }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: "80px" }}>
-              {/* APP 1: WIXTORY LANGUAGE BOX (Icon Left, Text Right) */}
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-                  gap: "clamp(32px, 5vw, 70px)",
-                  alignItems: "center",
-                  padding: "20px 0",
-                }}
-              >
-                {/* Left: App Icon */}
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "100%",
-                      maxWidth: "340px",
-                      aspectRatio: "1 / 1",
-                      borderRadius: "48px",
-                      overflow: "hidden",
-                      boxShadow: "0 24px 56px -12px rgba(16, 185, 129, 0.3)",
-                      border: "2px solid rgba(16, 185, 129, 0.35)",
-                      position: "relative",
-                      transition: "transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      background: "linear-gradient(135deg, #062b1f 0%, #0c3d2e 100%)",
-                      padding: "20px",
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.03)")}
-                    onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+        {/* Full-bleed studio culture preview */}
+        <section className="hub-section" style={{ paddingTop: 0 }}>
+          <div
+            className="hub-fullbleed"
+            style={{
+              background:
+                "linear-gradient(180deg, transparent 0%, var(--bg-glass) 18%, var(--bg-glass) 82%, transparent 100%)",
+              borderTop: "1px solid var(--border-subtle)",
+              borderBottom: "1px solid var(--border-subtle)",
+              padding: "clamp(52px, 7vw, 88px) 0",
+            }}
+          >
+            <div className="container">
+              <div className="hub-app-row" style={appAccentStyle("var(--accent-violet)")}>
+                <Reveal index={0} side="left" className="hub-app-visual">
+                  <WindowShell
+                    title={aStr("life_at")}
+                    url="/about"
+                    accentColor="var(--accent-violet)"
+                    style={{ maxWidth: 520, marginInline: "auto" }}
                   >
-                    <Image
-                      src="/apps/language-box-icon.png"
-                      alt="Wixtory Language Box App Icon"
-                      width={300}
-                      height={300}
-                      priority
-                      style={{ objectFit: "contain", borderRadius: "32px" }}
-                    />
-                  </div>
-                </div>
-
-                {/* Right: Content */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-                    <span
+                    <div
                       style={{
-                        fontSize: "11px",
-                        fontWeight: 800,
-                        color: "#10B981",
-                        letterSpacing: "0.08em",
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {aStr("cat_lang")}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: "10px",
-                        fontWeight: 850,
-                        color: "#fff",
-                        background: "linear-gradient(135deg, #10B981, #06B6D4)",
-                        padding: "2px 8px",
-                        borderRadius: "9999px",
-                      }}
-                    >
-                      {t("live_badge")}
-                    </span>
-                  </div>
-
-                  <h2
-                    style={{
-                      fontSize: "clamp(32px, 4vw, 44px)",
-                      fontWeight: 850,
-                      letterSpacing: "-0.03em",
-                      margin: 0,
-                      color: "var(--text-main)",
-                    }}
-                  >
-                    Wixtory Language Box
-                  </h2>
-
-                  <p
-                    style={{
-                      fontSize: "16px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.65",
-                      margin: 0,
-                    }}
-                  >
-                    {aStr("lang_box_p1")}
-                  </p>
-
-                  <p
-                    style={{
-                      fontSize: "15px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.6",
-                      margin: 0,
-                    }}
-                  >
-                    {aStr("lang_box_p2")}
-                  </p>
-
-                  <div
-                    style={{
-                      fontSize: "11.5px",
-                      color: "var(--text-muted)",
-                      lineHeight: "1.5",
-                      marginTop: "2px",
-                    }}
-                  >
-                    Wixtory Language Box © 2026 Wixtory Software. All rights reserved.
-                  </div>
-
-                  {/* App Store & Google Play Badges + Details Link */}
-                  <StoreBadgesRow
-                    appleUrl="https://apps.apple.com/tr/app/wixtory-language-box/id6761607811"
-                    googleUrl="https://play.google.com/store/apps/details?id=com.wixbook.language_box"
-                    detailUrl="/language-box"
-                    detailText={t("explore_app")}
-                  />
-                </div>
-              </div>
-
-              {/* APP 2: DOMAIN TRACK (Text Left, Icon Right - Alternating!) */}
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-                  gap: "clamp(32px, 5vw, 70px)",
-                  alignItems: "center",
-                  padding: "20px 0",
-                }}
-              >
-                {/* Left: Content */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "14px", order: 1 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                    <span
-                      style={{
-                        fontSize: "11px",
-                        fontWeight: 800,
-                        color: "#8B5CF6",
-                        letterSpacing: "0.08em",
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {aStr("cat_domain")}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: "10px",
-                        fontWeight: 800,
-                        color: "#fff",
-                        background: "linear-gradient(135deg, #8B5CF6, #EC4899)",
-                        padding: "2px 8px",
-                        borderRadius: "9999px",
-                      }}
-                    >
-                      {t("live_badge")}
-                    </span>
-                  </div>
-
-                  <h2
-                    style={{
-                      fontSize: "clamp(32px, 4vw, 44px)",
-                      fontWeight: 850,
-                      letterSpacing: "-0.03em",
-                      margin: 0,
-                      color: "var(--text-main)",
-                    }}
-                  >
-                    Wixtory: Domain Track
-                  </h2>
-
-                  <p
-                    style={{
-                      fontSize: "16px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.65",
-                      margin: 0,
-                    }}
-                  >
-                    {aStr("domain_track_p1")}
-                  </p>
-
-                  <p
-                    style={{
-                      fontSize: "15px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.6",
-                      margin: 0,
-                    }}
-                  >
-                    {aStr("domain_track_p2")}
-                  </p>
-
-                  <div
-                    style={{
-                      fontSize: "11.5px",
-                      color: "var(--text-muted)",
-                      lineHeight: "1.5",
-                      marginTop: "2px",
-                    }}
-                  >
-                    Wixtory: Domain Track © 2026 Wixtory Software. All rights reserved.
-                  </div>
-
-                  {/* App Store & Google Play Badges + Details Link */}
-                  <StoreBadgesRow
-                    appleUrl="https://apps.apple.com/tr/app/wixtory-domain-track/id6790164419"
-                    googleUrl="https://play.google.com/store/apps/details?id=com.wixtory.domain_track"
-                    detailUrl="/domain-track"
-                    detailText={t("explore_app")}
-                  />
-                </div>
-
-                {/* Right: App Icon */}
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    order: 2,
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "100%",
-                      maxWidth: "340px",
-                      aspectRatio: "1 / 1",
-                      borderRadius: "48px",
-                      overflow: "hidden",
-                      boxShadow: "0 24px 56px -12px rgba(139, 92, 246, 0.3)",
-                      background: "var(--bg-card)",
-                      border: "2px solid var(--border-subtle)",
-                      position: "relative",
-                      transition: "transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      padding: "20px",
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.03)")}
-                    onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-                  >
-                    <Image
-                      src="/domain-track/logo-dark.png"
-                      alt="Wixtory: Domain Track App Icon"
-                      width={300}
-                      height={300}
-                      className="theme-logo-light"
-                      priority
-                      style={{ objectFit: "contain", borderRadius: "32px" }}
-                    />
-                    <Image
-                      src="/domain-track/logo.png"
-                      alt="Wixtory: Domain Track App Icon"
-                      width={300}
-                      height={300}
-                      className="theme-logo-dark"
-                      priority
-                      style={{ objectFit: "contain", borderRadius: "32px" }}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* APP 3: ASTROVIBE (Icon Left, Text Right) */}
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-                  gap: "clamp(32px, 5vw, 70px)",
-                  alignItems: "center",
-                  padding: "20px 0",
-                }}
-              >
-                {/* Left: App Icon */}
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "100%",
-                      maxWidth: "340px",
-                      aspectRatio: "1 / 1",
-                      borderRadius: "48px",
-                      overflow: "hidden",
-                      boxShadow: "0 24px 56px -12px rgba(99, 102, 241, 0.3)",
-                      border: "2px solid rgba(99, 102, 241, 0.35)",
-                      position: "relative",
-                      transition: "transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      background: "linear-gradient(135deg, #130D24 0%, #1E1538 100%)",
-                      padding: "20px",
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.03)")}
-                    onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-                  >
-                    <Image
-                      src="/apps/astrovibe-icon.png"
-                      alt="AstroVibe App Icon"
-                      width={300}
-                      height={300}
-                      priority
-                      style={{ objectFit: "contain", borderRadius: "32px" }}
-                    />
-                  </div>
-                </div>
-
-                {/* Right: Content */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-                    <span
-                      style={{
-                        fontSize: "11px",
-                        fontWeight: 800,
-                        color: "#6366F1",
-                        letterSpacing: "0.08em",
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {aStr("cat_astro")}
-                    </span>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "6px",
-                        padding: "3px 10px",
-                        borderRadius: "9999px",
-                        background: "rgba(245, 158, 11, 0.15)",
-                        border: "1px solid rgba(245, 158, 11, 0.35)",
-                        color: "#F59E0B",
-                        fontSize: "11.5px",
-                        fontWeight: 800,
-                        letterSpacing: "0.04em",
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {t("coming_soon_badge")}
-                    </span>
-                  </div>
-
-                  <h2
-                    style={{
-                      fontSize: "clamp(32px, 4vw, 44px)",
-                      fontWeight: 850,
-                      letterSpacing: "-0.03em",
-                      margin: 0,
-                      color: "var(--text-main)",
-                    }}
-                  >
-                    AstroVibe
-                  </h2>
-
-                  <p
-                    style={{
-                      fontSize: "16px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.65",
-                      margin: 0,
-                    }}
-                  >
-                    {aStr("astrovibe_p1")}
-                  </p>
-
-                  <p
-                    style={{
-                      fontSize: "15px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.6",
-                      margin: 0,
-                    }}
-                  >
-                    {aStr("astrovibe_p2")}
-                  </p>
-
-                  <div
-                    style={{
-                      fontSize: "11.5px",
-                      color: "var(--text-muted)",
-                      lineHeight: "1.5",
-                      marginTop: "2px",
-                    }}
-                  >
-                    AstroVibe © 2026 Wixtory Software. All rights reserved.
-                  </div>
-
-                  {/* App Store & Google Play Badges + Details Link */}
-                  <StoreBadgesRow
-                    detailUrl="/astrovibe"
-                    isComingSoon={true}
-                    comingSoonText={t("coming_soon_stores")}
-                  />
-                </div>
-              </div>
-
-              {/* APP 4: EXCUSE AI (Text Left, Icon Right) */}
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-                  gap: "clamp(32px, 5vw, 70px)",
-                  alignItems: "center",
-                  padding: "20px 0",
-                }}
-              >
-                {/* Left: Content */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "14px", order: 1 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-                    <span
-                      style={{
-                        fontSize: "11px",
-                        fontWeight: 800,
-                        color: "#10B981",
-                        letterSpacing: "0.08em",
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {aStr("cat_excuse")}
-                    </span>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "6px",
-                        padding: "3px 10px",
-                        borderRadius: "9999px",
-                        background: "rgba(245, 158, 11, 0.15)",
-                        border: "1px solid rgba(245, 158, 11, 0.35)",
-                        color: "#F59E0B",
-                        fontSize: "11.5px",
-                        fontWeight: 800,
-                        letterSpacing: "0.04em",
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {t("coming_soon_badge")}
-                    </span>
-                  </div>
-
-                  <h2
-                    style={{
-                      fontSize: "clamp(32px, 4vw, 44px)",
-                      fontWeight: 850,
-                      letterSpacing: "-0.03em",
-                      margin: 0,
-                      color: "var(--text-main)",
-                    }}
-                  >
-                    Excuse AI
-                  </h2>
-
-                  <p
-                    style={{
-                      fontSize: "16px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.65",
-                      margin: 0,
-                    }}
-                  >
-                    {aStr("excuse_p1")}
-                  </p>
-
-                  <p
-                    style={{
-                      fontSize: "15px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.6",
-                      margin: 0,
-                    }}
-                  >
-                    {aStr("excuse_p2")}
-                  </p>
-
-                  <div
-                    style={{
-                      fontSize: "11.5px",
-                      color: "var(--text-muted)",
-                      lineHeight: "1.5",
-                      marginTop: "2px",
-                    }}
-                  >
-                    Excuse AI © 2026 Wixtory Software. All rights reserved.
-                  </div>
-
-                  {/* App Store & Google Play Badges + Details Link */}
-                  <StoreBadgesRow
-                    detailUrl="/excuse"
-                    isComingSoon={true}
-                    comingSoonText={t("coming_soon_stores")}
-                  />
-                </div>
-
-                {/* Right: App Icon */}
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    order: 2,
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "100%",
-                      maxWidth: "340px",
-                      aspectRatio: "1 / 1",
-                      borderRadius: "48px",
-                      overflow: "hidden",
-                      boxShadow: "0 24px 56px -12px rgba(16, 185, 129, 0.3)",
-                      border: "2px solid rgba(16, 185, 129, 0.35)",
-                      position: "relative",
-                      transition: "transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      background: "linear-gradient(135deg, #0A231C 0%, #133A2E 100%)",
-                      padding: "20px",
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.03)")}
-                    onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-                  >
-                    <Image
-                      src="/apps/excuse-icon.png"
-                      alt="Excuse AI App Icon"
-                      width={300}
-                      height={300}
-                      style={{ objectFit: "contain", borderRadius: "32px" }}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* APP CARD 5: Wixtory Player */}
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-                  gap: "clamp(32px, 5vw, 60px)",
-                  alignItems: "center",
-                }}
-              >
-                {/* Left: App Icon */}
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    order: 1,
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "100%",
-                      maxWidth: "340px",
-                      aspectRatio: "1 / 1",
-                      borderRadius: "48px",
-                      overflow: "hidden",
-                      boxShadow: "0 24px 56px -12px rgba(0, 242, 254, 0.3)",
-                      border: "2px solid rgba(0, 242, 254, 0.35)",
-                      position: "relative",
-                      transition: "transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      background: "linear-gradient(135deg, #091224 0%, #064057 100%)",
-                      padding: "20px",
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.03)")}
-                    onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-                  >
-                    <Image
-                      src="/apps/wixtory-player-icon.png"
-                      alt="Wixtory Player App Icon"
-                      width={300}
-                      height={300}
-                      style={{ objectFit: "contain", borderRadius: "32px" }}
-                    />
-                  </div>
-                </div>
-
-                {/* Right: Content */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "14px", order: 2 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-                    <span
-                      style={{
-                        fontSize: "11px",
-                        fontWeight: 800,
-                        color: "var(--primary)",
-                        letterSpacing: "0.08em",
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {aStr("cat_player")}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: "10.5px",
-                        fontWeight: 700,
-                        padding: "3px 9px",
-                        borderRadius: "9999px",
-                        background: "var(--badge-bg)",
-                        color: "var(--primary)",
+                        position: "relative",
+                        aspectRatio: "16 / 11",
+                        borderRadius: 16,
+                        overflow: "hidden",
                         border: "1px solid var(--border-subtle)",
                       }}
                     >
-                      v1.0.0 (Coming Soon)
-                    </span>
-                  </div>
+                      <Image
+                        src="/about/studio-life.jpg"
+                        alt={hubStr("alt_studio_life")}
+                        fill
+                        sizes="(max-width: 900px) 100vw, 480px"
+                        style={{ objectFit: "cover" }}
+                      />
+                    </div>
+                  </WindowShell>
+                </Reveal>
 
-                  <h2
-                    style={{
-                      fontSize: "clamp(28px, 3.8vw, 38px)",
-                      fontWeight: 850,
-                      letterSpacing: "-0.03em",
-                      margin: 0,
-                      color: "var(--text-main)",
-                    }}
-                  >
-                    Wixtory Player
-                  </h2>
-
-                  <p
-                    style={{
-                      fontSize: "15px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.6",
-                      margin: 0,
-                    }}
-                  >
-                    {aStr("player_p1")}
-                  </p>
-
-                  <p
-                    style={{
-                      fontSize: "15px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.6",
-                      margin: 0,
-                    }}
-                  >
-                    {aStr("player_p2")}
-                  </p>
-
-                  <div
-                    style={{
-                      fontSize: "11.5px",
-                      color: "var(--text-muted)",
-                      lineHeight: "1.5",
-                      marginTop: "2px",
-                    }}
-                  >
-                    Wixtory Player © 2026 Wixtory Software. All rights reserved.
-                  </div>
-
-                  {/* App Store & Google Play Badges + Details Link */}
-                  <StoreBadgesRow
-                    detailUrl="/wixtory-player"
-                    isComingSoon={true}
-                    comingSoonText={t("coming_soon_stores")}
-                  />
-                </div>
-              </div>
-
-              {/* STUDIO CULTURE SECTION: Life at Wixtory Apps */}
-              <div
-                style={{
-                  borderTop: "1px solid var(--border-subtle)",
-                  paddingTop: "70px",
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-                  gap: "clamp(32px, 5vw, 60px)",
-                  alignItems: "center",
-                }}
-              >
-                {/* Left: Studio Photos Container */}
-                <div>
-                  <div
-                    style={{
-                      borderRadius: "28px",
-                      overflow: "hidden",
-                      border: "1px solid var(--border-subtle)",
-                      boxShadow: "0 20px 48px -10px rgba(0,0,0,0.22)",
-                      position: "relative",
-                      aspectRatio: "16 / 11",
-                    }}
-                  >
-                    <Image
-                      src="/about/studio-life.jpg"
-                      alt="Life at Wixtory Apps Team"
-                      fill
-                      sizes="(max-width: 768px) 100vw, 540px"
-                      style={{ objectFit: "cover" }}
-                    />
-                  </div>
-                </div>
-
-                {/* Right: Studio Culture Content */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-                  <h2
-                    style={{
-                      fontSize: "clamp(30px, 4vw, 42px)",
-                      fontWeight: 850,
-                      letterSpacing: "-0.03em",
-                      margin: 0,
-                      color: "var(--text-main)",
-                    }}
-                  >
-                    {aStr("life_at")}
-                  </h2>
-
-                  <p
-                    style={{
-                      fontSize: "16px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.65",
-                      margin: 0,
-                    }}
-                  >
-                    {aStr("life_desc_1")}
-                  </p>
-
-                  <p
-                    style={{
-                      fontSize: "15px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.6",
-                      margin: 0,
-                    }}
-                  >
-                    {aStr("life_desc_2")}
-                  </p>
-
+                <Reveal index={1} side="right" className="hub-app-content">
+                  <h2 className="hub-app-title">{aStr("life_at")}</h2>
+                  <p className="hub-app-desc">{aStr("life_desc_1")}</p>
+                  <p className="hub-app-desc-sm">{aStr("life_desc_2")}</p>
                   <div>
-                    <Link
-                      href="/about"
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "10px",
-                        background: "#4C1D95",
-                        color: "#ffffff",
-                        padding: "14px 28px",
-                        borderRadius: "9999px",
-                        fontWeight: 700,
-                        fontSize: "15px",
-                        textDecoration: "none",
-                        boxShadow: "0 8px 24px -4px rgba(76, 29, 149, 0.45)",
-                        transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.transform = "translateY(-2px)";
-                        e.currentTarget.style.background = "#5B21B6";
-                        e.currentTarget.style.boxShadow = "0 12px 28px -4px rgba(91, 33, 182, 0.6)";
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.transform = "translateY(0)";
-                        e.currentTarget.style.background = "#4C1D95";
-                        e.currentTarget.style.boxShadow = "0 8px 24px -4px rgba(76, 29, 149, 0.45)";
-                      }}
-                    >
+                    <Link href="/about" className="hub-btn hub-btn-primary">
+                      <Sparkles size={17} aria-hidden="true" />
                       <span>{aStr("see_more")}</span>
-                      <ArrowRight size={17} />
+                      <ArrowRight size={17} aria-hidden="true" />
                     </Link>
                   </div>
-                </div>
+                </Reveal>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section style={{ paddingBottom: "clamp(48px, 7vw, 88px)" }}>
+          <div className="container">
+            <FadeIn>
+              <div className="hub-cta-band">
+                <div style={{ maxWidth: 620 }}>
+                  <h2
+                    style={{
+                      fontSize: "clamp(22px, 2.6vw, 30px)",
+                      fontWeight: 800,
+                      letterSpacing: "-0.025em",
+                      marginBottom: 8,
+                    }}
+                  >
+                    {resolveI18n("ecosystem", "hero_headline_1", language)}{" "}
+                    <span className="hub-grad-text">
+                      {resolveI18n("ecosystem", "hero_headline_2", language)}
+                    </span>
+                  </h2>
+                  <p style={{ fontSize: 15, lineHeight: 1.65, color: "var(--text-secondary)", margin: 0 }}>
+                    {aStr("hero_desc")}
+                  </p>
+                </div>
+                <div className="hub-hero-actions" style={{ margin: 0 }}>
+                  <Link href="/" className="hub-btn hub-btn-primary">
+                    <span>{hubStr("back_home")}</span>
+                    <ArrowRight size={17} aria-hidden="true" />
+                  </Link>
+                  <Link href="/contact" className="hub-btn hub-btn-ghost">
+                    <span>{resolveI18n("ecosystem", "contact_us_btn", language)}</span>
+                  </Link>
+                </div>
+              </div>
+            </FadeIn>
           </div>
         </section>
       </main>

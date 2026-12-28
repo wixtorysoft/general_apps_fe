@@ -10,6 +10,8 @@ import { wixtoryPlayerI18n } from "./modules/wixtory-player";
 import { notFoundI18n } from "./modules/not-found";
 import { contactI18n } from "./modules/contact";
 import { seoI18n } from "./modules/seo";
+import { youtubeI18n } from "./modules/youtube";
+import { hubI18n } from "./modules/hub";
 
 export * from "./types";
 export * from "./modules/legal";
@@ -23,6 +25,8 @@ export * from "./modules/wixtory-player";
 export * from "./modules/not-found";
 export * from "./modules/contact";
 export * from "./modules/seo";
+export * from "./modules/youtube";
+export * from "./modules/hub";
 
 export const I18N_MODULES = {
   navigation: navigationI18n,
@@ -36,6 +40,8 @@ export const I18N_MODULES = {
   notFound: notFoundI18n,
   contact: contactI18n,
   seo: seoI18n,
+  youtube: youtubeI18n,
+  hub: hubI18n,
 } as const;
 
 export type I18nModuleName = keyof typeof I18N_MODULES;

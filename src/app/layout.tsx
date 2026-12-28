@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Suspense } from "react";
 import { ThemeProvider } from "@/context/ThemeContext";
@@ -23,6 +24,16 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: "#080c18" },
   ],
 };
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -130,11 +141,12 @@ export default function RootLayout({
         <link rel="icon" href="/general/favicon.ico?v=2" sizes="any" type="image/x-icon" />
         <link rel="shortcut icon" href="/general/favicon.ico?v=2" type="image/x-icon" />
         <link rel="apple-touch-icon" href="/general/icon.png?v=2" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <JsonLd />
       </head>
-      <body suppressHydrationWarning>
+      <body
+        suppressHydrationWarning
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
         <LanguageProvider>
           <ThemeProvider>
             <Suspense fallback={null}>

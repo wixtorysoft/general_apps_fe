@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { Moon, Sun, Monitor, Leaf, Sparkles } from "lucide-react";
+import { Moon, Sun, Monitor, Leaf } from "lucide-react";
 import { useTheme } from "@/components/language-box/theme-provider";
-import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/lib/i18n/language-context";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,6 +13,7 @@ import {
 
 export function ThemeToggle() {
   const { setTheme, theme } = useTheme();
+  const { t } = useLanguage();
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -21,60 +22,77 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <Button variant="ghost" size="icon" className="w-9 h-9 text-white/70">
-        <Sun className="h-4 w-4" />
-      </Button>
+      <button
+        type="button"
+        className="lb-icon-btn"
+        aria-label={t("theme_toggle")}
+        title={t("theme_toggle")}
+      >
+        <Sun className="h-4 w-4 lb-icon-sun" aria-hidden="true" />
+      </button>
     );
   }
 
   const renderIcon = () => {
-    if (theme === "light") return <Sun className="h-4 w-4 text-amber-500" />;
-    if (theme === "emerald") return <Leaf className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />;
-    if (theme === "system") return <Monitor className="h-4 w-4 text-teal-500" />;
-    return <Moon className="h-4 w-4 text-cyan-400" />;
+    if (theme === "light")
+      return <Sun className="h-4 w-4 lb-icon-sun" aria-hidden="true" />;
+    if (theme === "emerald")
+      return <Leaf className="h-4 w-4 lb-icon-leaf" aria-hidden="true" />;
+    if (theme === "system")
+      return <Monitor className="h-4 w-4 lb-icon-system" aria-hidden="true" />;
+    return <Moon className="h-4 w-4 lb-icon-moon" aria-hidden="true" />;
   };
+
+  const itemClass = (isActive: boolean) =>
+    `lb-menu-item cursor-pointer${isActive ? " lb-menu-item-active" : ""}`;
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="w-9 h-9 text-foreground/80 hover:text-foreground hover:bg-foreground/10 transition-colors relative rounded-lg border border-border"
-          title="Toggle theme"
+        <button
+          type="button"
+          className="lb-icon-btn"
+          title={t("theme_toggle")}
+          aria-label={t("theme_toggle")}
         >
           {renderIcon()}
-          <span className="sr-only">Toggle theme</span>
-        </Button>
+        </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="bg-popover border-border text-popover-foreground min-w-[170px] z-50 backdrop-blur-md shadow-xl">
+      <DropdownMenuContent
+        align="end"
+        className="lb-menu-content min-w-[180px] z-50"
+      >
         <DropdownMenuItem
           onClick={() => setTheme("dark")}
-          className={`cursor-pointer flex items-center gap-2 ${theme === "dark" ? "bg-emerald-500/15 font-semibold text-emerald-400" : ""}`}
+          className={itemClass(theme === "dark")}
+          data-active={theme === "dark" ? "true" : undefined}
         >
-          <Moon className="h-4 w-4 text-cyan-400" />
-          <span>Koyu (Dark)</span>
+          <Moon className="h-4 w-4 lb-icon-moon" aria-hidden="true" />
+          <span>{t("theme_dark")}</span>
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => setTheme("light")}
-          className={`cursor-pointer flex items-center gap-2 ${theme === "light" ? "bg-emerald-500/15 font-semibold text-emerald-700 dark:text-emerald-400" : ""}`}
+          className={itemClass(theme === "light")}
+          data-active={theme === "light" ? "true" : undefined}
         >
-          <Sun className="h-4 w-4 text-amber-500" />
-          <span>Aydınlık (Light)</span>
+          <Sun className="h-4 w-4 lb-icon-sun" aria-hidden="true" />
+          <span>{t("theme_light")}</span>
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => setTheme("emerald")}
-          className={`cursor-pointer flex items-center gap-2 ${theme === "emerald" ? "bg-emerald-500/20 font-semibold text-emerald-800 dark:text-emerald-400" : ""}`}
+          className={itemClass(theme === "emerald")}
+          data-active={theme === "emerald" ? "true" : undefined}
         >
-          <Leaf className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-          <span>Ferah Zümrüt (Mint)</span>
+          <Leaf className="h-4 w-4 lb-icon-leaf" aria-hidden="true" />
+          <span>{t("theme_emerald")}</span>
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => setTheme("system")}
-          className={`cursor-pointer flex items-center gap-2 ${theme === "system" ? "bg-emerald-500/15 font-semibold text-teal-700 dark:text-teal-400" : ""}`}
+          className={itemClass(theme === "system")}
+          data-active={theme === "system" ? "true" : undefined}
         >
-          <Monitor className="h-4 w-4 text-teal-500" />
-          <span>Sistem (System)</span>
+          <Monitor className="h-4 w-4 lb-icon-system" aria-hidden="true" />
+          <span>{t("theme_system")}</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

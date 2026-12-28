@@ -8,17 +8,22 @@ import {
   Sparkles,
   Shield,
   Zap,
-  Users,
-  Heart,
   Globe,
-  Award,
   ArrowRight,
   Gamepad2,
-  Layers,
 } from "lucide-react";
 import { MainNavbar } from "@/components/MainNavbar";
 import { MainFooter } from "@/components/MainFooter";
 import { useLanguage } from "@/context/LanguageContext";
+import { resolveI18n } from "@/i18n";
+import {
+  FadeIn,
+  Reveal,
+  PageHero,
+  SectionHeading,
+  WindowShell,
+  appAccentStyle,
+} from "@/components/hub/HubPrimitives";
 
 import { LanguageCode } from "@/data/translations";
 
@@ -153,365 +158,213 @@ export default function AboutPage() {
   };
 
   const aStr = (key: string) => aboutI18n[key]?.[language] || aboutI18n[key]?.en || "";
+  const hubStr = (key: string) => resolveI18n("hub", key, language);
+
+  const values = [
+    {
+      icon: <Sparkles size={24} aria-hidden="true" />,
+      title: t("value_aesthetic_title"),
+      desc: t("value_aesthetic_desc"),
+      accent: "var(--accent-violet)",
+    },
+    {
+      icon: <Shield size={24} aria-hidden="true" />,
+      title: t("value_privacy_title"),
+      desc: t("value_privacy_desc"),
+      accent: "var(--accent-emerald)",
+    },
+    {
+      icon: <Zap size={24} aria-hidden="true" />,
+      title: t("value_performance_title"),
+      desc: t("value_performance_desc"),
+      accent: "var(--accent-cyan)",
+    },
+    {
+      icon: <Globe size={24} aria-hidden="true" />,
+      title: t("value_multilingual_title"),
+      desc: t("value_multilingual_desc"),
+      accent: "var(--accent-amber)",
+    },
+  ];
+
+  const metrics = [
+    {
+      value: "6+",
+      label: aStr("metric_apps_label"),
+      sub: aStr("metric_apps_sub"),
+      color: "var(--primary)",
+    },
+    {
+      value: "11",
+      label: aStr("metric_lang_label"),
+      sub: aStr("metric_lang_sub"),
+      color: "var(--accent-sky)",
+    },
+    {
+      value: hubStr("metric_privacy_value"),
+      label: aStr("metric_privacy_label"),
+      sub: aStr("metric_privacy_sub"),
+      color: "var(--accent-emerald)",
+    },
+    {
+      value: hubStr("metric_native_value"),
+      label: aStr("metric_native_label"),
+      sub: aStr("metric_native_sub"),
+      color: "var(--accent-violet)",
+    },
+  ];
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "var(--bg-primary)",
-        color: "var(--text-main)",
-        display: "flex",
-        flexDirection: "column",
-        position: "relative",
-        overflowX: "clip",
-      }}
-    >
+    <div className="hub-page">
+      <div className="hub-ambient" aria-hidden="true">
+        <span className="hub-orb hub-orb-1" />
+        <span className="hub-orb hub-orb-2" />
+      </div>
+
       <MainNavbar />
 
-      <main style={{ flex: 1, paddingBottom: "100px" }}>
-        {/* About Hero Section */}
-        <section style={{ padding: "70px 0 50px 0", textAlign: "center", position: "relative" }}>
-          <div className="container" style={{ maxWidth: "860px" }}>
-            <div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "6px 16px",
-                borderRadius: "9999px",
-                background: "rgba(139, 92, 246, 0.12)",
-                border: "1px solid rgba(139, 92, 246, 0.35)",
-                color: "#8B5CF6",
-                fontSize: "12px",
-                fontWeight: 800,
-                letterSpacing: "0.06em",
-                textTransform: "uppercase",
-                marginBottom: "20px",
-              }}
-            >
-              <Compass size={15} />
-              <span>{aStr("hero_badge")}</span>
-            </div>
-
-            <h1
-              style={{
-                fontSize: "clamp(34px, 5.5vw, 58px)",
-                fontWeight: 850,
-                letterSpacing: "-0.035em",
-                lineHeight: "1.15",
-                marginBottom: "20px",
-                color: "var(--text-main)",
-              }}
-            >
+      <main className="hub-main">
+        <PageHero
+          badge={aStr("hero_badge")}
+          icon={<Compass size={15} aria-hidden="true" />}
+          title={
+            <>
               {aStr("hero_title_pre")}
-              <span
-                style={{
-                  background: "linear-gradient(135deg, #8B5CF6 0%, #EC4899 50%, #3B82F6 100%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                }}
-              >
-                {aStr("hero_title_grad")}
-              </span>
-            </h1>
+              <span className="hub-grad-text">{aStr("hero_title_grad")}</span>
+            </>
+          }
+          subtitle={aStr("hero_desc")}
+        />
 
-            <p
-              style={{
-                fontSize: "clamp(16px, 2vw, 18px)",
-                color: "var(--text-secondary)",
-                lineHeight: "1.7",
-                maxWidth: "740px",
-                margin: "0 auto",
-              }}
-            >
-              {aStr("hero_desc")}
-            </p>
-          </div>
-        </section>
-
-        {/* Studio Life Visual Feature */}
-        <section style={{ padding: "20px 0 60px 0" }}>
-          <div className="container" style={{ maxWidth: "1380px" }}>
-            <div
-              className="glass-panel"
-              style={{
-                padding: "clamp(24px, 4vw, 48px)",
-                borderRadius: "32px",
-                border: "1px solid var(--border-subtle)",
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-                gap: "clamp(32px, 5vw, 60px)",
-                alignItems: "center",
-              }}
-            >
+        {/* Full-bleed studio culture preview */}
+        <section className="hub-section" style={{ paddingTop: 8 }}>
+          <div
+            className="hub-fullbleed"
+            style={{
+              background:
+                "linear-gradient(180deg, transparent 0%, var(--bg-glass) 16%, var(--bg-glass) 84%, transparent 100%)",
+              borderTop: "1px solid var(--border-subtle)",
+              borderBottom: "1px solid var(--border-subtle)",
+              padding: "clamp(44px, 6vw, 76px) 0",
+            }}
+          >
+            <div className="container">
               <div
-                style={{
-                  borderRadius: "24px",
-                  overflow: "hidden",
-                  boxShadow: "0 20px 48px -10px rgba(0,0,0,0.25)",
-                  border: "1px solid var(--border-subtle)",
-                  position: "relative",
-                  aspectRatio: "16 / 11",
-                }}
+                className="hub-app-row"
+                style={appAccentStyle("var(--accent-violet)")}
               >
-                <Image
-                  src="/about/studio-life.jpg"
-                  alt="Wixtory Team Studio Life"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 540px"
-                  priority
-                  style={{ objectFit: "cover" }}
-                />
-              </div>
-
-              <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-                <span
-                  style={{
-                    fontSize: "11px",
-                    fontWeight: 800,
-                    color: "var(--primary)",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  {aStr("spirit_badge")}
-                </span>
-
-                <h2
-                  style={{
-                    fontSize: "clamp(28px, 3.5vw, 38px)",
-                    fontWeight: 850,
-                    letterSpacing: "-0.025em",
-                    margin: 0,
-                    color: "var(--text-main)",
-                  }}
-                >
-                  {aStr("spirit_title")}
-                </h2>
-
-                <p
-                  style={{
-                    fontSize: "15.5px",
-                    color: "var(--text-secondary)",
-                    lineHeight: "1.65",
-                    margin: 0,
-                  }}
-                >
-                  {aStr("spirit_p1")}
-                </p>
-
-                <p
-                  style={{
-                    fontSize: "15px",
-                    color: "var(--text-secondary)",
-                    lineHeight: "1.6",
-                    margin: 0,
-                  }}
-                >
-                  {aStr("spirit_p2")}
-                </p>
-
-                <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", marginTop: "6px" }}>
-                  <Link
-                    href="/games"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "8px",
-                      padding: "12px 22px",
-                      borderRadius: "14px",
-                      background: "linear-gradient(135deg, #8B5CF6, #D946EF)",
-                      color: "#fff",
-                      fontSize: "14px",
-                      fontWeight: 700,
-                      textDecoration: "none",
-                      boxShadow: "0 8px 20px -4px rgba(139, 92, 246, 0.45)",
-                    }}
+                <Reveal index={0} side="left" className="hub-app-visual">
+                  <WindowShell
+                    title={aStr("spirit_badge")}
+                    url="/about"
+                    accentColor="var(--accent-violet)"
+                    style={{ maxWidth: 520, marginInline: "auto" }}
                   >
-                    <Gamepad2 size={16} />
-                    <span>{aStr("btn_explore_games")}</span>
-                  </Link>
+                    <div
+                      style={{
+                        position: "relative",
+                        aspectRatio: "16 / 11",
+                        borderRadius: 16,
+                        overflow: "hidden",
+                        border: "1px solid var(--border-subtle)",
+                      }}
+                    >
+                      <Image
+                        src="/about/studio-life.jpg"
+                        alt={hubStr("alt_studio_life")}
+                        fill
+                        sizes="(max-width: 900px) 100vw, 480px"
+                        priority
+                        style={{ objectFit: "cover" }}
+                      />
+                    </div>
+                  </WindowShell>
+                </Reveal>
 
-                  <Link
-                    href="/vision-mission"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "8px",
-                      padding: "12px 22px",
-                      borderRadius: "14px",
-                      background: "var(--bg-glass)",
-                      border: "1px solid var(--border-subtle)",
-                      color: "var(--text-main)",
-                      fontSize: "14px",
-                      fontWeight: 600,
-                      textDecoration: "none",
-                    }}
-                  >
-                    <span>{aStr("btn_vision_mission")}</span>
-                    <ArrowRight size={15} />
-                  </Link>
-                </div>
+                <Reveal index={1} side="right" className="hub-app-content">
+                  <span className="hub-app-kicker">{aStr("spirit_badge")}</span>
+                  <h2 className="hub-app-title">{aStr("spirit_title")}</h2>
+                  <p className="hub-app-desc">{aStr("spirit_p1")}</p>
+                  <p className="hub-app-desc-sm">{aStr("spirit_p2")}</p>
+                  <div className="hub-hero-actions" style={{ margin: "6px 0 0" }}>
+                    <Link href="/games" className="hub-btn hub-btn-primary">
+                      <Gamepad2 size={17} aria-hidden="true" />
+                      <span>{aStr("btn_explore_games")}</span>
+                    </Link>
+                    <Link href="/vision-mission" className="hub-btn hub-btn-ghost">
+                      <span>{aStr("btn_vision_mission")}</span>
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                  </div>
+                </Reveal>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 4 Core Values */}
-        <section style={{ padding: "40px 0 60px 0" }}>
-          <div className="container" style={{ maxWidth: "1380px" }}>
-            <div style={{ textAlign: "center", marginBottom: "48px" }}>
-              <span
-                style={{
-                  fontSize: "11px",
-                  fontWeight: 800,
-                  color: "#10B981",
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                }}
-              >
-                {aStr("values_badge")}
-              </span>
-              <h2
-                style={{
-                  fontSize: "clamp(26px, 3.5vw, 38px)",
-                  fontWeight: 850,
-                  letterSpacing: "-0.03em",
-                  marginTop: "8px",
-                  color: "var(--text-main)",
-                }}
-              >
-                {aStr("values_title")}
-              </h2>
-            </div>
+        {/* Core values */}
+        <section className="hub-section">
+          <div className="container">
+            <SectionHeading
+              kicker={aStr("values_badge")}
+              kickerIcon={<Sparkles size={15} aria-hidden="true" />}
+              title={aStr("values_title")}
+            />
 
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-                gap: "24px",
-              }}
-            >
-              {[
-                {
-                  icon: <Sparkles size={24} color="#8B5CF6" />,
-                  title: t("value_aesthetic_title"),
-                  desc: t("value_aesthetic_desc"),
-                },
-                {
-                  icon: <Shield size={24} color="#10B981" />,
-                  title: t("value_privacy_title"),
-                  desc: t("value_privacy_desc"),
-                },
-                {
-                  icon: <Zap size={24} color="#06B6D4" />,
-                  title: t("value_performance_title"),
-                  desc: t("value_performance_desc"),
-                },
-                {
-                  icon: <Globe size={24} color="#F59E0B" />,
-                  title: t("value_multilingual_title"),
-                  desc: t("value_multilingual_desc"),
-                },
-              ].map((item, idx) => (
-                <div
+            <div className="hub-grid-2">
+              {values.map((item, idx) => (
+                <Reveal
                   key={idx}
-                  className="glass-card"
-                  style={{
-                    padding: "30px 24px",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "14px",
-                  }}
+                  index={idx}
+                  side={idx % 2 === 0 ? "left" : "right"}
+                  className="hub-card hub-card-hover"
+                  style={{ ...appAccentStyle(item.accent), padding: "clamp(22px, 3vw, 30px)" }}
                 >
-                  <div
-                    style={{
-                      width: "48px",
-                      height: "48px",
-                      borderRadius: "14px",
-                      background: "var(--badge-bg)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      border: "1px solid var(--border-active)",
-                    }}
-                  >
+                  <div className="hub-icon-box" style={{ marginBottom: 18 }}>
                     {item.icon}
                   </div>
-                  <h3 style={{ fontSize: "18px", fontWeight: 700, margin: 0, color: "var(--text-main)" }}>
+                  <h3
+                    style={{
+                      fontSize: 19,
+                      fontWeight: 800,
+                      letterSpacing: "-0.01em",
+                      margin: "0 0 10px",
+                    }}
+                  >
                     {item.title}
                   </h3>
-                  <p style={{ fontSize: "14px", color: "var(--text-secondary)", lineHeight: "1.6", margin: 0 }}>
+                  <p
+                    style={{
+                      fontSize: 14.5,
+                      lineHeight: 1.65,
+                      color: "var(--text-secondary)",
+                      margin: 0,
+                    }}
+                  >
                     {item.desc}
                   </p>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Studio Numbers Banner */}
-        <section style={{ padding: "20px 0 40px 0" }}>
-          <div className="container" style={{ maxWidth: "1380px" }}>
-            <div
-              className="glass-panel"
-              style={{
-                padding: "36px 40px",
-                borderRadius: "24px",
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-                gap: "32px",
-                textAlign: "center",
-              }}
-            >
-                <div>
-                  <div style={{ fontSize: "36px", fontWeight: 900, color: "var(--primary)", marginBottom: "4px" }}>
-                    6+
-                  </div>
-                  <div style={{ fontSize: "14px", fontWeight: 700, color: "var(--text-main)" }}>
-                    {aStr("metric_apps_label")}
-                  </div>
-                  <div style={{ fontSize: "12px", color: "var(--text-secondary)", marginTop: "2px" }}>
-                    {aStr("metric_apps_sub")}
-                  </div>
-                </div>
-
-                <div>
-                  <div style={{ fontSize: "36px", fontWeight: 900, color: "var(--secondary)", marginBottom: "4px" }}>
-                    11
-                  </div>
-                  <div style={{ fontSize: "14px", fontWeight: 700, color: "var(--text-main)" }}>
-                    {aStr("metric_lang_label")}
-                  </div>
-                  <div style={{ fontSize: "12px", color: "var(--text-secondary)", marginTop: "2px" }}>
-                    {aStr("metric_lang_sub")}
-                  </div>
-                </div>
-
-                <div>
-                  <div style={{ fontSize: "36px", fontWeight: 900, color: "#10B981", marginBottom: "4px" }}>
-                    %100
-                  </div>
-                  <div style={{ fontSize: "14px", fontWeight: 700, color: "var(--text-main)" }}>
-                    {aStr("metric_privacy_label")}
-                  </div>
-                  <div style={{ fontSize: "12px", color: "var(--text-secondary)", marginTop: "2px" }}>
-                    {aStr("metric_privacy_sub")}
-                  </div>
-                </div>
-
-                <div>
-                  <div style={{ fontSize: "36px", fontWeight: 900, color: "#8B5CF6", marginBottom: "4px" }}>
-                    100% Native
-                  </div>
-                  <div style={{ fontSize: "14px", fontWeight: 700, color: "var(--text-main)" }}>
-                    {aStr("metric_native_label")}
-                  </div>
-                  <div style={{ fontSize: "12px", color: "var(--text-secondary)", marginTop: "2px" }}>
-                    {aStr("metric_native_sub")}
-                  </div>
-                </div>
-            </div>
+        {/* Studio numbers */}
+        <section className="hub-section" style={{ paddingTop: 0 }}>
+          <div className="container">
+            <Reveal index={0} side="left" className="hub-card" style={{ padding: "clamp(28px, 4vw, 46px)" }}>
+              <div className="hub-stat-grid" style={{ textAlign: "center" }}>
+                {metrics.map((metric, idx) => (
+                  <FadeIn key={idx} index={idx}>
+                    <div className="hub-metric-value" style={{ color: metric.color }}>
+                      {metric.value}
+                    </div>
+                    <div className="hub-metric-title">{metric.label}</div>
+                    <div className="hub-metric-desc">{metric.sub}</div>
+                  </FadeIn>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </section>
       </main>

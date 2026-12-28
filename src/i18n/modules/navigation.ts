@@ -100,8 +100,12 @@ export const navigationI18n: I18nRecord = {
     tr: "Dil Seçimi", en: "Select Language", it: "Seleziona Lingua", pt: "Selecionar Idioma", es: "Seleccionar Idioma",
     fr: "Sélectionner la Langue", de: "Sprache Wählen", ru: "Выбор языка", ja: "言語を選択", zh: "选择语言", ar: "اختيار اللغة"
   },
-  languages_support: {
-    tr: "11 Dil Desteği", en: "11 Languages Supported", it: "Supporto 11 Lingue", pt: "11 Idiomas Suportados", es: "11 Idiomas Compatibles",
-    fr: "11 Langues Prises en Charge", de: "11 Sprachen Unterstützt", ru: "Поддержка 11 Языков", ja: "11言語対応", zh: "支持 11 种语言", ar: "دعم 11 لغة"
+  youtube_channel: {
+    tr: "YouTube Kanalı", en: "YouTube Channel", it: "Canale YouTube", pt: "Canal do YouTube", es: "Canal de YouTube",
+    fr: "Chaîne YouTube", de: "YouTube-Kanal", ru: "YouTube-Канал", ja: "YouTubeチャンネル", zh: "YouTube 频道", ar: "قناة YouTube"
+  },
+  videos: {
+    tr: "Videolar", en: "Videos", it: "Video", pt: "Vídeos", es: "Vídeos",
+    fr: "Vidéos", de: "Videos", ru: "Видео", ja: "動画", zh: "视频", ar: "الفيديوهات"
   }
 };

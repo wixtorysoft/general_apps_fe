@@ -8,7 +8,6 @@ import {
   Shield,
   Zap,
   CheckCircle2,
-  ArrowRight,
   Eye,
   Rocket,
   Lock,
@@ -19,6 +18,13 @@ import {
 import { MainNavbar } from "@/components/MainNavbar";
 import { MainFooter } from "@/components/MainFooter";
 import { useLanguage } from "@/context/LanguageContext";
+import {
+  FadeIn,
+  Reveal,
+  PageHero,
+  SectionHeading,
+  appAccentStyle,
+} from "@/components/hub/HubPrimitives";
 
 export default function VisionMissionPage() {
   const { t, language } = useLanguage();
@@ -166,438 +172,226 @@ export default function VisionMissionPage() {
 
   const vStr = (key: string) => vmI18n[key]?.[language] || vmI18n[key]?.en || "";
 
+  const guarantees = [
+    {
+      icon: <Lock size={22} aria-hidden="true" />,
+      title: vStr("guar_1_title"),
+      desc: vStr("guar_1_desc"),
+      accent: "var(--accent-emerald)",
+    },
+    {
+      icon: <Zap size={22} aria-hidden="true" />,
+      title: vStr("guar_2_title"),
+      desc: vStr("guar_2_desc"),
+      accent: "var(--accent-violet)",
+    },
+    {
+      icon: <Globe size={22} aria-hidden="true" />,
+      title: vStr("guar_3_title"),
+      desc: vStr("guar_3_desc"),
+      accent: "var(--accent-cyan)",
+    },
+    {
+      icon: <Compass size={22} aria-hidden="true" />,
+      title: vStr("guar_4_title"),
+      desc: vStr("guar_4_desc"),
+      accent: "var(--accent-amber)",
+    },
+  ];
+
+  const keyCards = [
+    {
+      id: "vision",
+      icon: <Eye size={28} aria-hidden="true" />,
+      kicker: t("vision_badge"),
+      title: t("vision_title"),
+      desc: t("vision_desc"),
+      bullets: [t("vision_bullet_1"), t("vision_bullet_2"), t("vision_bullet_3")],
+      accent: "var(--accent-violet)",
+    },
+    {
+      id: "mission",
+      icon: <Rocket size={28} aria-hidden="true" />,
+      kicker: t("mission_purpose_badge"),
+      title: t("mission_title"),
+      desc: t("mission_desc"),
+      bullets: [t("mission_bullet_1"), t("mission_bullet_2"), t("mission_bullet_3")],
+      accent: "var(--accent-emerald)",
+    },
+  ];
+
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "var(--bg-primary)",
-        color: "var(--text-main)",
-        display: "flex",
-        flexDirection: "column",
-        position: "relative",
-        overflowX: "clip",
-      }}
-    >
+    <div className="hub-page">
+      <div className="hub-ambient" aria-hidden="true">
+        <span className="hub-orb hub-orb-1" />
+        <span className="hub-orb hub-orb-2" />
+      </div>
+
       <MainNavbar />
 
-      <main style={{ flex: 1, paddingBottom: "100px" }}>
-        {/* Hero Section */}
-        <section style={{ padding: "70px 0 50px 0", textAlign: "center", position: "relative" }}>
-          <div className="container" style={{ maxWidth: "860px" }}>
-            <div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "6px 16px",
-                borderRadius: "9999px",
-                background: "rgba(139, 92, 246, 0.12)",
-                border: "1px solid rgba(139, 92, 246, 0.35)",
-                color: "#8B5CF6",
-                fontSize: "12px",
-                fontWeight: 800,
-                letterSpacing: "0.06em",
-                textTransform: "uppercase",
-                marginBottom: "20px",
-              }}
-            >
-              <Target size={15} />
-              <span>{vStr("vm_badge")}</span>
-            </div>
-
-            <h1
-              style={{
-                fontSize: "clamp(34px, 5.5vw, 58px)",
-                fontWeight: 850,
-                letterSpacing: "-0.035em",
-                lineHeight: "1.15",
-                marginBottom: "20px",
-                color: "var(--text-main)",
-              }}
-            >
+      <main className="hub-main">
+        <PageHero
+          badge={vStr("vm_badge")}
+          icon={<Target size={15} aria-hidden="true" />}
+          title={
+            <>
               {vStr("hero_pre")}
-              <span
-                style={{
-                  background: "linear-gradient(135deg, #8B5CF6 0%, #EC4899 50%, #3B82F6 100%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                }}
-              >
-                {vStr("hero_grad")}
-              </span>
-            </h1>
+              <span className="hub-grad-text">{vStr("hero_grad")}</span>
+            </>
+          }
+          subtitle={vStr("hero_desc")}
+        />
 
-            <p
-              style={{
-                fontSize: "clamp(16px, 2vw, 18px)",
-                color: "var(--text-secondary)",
-                lineHeight: "1.7",
-                maxWidth: "740px",
-                margin: "0 auto",
-              }}
-            >
-              {vStr("hero_desc")}
-            </p>
-          </div>
-        </section>
-
-        {/* Vision & Mission Two Big Flagship Cards */}
-        <section style={{ padding: "20px 0 60px 0" }}>
-          <div className="container" style={{ maxWidth: "1380px" }}>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
-                gap: "32px",
-              }}
-            >
-              {/* VISION CARD */}
-              <div
-                className="glass-panel"
-                style={{
-                  padding: "clamp(36px, 5vw, 48px)",
-                  borderRadius: "28px",
-                  border: "1.5px solid rgba(139, 92, 246, 0.4)",
-                  background: "var(--bg-card)",
-                  boxShadow: "0 20px 50px -15px rgba(139, 92, 246, 0.18)",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  position: "relative",
-                  overflow: "hidden",
-                }}
-              >
-                <div>
-                  <div
-                    style={{
-                      width: "56px",
-                      height: "56px",
-                      borderRadius: "18px",
-                      background: "linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      color: "#fff",
-                      boxShadow: "0 10px 24px -4px rgba(139, 92, 246, 0.5)",
-                      marginBottom: "24px",
-                    }}
-                  >
-                    <Eye size={28} />
-                  </div>
-
-                  <span
-                    style={{
-                      fontSize: "11.5px",
-                      fontWeight: 800,
-                      color: "#8B5CF6",
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    {t("vision_badge")}
-                  </span>
-
-                  <h2
-                    style={{
-                      fontSize: "clamp(26px, 3.5vw, 36px)",
-                      fontWeight: 850,
-                      letterSpacing: "-0.025em",
-                      margin: "8px 0 18px 0",
-                      color: "var(--text-main)",
-                    }}
-                  >
-                    {t("vision_title")}
-                  </h2>
-
-                  <p
-                    style={{
-                      fontSize: "16px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.7",
-                      marginBottom: "20px",
-                    }}
-                  >
-                    {t("vision_desc")}
-                  </p>
-
-                  <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: "24px" }}>
-                    {[
-                      t("vision_bullet_1"),
-                      t("vision_bullet_2"),
-                      t("vision_bullet_3"),
-                    ].map((item, idx) => (
-                      <div key={idx} style={{ display: "flex", alignItems: "flex-start", gap: "10px" }}>
-                        <CheckCircle2 size={16} color="#8B5CF6" style={{ flexShrink: 0, marginTop: "2px" }} />
-                        <span style={{ fontSize: "14px", color: "var(--text-secondary)" }}>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* MISSION CARD */}
-              <div
-                className="glass-panel"
-                style={{
-                  padding: "clamp(36px, 5vw, 48px)",
-                  borderRadius: "28px",
-                  border: "1.5px solid rgba(16, 185, 129, 0.4)",
-                  background: "var(--bg-card)",
-                  boxShadow: "0 20px 50px -15px rgba(16, 185, 129, 0.18)",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  position: "relative",
-                  overflow: "hidden",
-                }}
-              >
-                <div>
-                  <div
-                    style={{
-                      width: "56px",
-                      height: "56px",
-                      borderRadius: "18px",
-                      background: "linear-gradient(135deg, #10B981 0%, #06B6D4 100%)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      color: "#fff",
-                      boxShadow: "0 10px 24px -4px rgba(16, 185, 129, 0.5)",
-                      marginBottom: "24px",
-                    }}
-                  >
-                    <Rocket size={28} />
-                  </div>
-
-                  <span
-                    style={{
-                      fontSize: "11.5px",
-                      fontWeight: 800,
-                      color: "#10B981",
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    {t("mission_purpose_badge")}
-                  </span>
-
-                  <h2
-                    style={{
-                      fontSize: "clamp(26px, 3.5vw, 36px)",
-                      fontWeight: 850,
-                      letterSpacing: "-0.025em",
-                      margin: "8px 0 18px 0",
-                      color: "var(--text-main)",
-                    }}
-                  >
-                    {t("mission_title")}
-                  </h2>
-
-                  <p
-                    style={{
-                      fontSize: "16px",
-                      color: "var(--text-secondary)",
-                      lineHeight: "1.7",
-                      marginBottom: "20px",
-                    }}
-                  >
-                    {t("mission_desc")}
-                  </p>
-
-                  <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: "24px" }}>
-                    {[
-                      t("mission_bullet_1"),
-                      t("mission_bullet_2"),
-                      t("mission_bullet_3"),
-                    ].map((item, idx) => (
-                      <div key={idx} style={{ display: "flex", alignItems: "flex-start", gap: "10px" }}>
-                        <CheckCircle2 size={16} color="#10B981" style={{ flexShrink: 0, marginTop: "2px" }} />
-                        <span style={{ fontSize: "14px", color: "var(--text-secondary)" }}>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Strategic Commitments */}
-        <section style={{ padding: "20px 0 60px 0" }}>
-          <div className="container" style={{ maxWidth: "1380px" }}>
-            <div style={{ textAlign: "center", marginBottom: "48px" }}>
-              <span
-                style={{
-                  fontSize: "11px",
-                  fontWeight: 800,
-                  color: "#06B6D4",
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                }}
-              >
-                {vStr("commitments_badge")}
-              </span>
-              <h2
-                style={{
-                  fontSize: "clamp(26px, 3.5vw, 38px)",
-                  fontWeight: 850,
-                  letterSpacing: "-0.03em",
-                  marginTop: "8px",
-                  color: "var(--text-main)",
-                }}
-              >
-                {vStr("commitments_title")}
-              </h2>
-            </div>
-
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-                gap: "24px",
-              }}
-            >
-              {[
-                {
-                  icon: <Lock size={22} color="#10B981" />,
-                  title: vStr("guar_1_title"),
-                  desc: vStr("guar_1_desc"),
-                },
-                {
-                  icon: <Zap size={22} color="#8B5CF6" />,
-                  title: vStr("guar_2_title"),
-                  desc: vStr("guar_2_desc"),
-                },
-                {
-                  icon: <Globe size={22} color="#06B6D4" />,
-                  title: vStr("guar_3_title"),
-                  desc: vStr("guar_3_desc"),
-                },
-                {
-                  icon: <Compass size={22} color="#F59E0B" />,
-                  title: vStr("guar_4_title"),
-                  desc: vStr("guar_4_desc"),
-                },
-              ].map((item, idx) => (
-                <div
-                  key={idx}
-                  className="glass-card"
+        {/* Vision & Mission cards */}
+        <section className="hub-section" style={{ paddingTop: 12 }}>
+          <div className="container">
+            <div className="hub-grid-2">
+              {keyCards.map((card, idx) => (
+                <Reveal
+                  key={card.id}
+                  index={idx}
+                  side={idx % 2 === 0 ? "left" : "right"}
+                  className="hub-card hub-card-hover"
                   style={{
-                    padding: "28px 22px",
+                    ...appAccentStyle(card.accent),
+                    padding: "clamp(28px, 4vw, 44px)",
                     display: "flex",
                     flexDirection: "column",
-                    gap: "12px",
+                    justifyContent: "space-between",
                   }}
                 >
-                  <div
-                    style={{
-                      width: "44px",
-                      height: "44px",
-                      borderRadius: "12px",
-                      background: "var(--badge-bg)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      border: "1px solid var(--border-active)",
-                    }}
-                  >
-                    {item.icon}
+                  <div>
+                    <div
+                      style={{
+                        width: 58,
+                        height: 58,
+                        borderRadius: 18,
+                        background: `color-mix(in srgb, ${card.accent} 16%, var(--bg-card))`,
+                        border: `1px solid color-mix(in srgb, ${card.accent} 34%, transparent)`,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        color: card.accent,
+                        marginBottom: 24,
+                      }}
+                    >
+                      {card.icon}
+                    </div>
+
+                    <span className="hub-app-kicker" style={{ color: card.accent }}>
+                      {card.kicker}
+                    </span>
+
+                    <h2 className="hub-section-title" style={{ fontSize: "clamp(26px, 3.4vw, 36px)", margin: "10px 0 16px" }}>
+                      {card.title}
+                    </h2>
+
+                    <p className="hub-app-desc" style={{ marginBottom: 4 }}>
+                      {card.desc}
+                    </p>
+
+                    <ul className="hub-bullets" style={{ marginTop: 20 }}>
+                      {card.bullets.map((item, bulletIdx) => (
+                        <li key={bulletIdx} className="hub-bullet">
+                          <CheckCircle2 size={16} aria-hidden="true" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <h3 style={{ fontSize: "17px", fontWeight: 700, margin: 0, color: "var(--text-main)" }}>
-                    {item.title}
-                  </h3>
-                  <p style={{ fontSize: "13.5px", color: "var(--text-secondary)", lineHeight: "1.6", margin: 0 }}>
-                    {item.desc}
-                  </p>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Bottom CTA Banner */}
-        <section style={{ padding: "20px 0 40px 0" }}>
-          <div className="container" style={{ maxWidth: "1380px" }}>
-            <div
-              className="glass-panel"
-              style={{
-                padding: "48px 40px",
-                borderRadius: "28px",
-                background: "linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(6, 182, 212, 0.12) 100%)",
-                border: "1.5px solid rgba(139, 92, 246, 0.35)",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                textAlign: "center",
-                gap: "20px",
-              }}
-            >
-              <h2
-                style={{
-                  fontSize: "clamp(26px, 3.5vw, 38px)",
-                  fontWeight: 850,
-                  letterSpacing: "-0.025em",
-                  margin: 0,
-                  color: "var(--text-main)",
-                }}
-              >
-                {vStr("cta_title")}
-              </h2>
+        {/* Strategic commitments */}
+        <section className="hub-section" style={{ paddingTop: 0 }}>
+          <div className="container">
+            <SectionHeading
+              kicker={vStr("commitments_badge")}
+              kickerIcon={<Shield size={15} aria-hidden="true" />}
+              title={vStr("commitments_title")}
+            />
 
-              <p
-                style={{
-                  fontSize: "16px",
-                  color: "var(--text-secondary)",
-                  maxWidth: "680px",
-                  margin: 0,
-                  lineHeight: "1.65",
-                }}
-              >
-                {vStr("cta_desc")}
-              </p>
-
-              <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", justifyContent: "center" }}>
-                <Link
-                  href="/games"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "8px",
-                    padding: "14px 28px",
-                    borderRadius: "14px",
-                    background: "linear-gradient(135deg, #8B5CF6, #D946EF)",
-                    color: "#fff",
-                    fontSize: "15px",
-                    fontWeight: 700,
-                    textDecoration: "none",
-                    boxShadow: "0 10px 24px -4px rgba(139, 92, 246, 0.5)",
-                  }}
+            <div className="hub-grid-2">
+              {guarantees.map((item, idx) => (
+                <Reveal
+                  key={idx}
+                  index={idx}
+                  side={idx % 2 === 0 ? "left" : "right"}
+                  className="hub-card hub-card-hover"
+                  style={{ ...appAccentStyle(item.accent), padding: "clamp(22px, 3vw, 30px)" }}
                 >
-                  <Gamepad2 size={18} />
-                  <span>{vStr("cta_games")}</span>
-                </Link>
-
-                <Link
-                  href="/#apps"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "8px",
-                    padding: "14px 28px",
-                    borderRadius: "14px",
-                    background: "var(--bg-glass)",
-                    border: "1px solid var(--border-subtle)",
-                    color: "var(--text-main)",
-                    fontSize: "15px",
-                    fontWeight: 600,
-                    textDecoration: "none",
-                  }}
-                >
-                  <Layers size={18} color="var(--primary)" />
-                  <span>{vStr("cta_apps")}</span>
-                </Link>
-              </div>
+                  <div className="hub-icon-box" style={{ marginBottom: 18 }}>
+                    {item.icon}
+                  </div>
+                  <h3
+                    style={{
+                      fontSize: 18,
+                      fontWeight: 800,
+                      letterSpacing: "-0.01em",
+                      margin: "0 0 10px",
+                    }}
+                  >
+                    {item.title}
+                  </h3>
+                  <p
+                    style={{
+                      fontSize: 14.5,
+                      color: "var(--text-secondary)",
+                      lineHeight: 1.65,
+                      margin: 0,
+                    }}
+                  >
+                    {item.desc}
+                  </p>
+                </Reveal>
+              ))}
             </div>
+          </div>
+        </section>
+
+        {/* Closing CTA */}
+        <section className="hub-section" style={{ paddingTop: 0 }}>
+          <div className="container">
+            <FadeIn>
+              <div className="hub-cta-band">
+                <div style={{ maxWidth: 640 }}>
+                  <h2
+                    style={{
+                      fontSize: "clamp(24px, 3vw, 34px)",
+                      fontWeight: 800,
+                      letterSpacing: "-0.025em",
+                      margin: "0 0 10px",
+                    }}
+                  >
+                    {vStr("cta_title")}
+                  </h2>
+                  <p
+                    style={{
+                      fontSize: 15.5,
+                      color: "var(--text-secondary)",
+                      lineHeight: 1.65,
+                      margin: 0,
+                    }}
+                  >
+                    {vStr("cta_desc")}
+                  </p>
+                </div>
+
+                <div className="hub-hero-actions" style={{ margin: 0 }}>
+                  <Link href="/games" className="hub-btn hub-btn-primary">
+                    <Gamepad2 size={18} aria-hidden="true" />
+                    <span>{vStr("cta_games")}</span>
+                  </Link>
+                  <Link href="/#apps" className="hub-btn hub-btn-ghost">
+                    <Layers size={18} aria-hidden="true" />
+                    <span>{vStr("cta_apps")}</span>
+                  </Link>
+                </div>
+              </div>
+            </FadeIn>
           </div>
         </section>
       </main>

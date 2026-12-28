@@ -2,7 +2,6 @@
 
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   MessageSquare,
   Globe,
@@ -17,6 +16,13 @@ import { MainFooter } from "@/components/MainFooter";
 import { StudioLocationMap } from "@/components/contact/StudioLocationMap";
 import { useLanguage } from "@/context/LanguageContext";
 import { resolveI18n } from "@/i18n";
+import { YOUTUBE_CHANNEL_URL } from "@/data/videos";
+import {
+  Reveal,
+  PageHero,
+  WindowShell,
+  appAccentStyle,
+} from "@/components/hub/HubPrimitives";
 
 function YoutubeIcon({ size = 18 }: { size?: number }) {
   return (
@@ -34,159 +40,143 @@ function YoutubeIcon({ size = 18 }: { size?: number }) {
 
 export default function ContactPage() {
   const { language } = useLanguage();
-  const tContact = (key: any) => resolveI18n("contact", key, language);
+  const tContact = (key: string) => resolveI18n("contact", key, language);
+  const hubStr = (key: string) => resolveI18n("hub", key, language);
+
+  const youtubeHandle = YOUTUBE_CHANNEL_URL.replace(
+    /^https?:\/\/(www\.)?youtube\.com\//i,
+    ""
+  );
+
+  const channels: {
+    id: string;
+    label: string;
+    value: string;
+    accent: string;
+    icon: React.ReactNode;
+    href?: string;
+    trailing?: React.ReactNode;
+  }[] = [
+    {
+      id: "portal",
+      label: tContact("channel_official_portal"),
+      value: "wixtory.com",
+      accent: "var(--accent-emerald)",
+      icon: <Globe size={18} aria-hidden="true" />,
+      href: "https://wixtory.com",
+      trailing: (
+        <ExternalLink
+          size={14}
+          aria-hidden="true"
+          style={{ color: "var(--text-muted)", flexShrink: 0 }}
+        />
+      ),
+    },
+    {
+      id: "hub",
+      label: tContact("channel_apps_hub"),
+      value: "apps.wixtory.com",
+      accent: "var(--accent-cyan)",
+      icon: <Layers size={18} aria-hidden="true" />,
+      href: "https://apps.wixtory.com",
+      trailing: (
+        <ExternalLink
+          size={14}
+          aria-hidden="true"
+          style={{ color: "var(--text-muted)", flexShrink: 0 }}
+        />
+      ),
+    },
+    {
+      id: "email",
+      label: tContact("channel_email"),
+      value: "wixtoryy@gmail.com",
+      accent: "var(--accent-sky)",
+      icon: <Mail size={18} aria-hidden="true" />,
+      href: "mailto:wixtoryy@gmail.com",
+      trailing: (
+        <Send
+          size={14}
+          aria-hidden="true"
+          style={{ color: "var(--text-muted)", flexShrink: 0 }}
+        />
+      ),
+    },
+    {
+      id: "youtube",
+      label: tContact("channel_youtube"),
+      value: youtubeHandle,
+      accent: "var(--brand-youtube)",
+      icon: <YoutubeIcon size={18} />,
+      href: YOUTUBE_CHANNEL_URL,
+      trailing: (
+        <ExternalLink
+          size={14}
+          aria-hidden="true"
+          style={{ color: "var(--text-muted)", flexShrink: 0 }}
+        />
+      ),
+    },
+    {
+      id: "location",
+      label: tContact("channel_location"),
+      value: tContact("country"),
+      accent: "var(--accent-violet)",
+      icon: <MapPin size={18} aria-hidden="true" />,
+    },
+  ];
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        backgroundColor: "var(--bg-primary)",
-        color: "var(--text-main)",
-        position: "relative",
-        overflowX: "hidden",
-      }}
-    >
-      {/* Dynamic Ambient Background Glows */}
-      <div
-        style={{
-          position: "absolute",
-          top: "10%",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-          width: "min(800px, 95vw)",
-          height: "min(600px, 95vw)",
-          background: "radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%)",
-          borderRadius: "50%",
-          filter: "blur(90px)",
-          pointerEvents: "none",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          top: "40%",
-          right: "5%",
-          width: "400px",
-          height: "400px",
-          background: "radial-gradient(circle, rgba(6, 182, 212, 0.06) 0%, transparent 70%)",
-          borderRadius: "50%",
-          filter: "blur(90px)",
-          pointerEvents: "none",
-        }}
-      />
+    <div className="hub-page">
+      <div className="hub-ambient" aria-hidden="true">
+        <span className="hub-orb hub-orb-1" />
+        <span className="hub-orb hub-orb-2" />
+      </div>
 
-      {/* Top Navbar */}
       <MainNavbar />
 
-      {/* Page Main Content */}
-      <main
-        style={{
-          flex: 1,
-          padding: "56px 16px 80px 16px",
-          position: "relative",
-          zIndex: 1,
-        }}
-      >
-        <div className="container" style={{ maxWidth: "1060px", margin: "0 auto" }}>
-          {/* Header Section */}
-          <div style={{ textAlign: "center", marginBottom: "40px" }}>
-            {/* Pill Badge */}
-            <div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "6px 18px",
-                borderRadius: "9999px",
-                background: "rgba(16, 185, 129, 0.1)",
-                border: "1px solid rgba(16, 185, 129, 0.3)",
-                color: "#10b981",
-                fontSize: "12px",
-                fontWeight: 800,
-                textTransform: "uppercase",
-                letterSpacing: "0.06em",
-                marginBottom: "16px",
-              }}
-            >
-              <MessageSquare size={14} />
-              <span>{tContact("badge")}</span>
-            </div>
+      <main className="hub-main">
+        <PageHero
+          badge={tContact("badge")}
+          icon={<MessageSquare size={15} aria-hidden="true" />}
+          title={tContact("title")}
+          subtitle={tContact("desc")}
+        />
 
-            {/* Title */}
-            <h1
-              style={{
-                fontSize: "clamp(32px, 4.5vw, 48px)",
-                fontWeight: 900,
-                letterSpacing: "-0.03em",
-                marginBottom: "14px",
-                color: "var(--text-main)",
-              }}
+        <section className="hub-section" style={{ paddingTop: 12 }}>
+          <div className="container" style={{ maxWidth: 1060 }}>
+            <Reveal
+              index={0}
+              side="left"
+              style={{ maxWidth: 560, margin: "0 auto 64px" }}
             >
-              {tContact("title")}
-            </h1>
-
-            {/* Subtitle */}
-            <p
-              style={{
-                fontSize: "16px",
-                color: "var(--text-secondary)",
-                maxWidth: "620px",
-                margin: "0 auto",
-                lineHeight: 1.6,
-              }}
-            >
-              {tContact("desc")}
-            </p>
-          </div>
-
-          {/* Centered Studio Card */}
-          <div
-            style={{
-              maxWidth: "540px",
-              margin: "0 auto 64px auto",
-            }}
-          >
-            <div
-              className="glass-card"
-              style={{
-                borderRadius: "28px",
-                overflow: "hidden",
-                border: "1px solid var(--border-subtle)",
-                boxShadow: "0 24px 48px -18px rgba(0, 0, 0, 0.08)",
-                background: "var(--bg-card)",
-                textAlign: "center",
-              }}
-            >
-              {/* Top Accent Gradient Bar */}
-              <div
-                style={{
-                  height: "4px",
-                  background: "linear-gradient(90deg, #10b981 0%, #06b6d4 100%)",
-                }}
-              />
-
-              <div style={{ padding: "36px 28px 32px 28px" }}>
+              <WindowShell
+                title={tContact("brand_title")}
+                url="/contact"
+                accentColor="var(--accent-emerald)"
+                bodyStyle={{ padding: "clamp(26px, 4vw, 36px)" }}
+              >
                 {/* Brand Logo Squircle */}
                 <div
                   style={{
-                    width: "72px",
-                    height: "72px",
-                    margin: "0 auto 16px auto",
-                    borderRadius: "20px",
-                    background: "#080c18",
-                    border: "1px solid rgba(16, 185, 129, 0.35)",
-                    boxShadow: "0 10px 24px -4px rgba(16, 185, 129, 0.25)",
+                    width: 72,
+                    height: 72,
+                    margin: "0 auto 16px",
+                    borderRadius: 20,
+                    background:
+                      "linear-gradient(145deg, color-mix(in srgb, var(--accent-emerald) 16%, var(--bg-card)), var(--bg-card))",
+                    border:
+                      "1px solid color-mix(in srgb, var(--accent-emerald) 38%, transparent)",
+                    boxShadow: "0 12px 26px -10px var(--primary-glow)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    padding: "10px",
+                    padding: 10,
                   }}
                 >
                   <Image
                     src="/general/icon.png"
-                    alt="Wixtory"
+                    alt={hubStr("alt_wixtory_core")}
                     width={52}
                     height={52}
                     style={{ objectFit: "contain" }}
@@ -196,10 +186,11 @@ export default function ContactPage() {
                 {/* Brand Titles */}
                 <h2
                   style={{
-                    fontSize: "24px",
+                    fontSize: 24,
                     fontWeight: 900,
                     letterSpacing: "-0.02em",
-                    margin: "0 0 4px 0",
+                    textAlign: "center",
+                    margin: "0 0 4px",
                     color: "var(--text-main)",
                   }}
                 >
@@ -207,12 +198,13 @@ export default function ContactPage() {
                 </h2>
                 <div
                   style={{
-                    fontSize: "11px",
+                    fontSize: 11,
                     fontWeight: 800,
                     textTransform: "uppercase",
                     letterSpacing: "0.1em",
-                    color: "#10b981",
-                    marginBottom: "26px",
+                    color: "var(--accent-emerald)",
+                    textAlign: "center",
+                    marginBottom: 26,
                   }}
                 >
                   {tContact("brand_tagline")}
@@ -223,431 +215,112 @@ export default function ContactPage() {
                   style={{
                     display: "flex",
                     flexDirection: "column",
-                    gap: "10px",
-                    marginBottom: "24px",
+                    gap: 10,
+                    marginBottom: 24,
                     textAlign: "left",
                   }}
                 >
-                  {/* Official Portal */}
-                  <a
-                    href="https://wixtory.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      padding: "12px 16px",
-                      borderRadius: "16px",
-                      background: "var(--bg-glass)",
-                      border: "1px solid var(--border-subtle)",
-                      textDecoration: "none",
-                      color: "inherit",
-                      transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.borderColor = "rgba(16, 185, 129, 0.5)";
-                      e.currentTarget.style.backgroundColor = "rgba(16, 185, 129, 0.04)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = "var(--border-subtle)";
-                      e.currentTarget.style.backgroundColor = "var(--bg-glass)";
-                    }}
-                  >
-                    <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-                      <div
-                        style={{
-                          width: "38px",
-                          height: "38px",
-                          borderRadius: "12px",
-                          backgroundColor: "rgba(16, 185, 129, 0.12)",
-                          border: "1px solid rgba(16, 185, 129, 0.25)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          color: "#10b981",
-                          flexShrink: 0,
-                        }}
-                      >
-                        <Globe size={18} />
-                      </div>
-                      <div>
+                  {channels.map((channel) => {
+                    const inner = (
+                      <>
                         <div
                           style={{
-                            fontSize: "10px",
-                            fontWeight: 800,
-                            textTransform: "uppercase",
-                            letterSpacing: "0.06em",
-                            color: "var(--text-muted)",
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 14,
+                            minWidth: 0,
                           }}
                         >
-                          {tContact("channel_official_portal")}
+                          <span
+                            className="hub-icon-box hub-icon-box-sm"
+                            style={appAccentStyle(channel.accent)}
+                          >
+                            {channel.icon}
+                          </span>
+                          <div style={{ minWidth: 0 }}>
+                            <div className="hub-channel-label">
+                              {channel.label}
+                            </div>
+                            <div className="hub-channel-value">
+                              {channel.value}
+                            </div>
+                          </div>
                         </div>
-                        <div
-                          style={{
-                            fontSize: "13.5px",
-                            fontWeight: 700,
-                            color: "var(--text-main)",
-                            marginTop: "1px",
-                          }}
-                        >
-                          wixtory.com
-                        </div>
-                      </div>
-                    </div>
-                    <ExternalLink size={14} color="var(--text-muted)" />
-                  </a>
+                        {channel.trailing}
+                      </>
+                    );
 
-                  {/* Apps & Games Hub */}
-                  <a
-                    href="https://apps.wixtory.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      padding: "12px 16px",
-                      borderRadius: "16px",
-                      background: "var(--bg-glass)",
-                      border: "1px solid var(--border-subtle)",
-                      textDecoration: "none",
-                      color: "inherit",
-                      transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.borderColor = "rgba(6, 182, 212, 0.5)";
-                      e.currentTarget.style.backgroundColor = "rgba(6, 182, 212, 0.04)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = "var(--border-subtle)";
-                      e.currentTarget.style.backgroundColor = "var(--bg-glass)";
-                    }}
-                  >
-                    <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-                      <div
-                        style={{
-                          width: "38px",
-                          height: "38px",
-                          borderRadius: "12px",
-                          backgroundColor: "rgba(6, 182, 212, 0.12)",
-                          border: "1px solid rgba(6, 182, 212, 0.25)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          color: "#06b6d4",
-                          flexShrink: 0,
-                        }}
-                      >
-                        <Layers size={18} />
-                      </div>
-                      <div>
-                        <div
-                          style={{
-                            fontSize: "10px",
-                            fontWeight: 800,
-                            textTransform: "uppercase",
-                            letterSpacing: "0.06em",
-                            color: "var(--text-muted)",
-                          }}
+                    if (channel.href) {
+                      const isExternal = /^https?:\/\//i.test(channel.href);
+                      return (
+                        <a
+                          key={channel.id}
+                          href={channel.href}
+                          target={isExternal ? "_blank" : undefined}
+                          rel={isExternal ? "noopener noreferrer" : undefined}
+                          className="hub-channel-row"
+                          style={appAccentStyle(channel.accent)}
                         >
-                          {tContact("channel_apps_hub")}
-                        </div>
-                        <div
-                          style={{
-                            fontSize: "13.5px",
-                            fontWeight: 700,
-                            color: "var(--text-main)",
-                            marginTop: "1px",
-                          }}
-                        >
-                          apps.wixtory.com
-                        </div>
-                      </div>
-                    </div>
-                    <ExternalLink size={14} color="var(--text-muted)" />
-                  </a>
+                          {inner}
+                        </a>
+                      );
+                    }
 
-                  {/* Direct Email */}
-                  <a
-                    href="mailto:wixtoryy@gmail.com"
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      padding: "12px 16px",
-                      borderRadius: "16px",
-                      background: "var(--bg-glass)",
-                      border: "1px solid var(--border-subtle)",
-                      textDecoration: "none",
-                      color: "inherit",
-                      transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.borderColor = "rgba(14, 165, 233, 0.5)";
-                      e.currentTarget.style.backgroundColor = "rgba(14, 165, 233, 0.04)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = "var(--border-subtle)";
-                      e.currentTarget.style.backgroundColor = "var(--bg-glass)";
-                    }}
-                  >
-                    <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+                    return (
                       <div
-                        style={{
-                          width: "38px",
-                          height: "38px",
-                          borderRadius: "12px",
-                          backgroundColor: "rgba(14, 165, 233, 0.12)",
-                          border: "1px solid rgba(14, 165, 233, 0.25)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          color: "#0ea5e9",
-                          flexShrink: 0,
-                        }}
+                        key={channel.id}
+                        className="hub-channel-row"
+                        style={appAccentStyle(channel.accent)}
                       >
-                        <Mail size={18} />
+                        {inner}
                       </div>
-                      <div>
-                        <div
-                          style={{
-                            fontSize: "10px",
-                            fontWeight: 800,
-                            textTransform: "uppercase",
-                            letterSpacing: "0.06em",
-                            color: "var(--text-muted)",
-                          }}
-                        >
-                          {tContact("channel_email")}
-                        </div>
-                        <div
-                          style={{
-                            fontSize: "13.5px",
-                            fontWeight: 700,
-                            color: "var(--text-main)",
-                            marginTop: "1px",
-                          }}
-                        >
-                          wixtoryy@gmail.com
-                        </div>
-                      </div>
-                    </div>
-                    <Send size={14} color="var(--text-muted)" />
-                  </a>
-
-                  {/* YouTube Channel */}
-                  <a
-                    href="https://youtube.com/@Wixtoryy"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      padding: "12px 16px",
-                      borderRadius: "16px",
-                      background: "var(--bg-glass)",
-                      border: "1px solid var(--border-subtle)",
-                      textDecoration: "none",
-                      color: "inherit",
-                      transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.borderColor = "rgba(239, 68, 68, 0.5)";
-                      e.currentTarget.style.backgroundColor = "rgba(239, 68, 68, 0.04)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = "var(--border-subtle)";
-                      e.currentTarget.style.backgroundColor = "var(--bg-glass)";
-                    }}
-                  >
-                    <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-                      <div
-                        style={{
-                          width: "38px",
-                          height: "38px",
-                          borderRadius: "12px",
-                          backgroundColor: "rgba(239, 68, 68, 0.12)",
-                          border: "1px solid rgba(239, 68, 68, 0.25)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          color: "#ef4444",
-                          flexShrink: 0,
-                        }}
-                      >
-                        <YoutubeIcon size={18} />
-                      </div>
-                      <div>
-                        <div
-                          style={{
-                            fontSize: "10px",
-                            fontWeight: 800,
-                            textTransform: "uppercase",
-                            letterSpacing: "0.06em",
-                            color: "var(--text-muted)",
-                          }}
-                        >
-                          {tContact("channel_youtube")}
-                        </div>
-                        <div
-                          style={{
-                            fontSize: "13.5px",
-                            fontWeight: 700,
-                            color: "var(--text-main)",
-                            marginTop: "1px",
-                          }}
-                        >
-                          @Wixtoryy
-                        </div>
-                      </div>
-                    </div>
-                    <ExternalLink size={14} color="var(--text-muted)" />
-                  </a>
-
-                  {/* Location */}
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      padding: "12px 16px",
-                      borderRadius: "16px",
-                      background: "var(--bg-glass)",
-                      border: "1px solid var(--border-subtle)",
-                    }}
-                  >
-                    <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-                      <div
-                        style={{
-                          width: "38px",
-                          height: "38px",
-                          borderRadius: "12px",
-                          backgroundColor: "rgba(139, 92, 246, 0.12)",
-                          border: "1px solid rgba(139, 92, 246, 0.25)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          color: "#8b5cf6",
-                          flexShrink: 0,
-                        }}
-                      >
-                        <MapPin size={18} />
-                      </div>
-                      <div>
-                        <div
-                          style={{
-                            fontSize: "10px",
-                            fontWeight: 800,
-                            textTransform: "uppercase",
-                            letterSpacing: "0.06em",
-                            color: "var(--text-muted)",
-                          }}
-                        >
-                          {tContact("channel_location")}
-                        </div>
-                        <div
-                          style={{
-                            fontSize: "13.5px",
-                            fontWeight: 700,
-                            color: "var(--text-main)",
-                            marginTop: "1px",
-                          }}
-                        >
-                          {tContact("country")}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                    );
+                  })}
                 </div>
 
                 {/* Bottom Action Buttons */}
                 <div
                   style={{
                     display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-                    gap: "12px",
+                    gridTemplateColumns:
+                      "repeat(auto-fit, minmax(min(100%, 190px), 1fr))",
+                    gap: 12,
                   }}
                 >
                   <a
                     href="https://wixtory.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: "8px",
-                      padding: "12px 20px",
-                      borderRadius: "14px",
-                      background: "#10b981",
-                      color: "#ffffff",
-                      fontSize: "13.5px",
-                      fontWeight: 700,
-                      textDecoration: "none",
-                      boxShadow: "0 6px 16px -2px rgba(16, 185, 129, 0.4)",
-                      transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.transform = "translateY(-1px)";
-                      e.currentTarget.style.boxShadow = "0 8px 20px -2px rgba(16, 185, 129, 0.5)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.transform = "translateY(0)";
-                      e.currentTarget.style.boxShadow = "0 6px 16px -2px rgba(16, 185, 129, 0.4)";
-                    }}
+                    className="hub-btn hub-btn-primary"
+                    style={{ width: "100%" }}
                   >
-                    <Globe size={15} />
+                    <Globe size={15} aria-hidden="true" />
                     <span>wixtory.com</span>
-                    <ExternalLink size={13} style={{ opacity: 0.8 }} />
+                    <ExternalLink size={13} aria-hidden="true" />
                   </a>
 
                   <a
                     href="https://apps.wixtory.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: "8px",
-                      padding: "12px 20px",
-                      borderRadius: "14px",
-                      background: "var(--bg-glass)",
-                      border: "1px solid var(--border-subtle)",
-                      color: "var(--text-main)",
-                      fontSize: "13.5px",
-                      fontWeight: 700,
-                      textDecoration: "none",
-                      transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.transform = "translateY(-1px)";
-                      e.currentTarget.style.borderColor = "var(--border-active)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.transform = "translateY(0)";
-                      e.currentTarget.style.borderColor = "var(--border-subtle)";
-                    }}
+                    className="hub-btn hub-btn-ghost"
+                    style={{ width: "100%" }}
                   >
-                    <Layers size={15} color="#06b6d4" />
+                    <Layers size={15} aria-hidden="true" />
                     <span>apps.wixtory.com</span>
-                    <ExternalLink size={13} style={{ opacity: 0.6 }} />
+                    <ExternalLink size={13} aria-hidden="true" />
                   </a>
                 </div>
-              </div>
-            </div>
-          </div>
+              </WindowShell>
+            </Reveal>
 
-          {/* Location & Interactive Map Section */}
-          <StudioLocationMap />
-        </div>
+            {/* Location & Interactive Map Section */}
+            <StudioLocationMap />
+          </div>
+        </section>
       </main>
 
-      {/* Footer */}
       <MainFooter />
     </div>
   );
 }
-

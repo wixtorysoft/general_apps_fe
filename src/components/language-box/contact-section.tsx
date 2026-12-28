@@ -41,18 +41,17 @@ export function ContactSection() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm shadow-emerald-500/10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm shadow-emerald-500/10">
             <Mail className="w-3.5 h-3.5" />
-            <span>{t("nav_contact") || "İletişim"}</span>
+            <span>{t("nav_contact")}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent mb-4">
-            {t("section_contact") || "İletişim & Destek"}
+            {t("section_contact")}
           </h2>
 
           <p className="text-white/60 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
-            {t("section_contact_desc") ||
-              "Sorularınız, önerileriniz veya iş birliği talepleriniz için Wixtory ekibiyle doğrudan iletişime geçin."}
+            {t("section_contact_desc")}
           </p>
         </motion.div>
 
@@ -76,7 +75,7 @@ export function ContactSection() {
 
             <CardContent className="p-8 sm:p-10 text-center">
               {/* Brand Logo */}
-              <div className="relative w-20 h-20 mx-auto mb-4 p-2.5 rounded-2xl bg-black/60 border border-emerald-500/30 shadow-lg shadow-emerald-500/15 flex items-center justify-center">
+              <div className="contact-logo-tile relative w-20 h-20 mx-auto mb-4 p-2.5 rounded-2xl bg-black/60 border border-emerald-500/30 shadow-lg shadow-emerald-500/15 flex items-center justify-center">
                 <img
                   src={LOGO_URL}
                   alt="Wixtory"
@@ -87,8 +86,8 @@ export function ContactSection() {
               <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-1 tracking-tight">
                 Wixtory
               </h3>
-              <p className="text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-6">
-                Games & Software Studio
+              <p className="text-emerald-700 dark:text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-6">
+                {t("contact_studio")}
               </p>
 
               {/* Contact Channels Grid */}
@@ -98,20 +97,20 @@ export function ContactSection() {
                   href="https://wixtory.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-emerald-400/40 hover:bg-emerald-500/5 transition-all duration-200 group"
+                  className="contact-channel-row flex items-center gap-4 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-emerald-500/50 hover:bg-emerald-500/5 transition-all duration-200 group"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-400 group-hover:scale-110 transition-transform">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-700 dark:text-emerald-300 group-hover:scale-110 transition-transform">
                     <Globe className="h-5 w-5" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-white/50">
-                      Official Portal
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-white/60">
+                      {t("contact_official_portal")}
                     </div>
-                    <div className="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors truncate">
+                    <div className="text-sm font-bold text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors truncate">
                       wixtory.com
                     </div>
                   </div>
-                  <ExternalLink className="w-4 h-4 text-white/30 group-hover:text-emerald-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+                  <ExternalLink className="w-4 h-4 text-white/50 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all shrink-0" />
                 </a>
 
                 {/* Apps & Games Hub */}
@@ -119,40 +118,40 @@ export function ContactSection() {
                   href="https://apps.wixtory.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-teal-400/40 hover:bg-teal-500/5 transition-all duration-200 group"
+                  className="contact-channel-row flex items-center gap-4 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-teal-500/50 hover:bg-teal-500/5 transition-all duration-200 group"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center shrink-0 text-teal-400 group-hover:scale-110 transition-transform">
+                  <div className="w-10 h-10 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center shrink-0 text-teal-700 dark:text-teal-300 group-hover:scale-110 transition-transform">
                     <Layers className="h-5 w-5" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-white/50">
-                      Apps & Games Hub
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-white/60">
+                      {t("contact_apps_hub")}
                     </div>
-                    <div className="text-sm font-bold text-white group-hover:text-teal-400 transition-colors truncate">
+                    <div className="text-sm font-bold text-white group-hover:text-teal-700 dark:group-hover:text-teal-300 transition-colors truncate">
                       apps.wixtory.com
                     </div>
                   </div>
-                  <ExternalLink className="w-4 h-4 text-white/30 group-hover:text-teal-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+                  <ExternalLink className="w-4 h-4 text-white/50 group-hover:text-teal-700 dark:group-hover:text-teal-300 group-hover:translate-x-0.5 transition-all shrink-0" />
                 </a>
 
                 {/* Direct Email */}
                 <a
                   href="mailto:wixtoryy@gmail.com"
-                  className="flex items-center gap-4 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-cyan-400/40 hover:bg-cyan-500/5 transition-all duration-200 group"
+                  className="contact-channel-row flex items-center gap-4 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-cyan-500/50 hover:bg-cyan-500/5 transition-all duration-200 group"
                   title="wixtoryy@gmail.com"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center shrink-0 text-cyan-400 group-hover:scale-110 transition-transform">
+                  <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center shrink-0 text-cyan-700 dark:text-cyan-300 group-hover:scale-110 transition-transform">
                     <Mail className="h-5 w-5" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-white/50">
-                      Direct Email
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-white/60">
+                      {t("contact_direct_email")}
                     </div>
-                    <div className="text-sm font-bold text-white group-hover:text-cyan-400 transition-colors truncate">
+                    <div className="text-sm font-bold text-white group-hover:text-cyan-700 dark:group-hover:text-cyan-300 transition-colors truncate">
                       wixtoryy@gmail.com
                     </div>
                   </div>
-                  <Send className="w-4 h-4 text-white/30 group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+                  <Send className="w-4 h-4 text-white/50 group-hover:text-cyan-700 dark:group-hover:text-cyan-300 group-hover:translate-x-0.5 transition-all shrink-0" />
                 </a>
 
                 {/* YouTube Channel */}
@@ -160,33 +159,33 @@ export function ContactSection() {
                   href={YOUTUBE_CHANNEL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-red-500/40 hover:bg-red-500/5 transition-all duration-200 group"
+                  className="contact-channel-row flex items-center gap-4 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-red-500/50 hover:bg-red-500/5 transition-all duration-200 group"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center shrink-0 text-red-500 group-hover:scale-110 transition-transform">
+                  <div className="w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center shrink-0 text-red-600 dark:text-red-400 group-hover:scale-110 transition-transform">
                     <YoutubeIcon className="h-5 w-5" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-white/50">
-                      YouTube Channel
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-white/60">
+                      {t("contact_youtube")}
                     </div>
-                    <div className="text-sm font-bold text-white group-hover:text-red-400 transition-colors truncate">
+                    <div className="text-sm font-bold text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors truncate">
                       @Wixtoryy
                     </div>
                   </div>
-                  <ExternalLink className="w-4 h-4 text-white/30 group-hover:text-red-400 transition-colors shrink-0" />
+                  <ExternalLink className="w-4 h-4 text-white/50 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors shrink-0" />
                 </a>
 
                 {/* Location */}
-                <div className="flex items-center gap-4 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center shrink-0 text-indigo-400">
+                <div className="contact-channel-row flex items-center gap-4 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <div className="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center shrink-0 text-indigo-700 dark:text-indigo-300">
                     <MapPin className="h-5 w-5" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-white/50">
-                      Location
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-white/60">
+                      {t("contact_location")}
                     </div>
-                    <div className="text-sm font-medium text-white/90">
-                      Turkey
+                    <div className="text-sm font-semibold text-white/90">
+                      {t("contact_country")}
                     </div>
                   </div>
                 </div>
@@ -198,7 +197,7 @@ export function ContactSection() {
                   href="https://wixtory.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-bold text-sm hover:from-emerald-400 hover:to-teal-400 transition-all duration-200 shadow-md shadow-emerald-500/20 hover:-translate-y-0.5"
+                  className="contact-primary-cta flex items-center justify-center gap-2 w-full px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-bold text-sm hover:from-emerald-400 hover:to-teal-400 transition-all duration-200 shadow-md shadow-emerald-500/20 hover:-translate-y-0.5"
                 >
                   <Globe className="h-4 w-4" />
                   <span>wixtory.com</span>
@@ -209,9 +208,9 @@ export function ContactSection() {
                   href="https://apps.wixtory.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm border border-white/10 transition-all duration-200 hover:-translate-y-0.5"
+                  className="contact-secondary-cta flex items-center justify-center gap-2 w-full px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm border border-white/10 transition-all duration-200 hover:-translate-y-0.5"
                 >
-                  <Layers className="h-4 w-4 text-teal-400" />
+                  <Layers className="h-4 w-4 text-teal-600 dark:text-teal-400" />
                   <span>apps.wixtory.com</span>
                   <ExternalLink className="h-3.5 w-3.5 opacity-60" />
                 </a>
